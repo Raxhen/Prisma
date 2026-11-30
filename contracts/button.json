@@ -1,0 +1,257 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Button",
+  "file": "src/components/Button.tsx",
+  "import": "import { Button } from '../components'",
+  "purpose": "Botón para lanzar una acción en la misma pantalla: confirmar una cita, guardar una nota, borrar algo.",
+  "neverUseFor": [
+    "Para ir a otra página o a otra dirección: hace falta un enlace (<a>). Prisma todavía no tiene componente de enlace.",
+    "Para enseñar un estado, como «Tomada» o «Próxima»: usa Badge.",
+    "Para una acción dentro de un texto: hace falta un enlace.",
+    "Como botón con solo un icono sin aria-label: TypeScript no lo deja, porque el lector de pantalla solo diría «botón»."
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "'primary' | 'secondary' | 'ghost' | 'danger'",
+      "default": "'primary'",
+      "required": false,
+      "description": "Aspecto del botón: primary es la acción principal de la pantalla; secondary, una alternativa; ghost, una acción discreta; danger, una acción que borra algo.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "'md'",
+      "required": false,
+      "description": "Tamaño: 46, 50 o 62 px de alto.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Texto del botón. También es su nombre para el lector de pantalla. Obligatorio si no hay aria-label.",
+      "inherited": false
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Nombre del botón para el lector de pantalla. Obligatorio si el botón no tiene texto (solo un icono): dice lo que hace, como «Borrar nota».",
+      "inherited": true
+    },
+    {
+      "name": "iconLeft",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Icono antes del texto. Es decorativo: queda oculto al lector de pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "iconRight",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Icono después del texto. Es decorativo: queda oculto al lector de pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Si es true, el botón ocupa todo el ancho disponible.",
+      "inherited": false
+    },
+    {
+      "name": "type",
+      "type": "'button' | 'submit' | 'reset'",
+      "default": "'button'",
+      "required": false,
+      "description": "Tipo del botón de HTML. Prisma lo pone en 'button': dentro de un formulario, para enviarlo hay que escribir type=\"submit\".",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Desactiva el botón: se ve gris, no se puede pulsar y Tab se lo salta.",
+      "inherited": true
+    },
+    {
+      "name": "onClick",
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "default": null,
+      "required": false,
+      "description": "Qué pasa al pulsarlo, con el ratón, con Enter o con Espacio.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "''",
+      "required": false,
+      "description": "Clases extra para el botón, solo de colocación (ancho, márgenes). No se usan para cambiar colores ni medidas.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "hover",
+        "description": "Con el ratón encima, el fondo cambia al color -hover de su variante. Solo si no está desactivado."
+      },
+      {
+        "name": "active",
+        "description": "Al pulsarlo, el fondo cambia al color -active de su variante. Solo si no está desactivado."
+      },
+      {
+        "name": "focus-visible",
+        "description": "Al llegar con el teclado, se ve el anillo de foco doble: el neutro por dentro y el de color por fuera."
+      }
+    ],
+    "authored": [
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "Fondo, texto e icono grises con los tokens -disabled de su variante; el ratón encima no cambia nada."
+      },
+      {
+        "name": "icon-only",
+        "prop": "children",
+        "description": "Sin children, el botón solo tiene un icono: es redondo, mide lo mismo que uno con texto y necesita aria-label."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "button",
+      "optional": false,
+      "description": "El propio botón: fondo, borde, relleno, radio y anillo de foco."
+    },
+    {
+      "part": "icon-left",
+      "element": "svg",
+      "optional": true,
+      "description": "Icono antes del texto, dentro de una caja oculta al lector (aria-hidden). Si el botón no tiene texto, la caja es un cuadrado del alto de una línea."
+    },
+    {
+      "part": "label",
+      "element": "button",
+      "optional": true,
+      "description": "El texto del botón, que va directamente dentro de button. Falta si el botón solo tiene un icono."
+    },
+    {
+      "part": "icon-right",
+      "element": "svg",
+      "optional": true,
+      "description": "Icono después del texto, oculto al lector (aria-hidden)."
+    }
+  ],
+  "tokens": [
+    "component.button.background.danger.default.active",
+    "component.button.background.danger.default.disabled",
+    "component.button.background.danger.default.hover",
+    "component.button.background.danger.default.rest",
+    "component.button.background.ghost.default.active",
+    "component.button.background.ghost.default.hover",
+    "component.button.background.primary.default.active",
+    "component.button.background.primary.default.disabled",
+    "component.button.background.primary.default.hover",
+    "component.button.background.primary.default.rest",
+    "component.button.background.secondary.default.active",
+    "component.button.background.secondary.default.disabled",
+    "component.button.background.secondary.default.hover",
+    "component.button.background.secondary.default.rest",
+    "component.button.border-width.default",
+    "component.button.border-width.focus",
+    "component.button.border.secondary.default.disabled",
+    "component.button.border.secondary.default.rest",
+    "component.button.focus.neutral.default.rest",
+    "component.button.focus.primary.default.rest",
+    "component.button.font-size.lg",
+    "component.button.font-size.md",
+    "component.button.font-size.sm",
+    "component.button.font-weight.default",
+    "component.button.icon.danger.default.disabled",
+    "component.button.icon.danger.default.rest",
+    "component.button.icon.ghost.default.disabled",
+    "component.button.icon.ghost.default.rest",
+    "component.button.icon.primary.default.disabled",
+    "component.button.icon.primary.default.rest",
+    "component.button.icon.secondary.default.disabled",
+    "component.button.icon.secondary.default.rest",
+    "component.button.line-height.lg",
+    "component.button.line-height.md",
+    "component.button.line-height.sm",
+    "component.button.radius.default",
+    "component.button.spacing.gap",
+    "component.button.spacing.padding-x.lg",
+    "component.button.spacing.padding-x.md",
+    "component.button.spacing.padding-x.sm",
+    "component.button.spacing.padding-y.lg",
+    "component.button.spacing.padding-y.md",
+    "component.button.spacing.padding-y.sm",
+    "component.button.text.danger.default.disabled",
+    "component.button.text.danger.default.rest",
+    "component.button.text.ghost.default.disabled",
+    "component.button.text.ghost.default.rest",
+    "component.button.text.primary.default.disabled",
+    "component.button.text.primary.default.rest",
+    "component.button.text.secondary.default.disabled",
+    "component.button.text.secondary.default.rest"
+  ],
+  "a11y": {
+    "role": "button",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Lleva el foco al componente, en el orden de lectura de la pantalla."
+      },
+      {
+        "keys": "Mayúsculas + Tab",
+        "action": "Lleva el foco al elemento anterior."
+      },
+      {
+        "keys": "Enter",
+        "action": "Pulsa el botón."
+      },
+      {
+        "keys": "Espacio",
+        "action": "Pulsa el botón."
+      }
+    ],
+    "notes": [
+      "Nombre accesible (regla 3): sale de su texto o, si solo tiene un icono, de aria-label. TypeScript da error si no tiene ninguno de los dos.",
+      "Lector de pantalla (regla 4): sus iconos son decorativos y quedan ocultos (aria-hidden).",
+      "Teclado (regla 2): es un button de HTML, así que se alcanza con Tab y se pulsa con Enter y Espacio sin hacer nada más. Si está desactivado, Tab se lo salta.",
+      "Foco (regla 2): anillo de foco doble con la clase focus-ring-button-primary (2 px neutro por dentro y 2 px de color por fuera), solo al llegar con el teclado.",
+      "Zona táctil (ADR-001, P3): mide 46, 50 o 62 px de alto; con solo un icono, es redondo y mide lo mismo de ancho. Nunca menos de 44 px.",
+      "Contraste (regla 1): sus 28 combinaciones de color, en modo claro y oscuro, están en docs/contraste.md y pasan: 25 con su mínimo y 3 exentas, las del estado desactivado.",
+      "Pruebas de Storybook: Button → Teclado (recorre los botones con Tab, comprueba el anillo, que Enter y Espacio lo pulsan y que se salta el desactivado) y Button → SoloIcono (nombre, icono oculto y 44 px como mínimo) pasan en modo claro y oscuro.",
+      "Panel de accesibilidad de Storybook (test: 'error'): sus 8 historias no tienen fallos, ni en modo claro ni en modo oscuro."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "El ancho, con fullWidth o con className.",
+      "La colocación en la pantalla (márgenes, alineación), con className.",
+      "El texto, el icono y el tipo (type) de cada botón."
+    ],
+    "mustEscalateToDS": [
+      "Una variante, un tamaño o un color nuevos.",
+      "Cambiar el radio, los rellenos, la tipografía o el anillo de foco.",
+      "Un estado de carga (no existe todavía).",
+      "Un botón que funcione como enlace (href)."
+    ]
+  }
+}
