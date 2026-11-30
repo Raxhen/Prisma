@@ -1,0 +1,139 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Badge",
+  "file": "src/components/Badge.tsx",
+  "import": "import { Badge } from '../components'",
+  "purpose": "Etiqueta corta que dice el estado de algo, como «Tomada», «Próxima» o «Pendiente», con un color según lo que significa.",
+  "neverUseFor": [
+    "Como botón o filtro que se pulsa: usa Button.",
+    "Para textos largos o frases: la etiqueta no parte el texto en líneas.",
+    "Solo con color o icono, sin texto: TypeScript no lo deja, porque el lector de pantalla no diría nada.",
+    "Para avisos que necesitan atención o una acción: hace falta un componente de aviso. Prisma todavía no lo tiene."
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Texto de la etiqueta. Obligatorio: el color y el icono solos no dicen nada a un lector de pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "variant",
+      "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+      "default": "'neutral'",
+      "required": false,
+      "description": "Color según el significado: neutro, informativo, correcto, aviso o problema.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "default": "'md'",
+      "required": false,
+      "description": "Tamaño: 26 o 30 px de alto.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Icono antes del texto. Es decorativo: queda oculto al lector de pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "''",
+      "required": false,
+      "description": "Clases extra para la etiqueta, solo de colocación (márgenes).",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "span",
+      "optional": false,
+      "description": "La etiqueta: fondo, borde, radio y relleno según su variante y tamaño."
+    },
+    {
+      "part": "icon",
+      "element": "svg",
+      "optional": true,
+      "description": "Icono antes del texto, oculto al lector (aria-hidden)."
+    },
+    {
+      "part": "label",
+      "element": "span",
+      "optional": false,
+      "description": "El texto de la etiqueta, que va directamente dentro de la caja."
+    }
+  ],
+  "tokens": [
+    "component.badge.background.danger.default.rest",
+    "component.badge.background.info.default.rest",
+    "component.badge.background.neutral.default.rest",
+    "component.badge.background.success.default.rest",
+    "component.badge.background.warning.default.rest",
+    "component.badge.border-width.default",
+    "component.badge.border.danger.default.rest",
+    "component.badge.border.info.default.rest",
+    "component.badge.border.neutral.default.rest",
+    "component.badge.border.success.default.rest",
+    "component.badge.border.warning.default.rest",
+    "component.badge.font-size.md",
+    "component.badge.font-size.sm",
+    "component.badge.font-weight.default",
+    "component.badge.icon.danger.default.rest",
+    "component.badge.icon.info.default.rest",
+    "component.badge.icon.neutral.default.rest",
+    "component.badge.icon.success.default.rest",
+    "component.badge.icon.warning.default.rest",
+    "component.badge.line-height.md",
+    "component.badge.line-height.sm",
+    "component.badge.radius.default",
+    "component.badge.spacing.gap",
+    "component.badge.spacing.padding-x.md",
+    "component.badge.spacing.padding-x.sm",
+    "component.badge.spacing.padding-y.md",
+    "component.badge.spacing.padding-y.sm",
+    "component.badge.text.danger.default.rest",
+    "component.badge.text.info.default.rest",
+    "component.badge.text.neutral.default.rest",
+    "component.badge.text.success.default.rest",
+    "component.badge.text.warning.default.rest"
+  ],
+  "a11y": {
+    "role": "none",
+    "keyboard": [],
+    "notes": [
+      "No es interactiva: Tab se la salta. El lector de pantalla lee su texto junto con lo que tiene alrededor.",
+      "Nombre y significado (regla 3): el texto es obligatorio, así que el significado no depende solo del color ni del icono.",
+      "Lector de pantalla (regla 4): el icono es decorativo y queda oculto (aria-hidden).",
+      "Contraste (regla 1): sus 15 combinaciones de color, en modo claro y oscuro, están en docs/contraste.md y pasan: texto, icono y borde de las cinco variantes sobre su fondo.",
+      "Pruebas de Storybook: Badge → Teclado (Tab salta la etiqueta, del botón de antes al de después) pasa en modo claro y oscuro.",
+      "Panel de accesibilidad de Storybook (test: 'error'): sus 4 historias no tienen fallos, ni en modo claro ni en modo oscuro."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "La colocación de la etiqueta, con className.",
+      "El texto y el icono de cada etiqueta."
+    ],
+    "mustEscalateToDS": [
+      "Una variante o un color nuevos.",
+      "Un tamaño lg.",
+      "Una etiqueta que se pueda pulsar o cerrar."
+    ]
+  }
+}

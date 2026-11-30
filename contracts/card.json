@@ -1,0 +1,200 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Card",
+  "file": "src/components/Card.tsx",
+  "import": "import { Card, CardHeader, CardFooter } from '../components'",
+  "purpose": "Caja que agrupa la información de una sola cosa, como un medicamento, una cita o un objetivo, con una cabecera (CardHeader) y un pie con botones (CardFooter), los dos opcionales.",
+  "neverUseFor": [
+    "Como botón o enlace (con onClick en Card): no se podría usar con el teclado. Pon un Button dentro, en CardFooter.",
+    "Para separar las secciones de una pantalla: usa encabezados y espaciado.",
+    "Para avisos o mensajes de error: hace falta un componente de aviso. Prisma todavía no lo tiene.",
+    "Tarjetas dentro de tarjetas."
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "'outlined' | 'elevated' | 'filled'",
+      "default": "'outlined'",
+      "required": false,
+      "description": "Aspecto de la tarjeta: con borde, con sombra o con fondo gris suave.",
+      "inherited": false
+    },
+    {
+      "name": "padding",
+      "type": "'none' | 'sm' | 'md' | 'lg'",
+      "default": "'md'",
+      "required": false,
+      "description": "Espacio interior: 0, 16, 24 o 32 px.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Contenido de la tarjeta: normalmente CardHeader, el contenido y CardFooter.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "''",
+      "required": false,
+      "description": "Clases extra para la tarjeta, solo de colocación (ancho, márgenes).",
+      "inherited": true
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "CardHeader: título de la tarjeta. Obligatorio en CardHeader.",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "CardHeader: texto corto debajo del título.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "CardHeader: icono a la izquierda del título, en una caja de color. Es decorativo: queda oculto al lector de pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "CardHeader: contenido a la derecha del título, por ejemplo un Badge. Si no cabe, baja a otra línea.",
+      "inherited": false
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": 3,
+      "required": false,
+      "description": "CardHeader: nivel del título (h2, h3…), para que los encabezados de la pantalla vayan en orden. No cambia el tamaño de la letra.",
+      "inherited": false
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "div",
+      "optional": false,
+      "description": "La caja: fondo, borde o sombra según la variante, radio y relleno."
+    },
+    {
+      "part": "header",
+      "element": "CardHeader",
+      "optional": true,
+      "description": "Cabecera con icono, título, descripción y acción."
+    },
+    {
+      "part": "header-icon",
+      "element": "span",
+      "optional": true,
+      "description": "Caja de color con el icono de la cabecera, oculta al lector (aria-hidden)."
+    },
+    {
+      "part": "title",
+      "element": "h3",
+      "optional": false,
+      "description": "Título de la cabecera. Es un h3 si no se pone headingLevel."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "Texto corto debajo del título."
+    },
+    {
+      "part": "action",
+      "element": "div",
+      "optional": true,
+      "description": "Hueco a la derecha del título, por ejemplo para un Badge."
+    },
+    {
+      "part": "content",
+      "element": "div",
+      "optional": true,
+      "description": "Lo que se pone dentro de la tarjeta, entre la cabecera y el pie. Prisma no le da estilo."
+    },
+    {
+      "part": "footer",
+      "element": "CardFooter",
+      "optional": true,
+      "description": "Pie con los botones, alineados a la derecha."
+    }
+  ],
+  "tokens": [
+    "component.card.background.elevated.default.rest",
+    "component.card.background.filled.default.rest",
+    "component.card.background.outlined.default.rest",
+    "component.card.border-width.default",
+    "component.card.border.outlined.default.rest",
+    "component.card.description.font-size.default",
+    "component.card.description.font-weight.default",
+    "component.card.description.line-height.default",
+    "component.card.description.text.neutral.default.rest",
+    "component.card.footer.spacing.gap",
+    "component.card.footer.spacing.margin-top",
+    "component.card.header-icon.background.primary.default.rest",
+    "component.card.header-icon.icon.primary.default.rest",
+    "component.card.header-icon.radius.default",
+    "component.card.header.spacing.gap",
+    "component.card.radius.default",
+    "component.card.shadow.elevated",
+    "component.card.spacing.padding.lg",
+    "component.card.spacing.padding.md",
+    "component.card.spacing.padding.none",
+    "component.card.spacing.padding.sm",
+    "component.card.title.font-size.default",
+    "component.card.title.font-weight.default",
+    "component.card.title.line-height.default",
+    "component.card.title.text.neutral.default.rest"
+  ],
+  "a11y": {
+    "role": "none",
+    "keyboard": [],
+    "notes": [
+      "No es interactiva: Tab no se para en la tarjeta ni en su cabecera, y va directo a los botones o enlaces que tenga dentro, en orden.",
+      "Lector de pantalla (regla 4): el título es un encabezado. Elige headingLevel para que los encabezados de la pantalla vayan en orden (por ejemplo, 2 si la tarjeta va justo debajo del h1).",
+      "Lector de pantalla (regla 4): el icono de la cabecera es decorativo y queda oculto (aria-hidden).",
+      "Nombre accesible (regla 3): no tiene nombre propio porque no es interactiva. Los botones del pie necesitan el suyo, como cualquier Button.",
+      "Contraste (regla 1): sus 7 combinaciones de color, en modo claro y oscuro, están en docs/contraste.md y pasan, en las tres variantes.",
+      "Pruebas de Storybook: Card → Teclado (Tab salta la tarjeta y su etiqueta y pasa por los botones del pie con el anillo doble) y Card → NivelDelTitulo (el título es un h2 y el icono está oculto) pasan en modo claro y oscuro.",
+      "Panel de accesibilidad de Storybook (test: 'error'): sus 6 historias no tienen fallos, ni en modo claro ni en modo oscuro."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "El ancho y la colocación de la tarjeta, con className.",
+      "El contenido de dentro de la tarjeta.",
+      "El nivel del título, con headingLevel."
+    ],
+    "mustEscalateToDS": [
+      "Una variante nueva, o cambiar los colores, el radio, el borde o la sombra.",
+      "Más huecos en la cabecera o en el pie.",
+      "Una tarjeta que se pueda pulsar entera."
+    ]
+  },
+  "composedOf": [
+    "CardHeader",
+    "CardFooter"
+  ]
+}

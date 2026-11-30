@@ -2,12 +2,12 @@
 
 Una fila por componente de `src/components/`. Cuando añadas o cambies un componente, actualiza esta tabla en la misma PR.
 
-| Componente | Storybook | Solo tokens | Teclado | Nombre accesible | Accesibilidad |
-|---|---|---|---|---|---|
-| Badge | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Button | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Card | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Input | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Componente | Storybook | Solo tokens | Teclado | Nombre accesible | Accesibilidad | Contrato |
+|---|---|---|---|---|---|---|
+| Badge | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/badge.json) |
+| Button | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/button.json) |
+| Card | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/card.json) |
+| Input | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/input.json) |
 
 **Solo tokens** quiere decir que el componente no usa colores de la paleta de Tailwind (`bg-blue-600`…) ni sus escalas de texto, espaciado, radio, borde o sombra (`text-sm`, `p-4`, `rounded-lg`…). Todo eso sale de sus tokens de componente. Las clases de cada token están en `docs/tokens.md`.
 
@@ -25,3 +25,5 @@ Todavía quedan sin token, porque no existen tokens para ellos, los tamaños de 
 4. **Lectura con lector de pantalla:** los encabezados se pueden poner en orden (el título de `CardHeader` elige su nivel con `headingLevel`), y los iconos decorativos quedan ocultos al lector.
 
 Además, el panel **Accessibility** de Storybook no marca fallos en ninguna de sus historias, ni en modo claro ni en modo oscuro.
+
+**Contrato** quiere decir que el componente tiene su contrato en `contracts/`, que cumple `contracts/contract.schema.json` y que todos sus tokens existen en `tokens/tokens.json`. El contrato dice para qué sirve el componente y cuándo no se usa, sus props, estados, partes y tokens, cómo se usa con teclado y lector de pantalla, y qué se puede cambiar sin pasar por Prisma.
