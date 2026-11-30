@@ -1,0 +1,412 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Raxhen/Prisma/contracts/contract.schema.json",
+  "title": "Contrato de componente de Prisma",
+  "description": "Define cómo es el contrato de cualquier componente de Prisma: qué es, cuándo se usa y cuándo no, qué props tiene, de qué partes está hecho, qué tokens usa, cómo se usa con teclado y lector de pantalla, y qué se puede cambiar sin pasar por el design system. Cada componente de src/components/ tendrá un contrato que siga este esquema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "file",
+    "import",
+    "purpose",
+    "neverUseFor",
+    "props",
+    "states",
+    "anatomy",
+    "tokens",
+    "a11y",
+    "usage",
+    "governance"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Ruta a este esquema, para que los editores validen el contrato mientras se escribe.",
+      "type": "string"
+    },
+    "name": {
+      "description": "Nombre del componente, igual que en el código, en PascalCase. Por ejemplo, «Button».",
+      "$ref": "#/$defs/componentName"
+    },
+    "file": {
+      "description": "Archivo donde vive el componente, desde la raíz del proyecto. Por ejemplo, «src/components/Button.tsx».",
+      "type": "string",
+      "pattern": "^src/components/[A-Za-z0-9/_-]+\\.tsx$"
+    },
+    "import": {
+      "description": "Línea exacta para importar el componente desde una pantalla. Por ejemplo, «import { Button } from '../components'».",
+      "type": "string",
+      "pattern": "^import \\{ [A-Za-z0-9_, ]+ \\} from '[^']+'$"
+    },
+    "purpose": {
+      "description": "Para qué sirve el componente, en una o dos frases y en lenguaje llano.",
+      "$ref": "#/$defs/text"
+    },
+    "neverUseFor": {
+      "description": "Casos en los que no se usa este componente, y qué usar en su lugar si existe. Por ejemplo, «Para ir a otra página: usa un enlace».",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "props": {
+      "description": "Todas las props que acepta el componente, las propias y las que vienen de HTML que conviene conocer.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/prop" }
+    },
+    "states": {
+      "description": "Estados en los que puede estar el componente y que cambian cómo se ve o cómo se comporta.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intrinsic", "authored"],
+      "properties": {
+        "intrinsic": {
+          "description": "Estados que pone el navegador según lo que hace la persona (pasar el ratón, pulsar, llegar con el teclado…).",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/intrinsicState" }
+        },
+        "authored": {
+          "description": "Estados que decide quien usa el componente, con una prop (por ejemplo, error o desactivado).",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/authoredState" }
+        }
+      }
+    },
+    "anatomy": {
+      "description": "Partes de las que está hecho el componente, de fuera adentro.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/part" }
+    },
+    "tokens": {
+      "description": "Tokens que usa el componente. Solo de la capa component de tokens/tokens.json, con su ruta completa. Por ejemplo, «component.button.background.primary.default.rest».",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "description": "Ruta completa de un token de componente.",
+        "type": "string",
+        "pattern": "^component\\.[a-z][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+$"
+      }
+    },
+    "a11y": {
+      "description": "Cómo se usa el componente con teclado y con lector de pantalla (docs/accesibilidad.md).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "keyboard", "notes"],
+      "properties": {
+        "role": {
+          "description": "Papel del componente para el lector de pantalla: el rol ARIA, o el que le da su elemento HTML. «none» si no es más que un contenedor.",
+          "type": "string",
+          "pattern": "^[a-z]+$"
+        },
+        "keyboard": {
+          "description": "Teclas que funcionan con el componente y qué hace cada una. Vacío si no es interactivo.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/keyboardInteraction" }
+        },
+        "notes": {
+          "description": "Lo que hay que saber para que sea accesible: de dónde sale su nombre, qué se oculta al lector, qué nivel de encabezado usa…",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "usage": {
+      "description": "Si el componente sirve en cualquier sitio o solo en unas pantallas concretas.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope"],
+      "properties": {
+        "scope": {
+          "description": "«general» si sirve en cualquier pantalla; «specific» si solo tiene sentido en unas concretas.",
+          "enum": ["general", "specific"]
+        },
+        "where": {
+          "description": "Dónde tiene sentido el componente. Solo se escribe, y entonces es obligatorio, si scope es «specific». Por ejemplo, «Panel de datos y métricas».",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text" }
+        }
+      },
+      "if": { "properties": { "scope": { "const": "specific" } } },
+      "then": { "required": ["where"] },
+      "else": { "not": { "required": ["where"] } }
+    },
+    "governance": {
+      "description": "Qué puede cambiar un equipo en su pantalla sin pasar por el design system, y qué tiene que pedir al design system.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mayExtendLocally", "mustEscalateToDS"],
+      "properties": {
+        "mayExtendLocally": {
+          "description": "Lo que se puede ajustar en la propia pantalla sin cambiar el componente. Por ejemplo, «el ancho, con className».",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text" }
+        },
+        "mustEscalateToDS": {
+          "description": "Lo que no se cambia en la pantalla: hay que pedirlo al design system con una PR en Prisma. Por ejemplo, «una variante nueva» o «otro color».",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "composedOf": {
+      "description": "Opcional. Otros componentes de Prisma que este usa por dentro o que forman parte de él. Por ejemplo, Card usa CardHeader y CardFooter.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/componentName" }
+    },
+    "exceptions": {
+      "description": "Opcional. Reglas del design system que este componente no cumple, con el motivo y el ADR que lo permite.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/exception" }
+    },
+    "guidelines": {
+      "description": "Opcional. Cómo se usa bien el componente y cómo se combina con otros.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "do": {
+          "description": "Buenas prácticas: cómo se usa bien.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text" }
+        },
+        "dont": {
+          "description": "Malos usos que hay que evitar.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text" }
+        },
+        "combinesWith": {
+          "description": "Cómo se combina con otros componentes de Prisma.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/combination" }
+        }
+      }
+    },
+    "content": {
+      "description": "Opcional. Cómo se escribe el texto del componente: tono, largo, mayúsculas…",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rules"],
+      "properties": {
+        "rules": {
+          "description": "Reglas para escribir el texto. Por ejemplo, «Empieza por un verbo: Confirmar cita».",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text" }
+        },
+        "examples": {
+          "description": "Ejemplos de texto bien y mal escrito.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/contentExample" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "description": "Texto en español, no vacío.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "componentName": {
+      "description": "Nombre de un componente de Prisma, en PascalCase.",
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*$"
+    },
+    "prop": {
+      "description": "Una prop del componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "default", "required", "description", "inherited"],
+      "properties": {
+        "name": {
+          "description": "Nombre de la prop, igual que en el código. Para elegir el aspecto, el tamaño o el icono se usan las palabras de la tabla de P5 del ADR-001 (variant, size, icon, iconPosition, error).",
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*$|^aria-[a-z]+$|^data-[a-z-]+$"
+        },
+        "type": {
+          "description": "Tipo de la prop, como en TypeScript. Por ejemplo, «'primary' | 'secondary'», «boolean» o «ReactNode».",
+          "$ref": "#/$defs/text"
+        },
+        "default": {
+          "description": "Valor que toma si no se pone, tal y como se escribe en el código. null si no tiene valor por defecto.",
+          "type": ["string", "number", "boolean", "null"]
+        },
+        "required": {
+          "description": "true si es obligatoria.",
+          "type": "boolean"
+        },
+        "description": {
+          "description": "Para qué sirve la prop, en una frase.",
+          "$ref": "#/$defs/text"
+        },
+        "inherited": {
+          "description": "true si la prop viene de HTML (como onClick, disabled o type) y el componente solo la pasa a su elemento; false si es propia de Prisma.",
+          "type": "boolean"
+        }
+      },
+      "if": { "properties": { "required": { "const": true } } },
+      "then": { "properties": { "default": { "const": null } } }
+    },
+    "intrinsicState": {
+      "description": "Un estado que pone el navegador.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description"],
+      "properties": {
+        "name": {
+          "description": "Nombre del estado, como la pseudoclase CSS que lo activa.",
+          "enum": ["hover", "active", "focus", "focus-visible", "focus-within", "disabled", "checked", "invalid", "placeholder-shown", "visited"]
+        },
+        "description": {
+          "description": "Qué cambia en el componente en este estado.",
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "authoredState": {
+      "description": "Un estado que decide quien usa el componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "prop", "description"],
+      "properties": {
+        "name": {
+          "description": "Nombre del estado. Por ejemplo, «error» o «disabled».",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "prop": {
+          "description": "Prop que activa el estado. Tiene que estar en props.",
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*$"
+        },
+        "description": {
+          "description": "Qué cambia en el componente en este estado.",
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "part": {
+      "description": "Una parte del componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["part", "element", "optional", "description"],
+      "properties": {
+        "part": {
+          "description": "Nombre de la parte, en minúsculas y con guiones. Coincide con la parte de sus tokens cuando la tiene (por ejemplo, «label» o «header-icon»).",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "element": {
+          "description": "Elemento HTML (por ejemplo, «button», «label», «svg») o componente de Prisma (por ejemplo, «Badge») con el que se pinta la parte.",
+          "type": "string",
+          "pattern": "^([a-z][a-z0-9]*|[A-Z][A-Za-z0-9]*)$"
+        },
+        "optional": {
+          "description": "true si la parte puede no aparecer (por ejemplo, un icono que solo sale si se pasa).",
+          "type": "boolean"
+        },
+        "description": {
+          "description": "Qué es la parte y para qué sirve.",
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "keyboardInteraction": {
+      "description": "Una tecla o combinación y lo que hace.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keys", "action"],
+      "properties": {
+        "keys": {
+          "description": "Tecla o combinación, como se escribe en docs/accesibilidad.md. Por ejemplo, «Tab», «Mayúsculas + Tab», «Enter», «Espacio» o «Esc».",
+          "$ref": "#/$defs/text"
+        },
+        "action": {
+          "description": "Qué pasa al pulsarla.",
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "exception": {
+      "description": "Una regla que el componente no cumple, y por qué.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "reason", "adr"],
+      "properties": {
+        "rule": {
+          "description": "Regla que no se cumple, con su origen. Por ejemplo, «ADR-001, P1: todo valor visual sale de un token».",
+          "$ref": "#/$defs/text"
+        },
+        "reason": {
+          "description": "Por qué no se cumple.",
+          "$ref": "#/$defs/text"
+        },
+        "adr": {
+          "description": "ADR que permite la excepción. AGENTS.md pide un ADR para contradecir cualquier decisión.",
+          "type": "string",
+          "pattern": "^docs/adr/[0-9]{3}-[a-z0-9-]+\\.md$"
+        }
+      }
+    },
+    "combination": {
+      "description": "Cómo se combina con otro componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "how"],
+      "properties": {
+        "component": {
+          "description": "Componente de Prisma con el que se combina.",
+          "$ref": "#/$defs/componentName"
+        },
+        "how": {
+          "description": "Cómo se combinan bien. Por ejemplo, «Un Badge en el hueco action de CardHeader».",
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "contentExample": {
+      "description": "Un ejemplo de texto.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["correct"],
+      "properties": {
+        "correct": {
+          "description": "Texto bien escrito.",
+          "$ref": "#/$defs/text"
+        },
+        "incorrect": {
+          "description": "El mismo texto mal escrito.",
+          "$ref": "#/$defs/text"
+        },
+        "why": {
+          "description": "Por qué uno está bien y el otro no.",
+          "$ref": "#/$defs/text"
+        }
+      }
+    }
+  }
+}
