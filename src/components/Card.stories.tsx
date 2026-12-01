@@ -11,14 +11,14 @@ const meta = {
   component: Card,
   args: {
     variant: 'outlined',
-    padding: 'md',
+    size: 'md',
   },
   argTypes: {
     variant: {
       control: 'inline-radio',
       options: ['outlined', 'elevated', 'filled'],
     },
-    padding: { control: 'inline-radio', options: ['none', 'sm', 'md', 'lg'] },
+    size: { control: 'inline-radio', options: ['none', 'sm', 'md', 'lg'] },
   },
 } satisfies Meta<typeof Card>
 
@@ -39,8 +39,8 @@ export const Playground: Story = {
   render: (args) => (
     <Card {...args}>
       <CardHeader
-        icon={<IconPill />}
-        title="Ibuprofeno 600 mg"
+        iconStart={<IconPill />}
+        heading="Ibuprofeno 600 mg"
         description="1 comprimido cada 8 horas"
         action={<Badge variant="success">Tomada</Badge>}
       />
@@ -58,19 +58,19 @@ export const Variantes: Story = {
   render: (args) => (
     <div className="grid max-w-3xl grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-6">
       <Card {...args} variant="outlined">
-        <CardHeader icon={<IconPill />} title="Con borde" description="outlined" />
+        <CardHeader iconStart={<IconPill />} heading="Con borde" description="outlined" />
       </Card>
       <Card {...args} variant="elevated">
         <CardHeader
-          icon={<IconCalendarEvent />}
-          title="Con sombra"
+          iconStart={<IconCalendarEvent />}
+          heading="Con sombra"
           description="elevated"
         />
       </Card>
       <Card {...args} variant="filled">
         <CardHeader
-          icon={<IconChartBar />}
-          title="Con fondo"
+          iconStart={<IconChartBar />}
+          heading="Con fondo"
           description="filled"
         />
       </Card>
@@ -85,8 +85,8 @@ export const Cita: Story = {
   render: (args) => (
     <Card {...args}>
       <CardHeader
-        icon={<IconCalendarEvent />}
-        title="Revisión del dentista"
+        iconStart={<IconCalendarEvent />}
+        heading="Revisión del dentista"
         description="Martes 24, 10:30"
         action={<Badge variant="info">Próxima</Badge>}
       />
@@ -110,8 +110,8 @@ export const EspacioEstrecho: Story = {
       <div className="w-56">
         <Card {...args}>
           <CardHeader
-            icon={<IconPill />}
-            title="Ibuprofeno 600 mg"
+            iconStart={<IconPill />}
+            heading="Ibuprofeno 600 mg"
             description="1 comprimido cada 8 horas"
             action={<Badge variant="success">Tomada</Badge>}
           />
@@ -126,8 +126,8 @@ export const EspacioEstrecho: Story = {
       <div className="w-64">
         <Card {...args} variant="elevated">
           <CardHeader
-            icon={<IconCalendarEvent />}
-            title="Otorrinolaringología pediátrica"
+            iconStart={<IconCalendarEvent />}
+            heading="Otorrinolaringología pediátrica"
             description="Hospital Universitario Fundación Jiménez Díaz"
             action={<Badge variant="info">Próxima</Badge>}
           />
@@ -147,8 +147,8 @@ export const Teclado: Story = {
   render: (args) => (
     <Card {...args}>
       <CardHeader
-        icon={<IconCalendarEvent />}
-        title="Revisión del dentista"
+        iconStart={<IconCalendarEvent />}
+        heading="Revisión del dentista"
         description="Martes 24, 10:30"
         action={<Badge variant="info">Próxima</Badge>}
       />
@@ -187,8 +187,8 @@ export const NivelDelTitulo: Story = {
       <Card {...args}>
         <CardHeader
           headingLevel={2}
-          icon={<IconCalendarEvent />}
-          title="Revisión del dentista"
+          iconStart={<IconCalendarEvent />}
+          heading="Revisión del dentista"
           description="Martes 24, 10:30"
           action={<Badge variant="info">Próxima</Badge>}
         />

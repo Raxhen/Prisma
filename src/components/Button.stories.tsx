@@ -23,11 +23,11 @@ const meta = {
   argTypes: {
     variant: {
       control: 'inline-radio',
-      options: ['primary', 'secondary', 'ghost', 'danger'],
+      options: ['primary', 'secondary', 'ghost', 'error'],
     },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
-    iconLeft: { control: false },
-    iconRight: { control: false },
+    iconStart: { control: false },
+    iconEnd: { control: false },
   },
 } satisfies Meta<typeof Button>
 
@@ -50,7 +50,7 @@ export const Variantes: Story = {
       <Button {...args} variant="ghost">
         Sutil
       </Button>
-      <Button {...args} variant="danger" iconLeft={<IconTrash />}>
+      <Button {...args} variant="error" iconStart={<IconTrash />}>
         Borrar nota
       </Button>
     </div>
@@ -78,10 +78,10 @@ export const Tamaños: Story = {
 export const ConIconos: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button {...args} iconLeft={<IconPlus />}>
+      <Button {...args} iconStart={<IconPlus />}>
         Nueva cita
       </Button>
-      <Button {...args} variant="secondary" iconRight={<IconCheck />}>
+      <Button {...args} variant="secondary" iconEnd={<IconCheck />}>
         Marcar como tomada
       </Button>
     </div>
@@ -117,7 +117,7 @@ export const Teclado: Story = {
       </Button>
       <Button variant="secondary">Secundario</Button>
       <Button variant="ghost">Sutil</Button>
-      <Button variant="danger" iconLeft={<IconTrash />}>
+      <Button variant="error" iconStart={<IconTrash />}>
         Borrar nota
       </Button>
       <Button disabled>Desactivado</Button>
@@ -150,9 +150,9 @@ export const Teclado: Story = {
 export const SoloIcono: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-space-md">
-      <Button aria-label="Añadir cita" iconLeft={<IconPlus />} size="sm" />
-      <Button aria-label="Marcar como tomada" variant="secondary" iconLeft={<IconCheck />} />
-      <Button aria-label="Borrar nota" variant="danger" iconLeft={<IconTrash />} size="lg" />
+      <Button aria-label="Añadir cita" iconStart={<IconPlus />} size="sm" />
+      <Button aria-label="Marcar como tomada" variant="secondary" iconStart={<IconCheck />} />
+      <Button aria-label="Borrar nota" variant="error" iconStart={<IconTrash />} size="lg" />
     </div>
   ),
   play: async ({ canvasElement }) => {

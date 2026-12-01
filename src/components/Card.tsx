@@ -1,13 +1,13 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 type CardVariant = 'outlined' | 'elevated' | 'filled'
-type CardPadding = 'none' | 'sm' | 'md' | 'lg'
+type CardSize = 'none' | 'sm' | 'md' | 'lg'
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   /** Aspecto de la tarjeta: con borde, con sombra o con fondo de color. */
   variant?: CardVariant
-  /** Espacio interior de la tarjeta. */
-  padding?: CardPadding
+  /** Talla de la tarjeta: su espacio interior, de `none` (sin espacio) a `lg`. */
+  size?: CardSize
 }
 
 // Todas las clases de color, espaciado, radio, borde, tipografía y sombra salen de los
@@ -19,7 +19,7 @@ const variants: Record<CardVariant, string> = {
   filled: 'bg-card-background-filled',
 }
 
-const paddings: Record<CardPadding, string> = {
+const sizes: Record<CardSize, string> = {
   none: 'p-card-padding-none',
   sm: 'p-card-padding-sm',
   md: 'p-card-padding-md',
@@ -28,14 +28,14 @@ const paddings: Record<CardPadding, string> = {
 
 export function Card({
   variant = 'outlined',
-  padding = 'md',
+  size = 'md',
   className = '',
   children,
   ...rest
 }: CardProps) {
   return (
     <div
-      className={`min-w-0 rounded-card-radius ${variants[variant]} ${paddings[padding]} ${className}`}
+      className={`min-w-0 rounded-card-radius ${variants[variant]} ${sizes[size]} ${className}`}
       {...rest}
     >
       {children}
@@ -44,17 +44,20 @@ export function Card({
 }
 
 export interface CardHeaderProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
-  /** Título de la tarjeta. */
-  title: ReactNode
+  extends HTMLAttributes<HTMLDivElement> {
+  /**
+   * Encabezado de la tarjeta, el texto visible del título. No se llama `title` porque
+   * `title` es un atributo de HTML con otro significado (docs/prop-map.md).
+   */
+  heading: ReactNode
   /** Texto corto debajo del título. */
   description?: ReactNode
-  /** Icono que aparece a la izquierda del título. Es decorativo: el lector de pantalla no lo lee. */
-  icon?: ReactNode
-  /** Contenido a la derecha del título, por ejemplo un Badge. */
+  /** Icono delante del encabezado. Es decorativo: el lector de pantalla no lo lee. */
+  iconStart?: ReactNode
+  /** Contenido a la derecha del encabezado, por ejemplo un Badge. */
   action?: ReactNode
   /**
-   * Nivel del título: 2 para `h2`, 3 para `h3`… Elige el que toque para que los
+   * Nivel del encabezado: 2 para `h2`, 3 para `h3`… Elige el que toque para que los
    * encabezados de la pantalla vayan en orden (docs/accesibilidad.md, regla 4): por
    * ejemplo, 2 si la tarjeta va justo debajo del `h1`. El tamaño de la letra no cambia.
    */
@@ -62,9 +65,9 @@ export interface CardHeaderProps
 }
 
 export function CardHeader({
-  title,
+  heading,
   description,
-  icon,
+  iconStart,
   action,
   headingLevel = 3,
   className = '',
@@ -73,18 +76,18 @@ export function CardHeader({
   const Heading = `h${headingLevel}` as const
   return (
     // flex-wrap: si no hay sitio, la etiqueta de la derecha (action) baja a otra línea
-    // en vez de montarse sobre el título.
+    // en vez de montarse sobre el encabezado.
     <div className={`flex flex-wrap items-start gap-card-header-gap ${className}`} {...rest}>
-      {icon && (
+      {iconStart && (
         <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-card-header-icon-radius bg-card-header-icon-background-primary text-card-header-icon-icon-primary [&_svg]:size-5">
-          {icon}
+          {iconStart}
         </span>
       )}
       {/* basis-24: el texto necesita al menos 6rem; hyphens-auto y wrap-anywhere: las palabras
           largas se parten (con guion si se puede) en vez de salirse de la tarjeta. */}
       <div className="min-w-0 flex-1 basis-24 hyphens-auto">
-        <Heading className="text-card-title wrap-anywhere text-card-title-text-neutral">
-          {title}
+        <Heading className="text-card-heading wrap-anywhere text-card-heading-text-neutral">
+          {heading}
         </Heading>
         {description && (
           <p className="mt-space-2xs text-card-description wrap-anywhere text-card-description-text-neutral">

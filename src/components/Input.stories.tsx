@@ -16,7 +16,7 @@ const meta = {
   },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
-    icon: { control: false },
+    iconStart: { control: false },
   },
   decorators: [
     (Story) => (
@@ -39,7 +39,7 @@ export const ConAyuda: Story = {
     type: 'email',
     placeholder: 'nombre@correo.com',
     hint: 'Te enviaremos los recordatorios aquí.',
-    icon: <IconMail />,
+    iconStart: <IconMail />,
     required: true,
   },
 }
@@ -48,7 +48,7 @@ export const ConError: Story = {
   args: {
     label: 'Fecha de nacimiento',
     defaultValue: '31/02/1990',
-    error: 'Esta fecha no existe. Revisa el día y el mes.',
+    errorMessage: 'Esta fecha no existe. Revisa el día y el mes.',
   },
 }
 
@@ -58,7 +58,7 @@ export const Tamaños: Story = {
     <div className="flex flex-col gap-4">
       <Input {...args} size="sm" label="Pequeño" />
       <Input {...args} size="md" label="Mediano" />
-      <Input {...args} size="lg" label="Grande" icon={<IconSearch />} />
+      <Input {...args} size="lg" label="Grande" iconStart={<IconSearch />} />
     </div>
   ),
 }
@@ -79,7 +79,7 @@ export const Teclado: Story = {
   render: () => (
     <div className="flex flex-col gap-space-lg">
       <Input label="Nombre" />
-      <Input label="Fecha de nacimiento" error="Esta fecha no existe." />
+      <Input label="Fecha de nacimiento" errorMessage="Esta fecha no existe." />
       <Input label="Número de paciente" defaultValue="FH-00231" disabled />
     </div>
   ),

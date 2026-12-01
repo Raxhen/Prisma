@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
-type BadgeVariant = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
+type BadgeVariant = 'neutral' | 'info' | 'success' | 'warning' | 'error'
 type BadgeSize = 'sm' | 'md'
 
 export interface BadgeProps
@@ -9,8 +9,8 @@ export interface BadgeProps
   variant?: BadgeVariant
   /** Tamaño de la etiqueta. */
   size?: BadgeSize
-  /** Icono que aparece antes del texto. Es decorativo: el lector de pantalla no lo lee. */
-  icon?: ReactNode
+  /** Icono delante del texto. Es decorativo: el lector de pantalla no lo lee. */
+  iconStart?: ReactNode
   /**
    * Texto de la etiqueta. Es obligatorio: el color y el icono solos no dicen nada a un
    * lector de pantalla (docs/accesibilidad.md, regla 3).
@@ -26,7 +26,7 @@ const variants: Record<BadgeVariant, string> = {
   info: 'border-badge-border-info bg-badge-background-info text-badge-text-info [&_svg]:text-badge-icon-info',
   success: 'border-badge-border-success bg-badge-background-success text-badge-text-success [&_svg]:text-badge-icon-success',
   warning: 'border-badge-border-warning bg-badge-background-warning text-badge-text-warning [&_svg]:text-badge-icon-warning',
-  danger: 'border-badge-border-danger bg-badge-background-danger text-badge-text-danger [&_svg]:text-badge-icon-danger',
+  error: 'border-badge-border-error bg-badge-background-error text-badge-text-error [&_svg]:text-badge-icon-error',
 }
 
 // Los iconos todavía no tienen tokens de tamaño.
@@ -38,7 +38,7 @@ const sizes: Record<BadgeSize, string> = {
 export function Badge({
   variant = 'neutral',
   size = 'md',
-  icon,
+  iconStart,
   className = '',
   children,
   ...rest
@@ -48,7 +48,7 @@ export function Badge({
       className={`inline-flex items-center gap-badge-gap rounded-badge-radius border-width-badge whitespace-nowrap ${variants[variant]} ${sizes[size]} ${className}`}
       {...rest}
     >
-      {icon && <span aria-hidden="true" className="contents">{icon}</span>}
+      {iconStart && <span aria-hidden="true" className="contents">{iconStart}</span>}
       {children}
     </span>
   )

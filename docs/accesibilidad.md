@@ -112,13 +112,13 @@ Cada componente interactivo tiene un nombre que el lector puede leer. Sale de un
 ✅ **Correcto:** un botón que solo tiene un icono, con un `aria-label` que dice lo que hace.
 
 ```tsx
-<Button aria-label="Borrar nota" iconLeft={<IconTrash />} />
+<Button aria-label="Borrar nota" iconStart={<IconTrash />} />
 ```
 
 ❌ **Incorrecto:** el mismo botón sin nombre. El lector de pantalla solo dice «botón».
 
 ```tsx
-<Button iconLeft={<IconTrash />} />
+<Button iconStart={<IconTrash />} />
 ```
 
 ❌ **Incorrecto también:** un campo con un texto de ejemplo, pero sin etiqueta. El texto de ejemplo desaparece al escribir y no sirve de nombre.

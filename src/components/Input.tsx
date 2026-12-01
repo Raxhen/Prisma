@@ -12,10 +12,15 @@ export interface InputProps
   label: string
   /** Ayuda que aparece debajo del campo. */
   hint?: string
-  /** Mensaje de error. Si existe, el campo se marca en rojo. */
-  error?: string
-  /** Icono que aparece dentro del campo, a la izquierda. Es decorativo: el lector de pantalla no lo lee. */
-  icon?: ReactNode
+  /**
+   * Marca el campo como no válido: borde y anillo de foco rojos, y `aria-invalid`. Si no
+   * se pone, el campo es no válido cuando tiene `errorMessage`.
+   */
+  invalid?: boolean
+  /** Texto del error. Se enseña debajo del campo, unido a él, cuando el campo no es válido. */
+  errorMessage?: string
+  /** Icono delante del texto, dentro del campo. Es decorativo: el lector de pantalla no lo lee. */
+  iconStart?: ReactNode
   /** Tamaño del campo. */
   size?: InputSize
 }
@@ -33,8 +38,9 @@ const sizes: Record<InputSize, string> = {
 export function Input({
   label,
   hint,
-  error,
-  icon,
+  invalid,
+  errorMessage,
+  iconStart,
   size = 'md',
   id,
   className = '',
@@ -45,8 +51,10 @@ export function Input({
   const inputId = id || autoId
   const hintId = `${inputId}-hint`
   const errorId = `${inputId}-error`
+  const isInvalid = invalid ?? Boolean(errorMessage)
+  const showError = isInvalid && Boolean(errorMessage)
   const describedBy =
-    [error ? errorId : null, hint ? hintId : null, extraDescribedBy]
+    [showError ? errorId : null, hint ? hintId : null, extraDescribedBy]
       .filter(Boolean)
       .join(' ') || undefined
 
@@ -73,20 +81,20 @@ export function Input({
         className={
           `flex items-center gap-input-icon-gap rounded-input-radius border-width-input bg-input-background-neutral px-input-padding-x ` +
           `has-disabled:cursor-not-allowed has-disabled:bg-input-background-neutral-disabled ` +
-          (error
+          (isInvalid
             ? 'border-input-border-danger focus-within:focus-ring-input-danger'
             : 'border-input-border-neutral focus-within:focus-ring-input-primary')
         }
       >
-        {icon && (
+        {iconStart && (
           <span aria-hidden="true" className="pointer-events-none flex shrink-0 items-center text-input-icon-neutral [&_svg]:size-5">
-            {icon}
+            {iconStart}
           </span>
         )}
         <input
           {...rest}
           id={inputId}
-          aria-invalid={error ? true : rest['aria-invalid']}
+          aria-invalid={isInvalid || undefined}
           aria-describedby={describedBy}
           className={
             `min-w-0 flex-1 bg-transparent text-input-text-neutral outline-none placeholder:text-input-placeholder-text-neutral ` +
@@ -95,9 +103,9 @@ export function Input({
         />
       </div>
 
-      {error && (
+      {showError && (
         <p id={errorId} className="text-input-error text-input-error-text-danger">
-          {error}
+          {errorMessage}
         </p>
       )}
       {hint && (
