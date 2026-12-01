@@ -4,9 +4,7 @@ Qué nombre lleva cada prop y cada valor de `variant` en los componentes de Pris
 
 **La regla para elegir:** se usa siempre el nombre que una persona o un agente de IA escribiría sin pensar, el más habitual en React y en las librerías conocidas. Los sinónimos se prohíben, aunque sean igual de buenos, para que nadie tenga que adivinar.
 
-> **Estado:** Button, Input, Card y Badge, sus contratos y sus historias ya siguen este mapa.
->
-> Este mapa sustituye a la tabla de vocabulario del principio P5 del [ADR-001](adr/001-alcance.md) (`icon` + `iconPosition`, `danger` como valor de `variant` y `error` como mensaje de error). El cambio se decidirá en el ADR-002. Hasta que se apruebe, los dos documentos no coinciden.
+> **Estado:** este mapa es la fuente de los nombres que decide el [ADR-002](adr/002-api.md), que sustituye a la tabla de vocabulario del principio P5 del [ADR-001](adr/001-alcance.md).
 
 ---
 

@@ -29,8 +29,9 @@ Las decisiones del design system se escriben como ADR, documentos cortos que exp
 
 - **Léelas antes de proponer cualquier cambio** que afecte al alcance de Prisma o a sus principios.
 - **Nunca las contradigas sin escribir un ADR nuevo** que explique el cambio y por qué. Si una tarea pide algo que choca con un ADR, avisa antes de hacerlo.
-- **Cada ADR nuevo se apunta en la lista de abajo**, en la misma PR que lo crea.
+- **Cada ADR nuevo se apunta en la tabla de abajo**, en la misma PR que lo crea: una fila por ADR.
 
 | ADR | Qué decide |
 |---|---|
 | [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué productos cubre Prisma, que el color principal es `emerald` y los cinco principios que debe cumplir todo: tokens, componentes en vez de copias, accesibilidad (AA, y 7:1 en la información médica), modo claro y oscuro, y un nombre para cada significado. |
+| [ADR-002 · Nombres de props y variantes](docs/adr/002-api.md) | Cómo se llaman las props y los valores de `variant`: siempre el nombre que un agente usaría por defecto, sin sinónimos, según `docs/prop-map.md` (la única fuente). Los atributos de HTML no se renombran ni se usan para otra cosa, y un nombre nuevo se añade al mapa en la misma PR que lo usa y lo aprueba Raxhen. Sustituye a la tabla de vocabulario de P5 del ADR-001. |
