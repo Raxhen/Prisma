@@ -20,11 +20,11 @@
       "inherited": false
     },
     {
-      "name": "padding",
+      "name": "size",
       "type": "'none' | 'sm' | 'md' | 'lg'",
       "default": "'md'",
       "required": false,
-      "description": "Espacio interior: 0, 16, 24 o 32 px.",
+      "description": "Talla de la tarjeta, que es su espacio interior: 0, 16, 24 o 32 px.",
       "inherited": false
     },
     {
@@ -44,11 +44,11 @@
       "inherited": true
     },
     {
-      "name": "title",
+      "name": "heading",
       "type": "ReactNode",
       "default": null,
       "required": true,
-      "description": "CardHeader: título de la tarjeta. Obligatorio en CardHeader.",
+      "description": "CardHeader: encabezado de la tarjeta, el texto visible del título. Obligatorio en CardHeader. No se llama title porque title es un atributo de HTML.",
       "inherited": false
     },
     {
@@ -56,15 +56,15 @@
       "type": "ReactNode",
       "default": null,
       "required": false,
-      "description": "CardHeader: texto corto debajo del título.",
+      "description": "CardHeader: texto corto debajo del encabezado.",
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "ReactNode",
       "default": null,
       "required": false,
-      "description": "CardHeader: icono a la izquierda del título, en una caja de color. Es decorativo: queda oculto al lector de pantalla.",
+      "description": "CardHeader: icono delante del encabezado, en una caja de color. Es decorativo: queda oculto al lector de pantalla.",
       "inherited": false
     },
     {
@@ -72,7 +72,7 @@
       "type": "ReactNode",
       "default": null,
       "required": false,
-      "description": "CardHeader: contenido a la derecha del título, por ejemplo un Badge. Si no cabe, baja a otra línea.",
+      "description": "CardHeader: contenido a la derecha del encabezado, por ejemplo un Badge. Si no cabe, baja a otra línea.",
       "inherited": false
     },
     {
@@ -80,7 +80,7 @@
       "type": "2 | 3 | 4 | 5 | 6",
       "default": 3,
       "required": false,
-      "description": "CardHeader: nivel del título (h2, h3…), para que los encabezados de la pantalla vayan en orden. No cambia el tamaño de la letra.",
+      "description": "CardHeader: nivel del encabezado (h2, h3…), para que los encabezados de la pantalla vayan en orden. No cambia el tamaño de la letra.",
       "inherited": false
     }
   ],
@@ -99,7 +99,7 @@
       "part": "header",
       "element": "CardHeader",
       "optional": true,
-      "description": "Cabecera con icono, título, descripción y acción."
+      "description": "Cabecera con icono, encabezado, descripción y acción."
     },
     {
       "part": "header-icon",
@@ -108,22 +108,22 @@
       "description": "Caja de color con el icono de la cabecera, oculta al lector (aria-hidden)."
     },
     {
-      "part": "title",
+      "part": "heading",
       "element": "h3",
       "optional": false,
-      "description": "Título de la cabecera. Es un h3 si no se pone headingLevel."
+      "description": "Encabezado de la cabecera (heading). Es un h3 si no se pone headingLevel."
     },
     {
       "part": "description",
       "element": "p",
       "optional": true,
-      "description": "Texto corto debajo del título."
+      "description": "Texto corto debajo del encabezado."
     },
     {
       "part": "action",
       "element": "div",
       "optional": true,
-      "description": "Hueco a la derecha del título, por ejemplo para un Badge."
+      "description": "Hueco a la derecha del encabezado, por ejemplo para un Badge."
     },
     {
       "part": "content",
@@ -154,27 +154,27 @@
     "component.card.header-icon.icon.primary.default.rest",
     "component.card.header-icon.radius.default",
     "component.card.header.spacing.gap",
+    "component.card.heading.font-size.default",
+    "component.card.heading.font-weight.default",
+    "component.card.heading.line-height.default",
+    "component.card.heading.text.neutral.default.rest",
     "component.card.radius.default",
     "component.card.shadow.elevated",
     "component.card.spacing.padding.lg",
     "component.card.spacing.padding.md",
     "component.card.spacing.padding.none",
-    "component.card.spacing.padding.sm",
-    "component.card.title.font-size.default",
-    "component.card.title.font-weight.default",
-    "component.card.title.line-height.default",
-    "component.card.title.text.neutral.default.rest"
+    "component.card.spacing.padding.sm"
   ],
   "a11y": {
     "role": "none",
     "keyboard": [],
     "notes": [
       "No es interactiva: Tab no se para en la tarjeta ni en su cabecera, y va directo a los botones o enlaces que tenga dentro, en orden.",
-      "Lector de pantalla (regla 4): el título es un encabezado. Elige headingLevel para que los encabezados de la pantalla vayan en orden (por ejemplo, 2 si la tarjeta va justo debajo del h1).",
+      "Lector de pantalla (regla 4): heading se pinta como un encabezado. Elige headingLevel para que los encabezados de la pantalla vayan en orden (por ejemplo, 2 si la tarjeta va justo debajo del h1).",
       "Lector de pantalla (regla 4): el icono de la cabecera es decorativo y queda oculto (aria-hidden).",
       "Nombre accesible (regla 3): no tiene nombre propio porque no es interactiva. Los botones del pie necesitan el suyo, como cualquier Button.",
       "Contraste (regla 1): sus 7 combinaciones de color, en modo claro y oscuro, están en docs/contraste.md y pasan, en las tres variantes.",
-      "Pruebas de Storybook: Card → Teclado (Tab salta la tarjeta y su etiqueta y pasa por los botones del pie con el anillo doble) y Card → NivelDelTitulo (el título es un h2 y el icono está oculto) pasan en modo claro y oscuro.",
+      "Pruebas de Storybook: Card → Teclado (Tab salta la tarjeta y su etiqueta y pasa por los botones del pie con el anillo doble) y Card → NivelDelTitulo (el encabezado es un h2 y el icono está oculto) pasan en modo claro y oscuro.",
       "Panel de accesibilidad de Storybook (test: 'error'): sus 6 historias no tienen fallos, ni en modo claro ni en modo oscuro."
     ]
   },

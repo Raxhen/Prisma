@@ -4,7 +4,9 @@ Qué nombre lleva cada prop y cada valor de `variant` en los componentes de Pris
 
 **La regla para elegir:** se usa siempre el nombre que una persona o un agente de IA escribiría sin pensar, el más habitual en React y en las librerías conocidas. Los sinónimos se prohíben, aunque sean igual de buenos, para que nadie tenga que adivinar.
 
-> **Estado:** este mapa sustituye a la tabla de vocabulario del principio P5 del [ADR-001](adr/001-alcance.md) (`icon` + `iconPosition`, `danger` como valor de `variant` y `error` como mensaje de error). El cambio se decidirá en el ADR-002. Hasta que se apruebe, los dos documentos no coinciden.
+> **Estado:** Button, Input, Card y Badge, sus contratos y sus historias ya siguen este mapa.
+>
+> Este mapa sustituye a la tabla de vocabulario del principio P5 del [ADR-001](adr/001-alcance.md) (`icon` + `iconPosition`, `danger` como valor de `variant` y `error` como mensaje de error). El cambio se decidirá en el ADR-002. Hasta que se apruebe, los dos documentos no coinciden.
 
 ---
 
@@ -13,15 +15,16 @@ Qué nombre lleva cada prop y cada valor de `variant` en los componentes de Pris
 | Correcto | Prohibido | Notas |
 |---|---|---|
 | `variant` | `kind`, `appearance`, `intent`, `color`, `type` | Elige el aspecto del componente. Sus valores están en la sección 2. `type` está prohibido porque ya es un atributo de HTML con otro significado (sección 3). |
-| `size` | `padding`, `scale`, `dimension` | Elige la talla: `sm`, `md`, `lg`. Vale también cuando lo que cambia es el espacio interior, como en Card. |
+| `size` | `padding`, `scale`, `dimension` | Elige la talla: `sm`, `md`, `lg`. Vale también cuando lo que cambia es el espacio interior, como en Card, que además tiene `none`. |
 | `isLoading` | `loading`, `busy`, `pending` | Booleana. Mientras es `true`, el componente enseña que está trabajando y no se puede usar. Ningún componente la tiene todavía. |
 | `disabled` | `isDisabled`, `inactive` | Booleana. Es el atributo de HTML, así que no lleva `is`, aunque `isLoading` sí. |
-| `invalid` | `isInvalid`, `hasError`, `error` (como booleana) | Booleana. Marca el campo como no válido: borde rojo y `aria-invalid`. Va junto con `errorMessage`. |
+| `invalid` | `isInvalid`, `hasError`, `error` (como booleana) | Booleana. Marca el campo como no válido: borde rojo y `aria-invalid`. Va junto con `errorMessage`. En Input, si no se pone, el campo es no válido cuando tiene `errorMessage`. |
 | `errorMessage` | `error`, `errorText`, `helperText` (para el error) | Texto del error que se enseña debajo del campo y que lee el lector de pantalla. |
 | `onClick` | `onPress`, `onTap`, `onAction` | Lo que pasa al pulsar, con el ratón, con Enter o con Espacio. |
 | `onSubmit` | `onSend`, `onSave`, `onConfirm` | Lo que pasa al enviar un formulario. |
 | `onChange` | `onValueChange`, `onUpdate`, `onInput` | Lo que pasa cuando cambia el valor de un campo. |
 | `label` | `text`, `caption`, `name`, `title` | Nombre visible de un campo, que es también su nombre para el lector de pantalla. `name` y `title` son atributos de HTML con otro significado (sección 3). |
+| `heading` | `title`, `header`, `headline` | Encabezado visible de una tarjeta o de una sección, como el de CardHeader. No se llama `title` porque `title` es un atributo de HTML (sección 3). Su nivel (`h2`, `h3`…) se elige con `headingLevel`. |
 | `children` | `content`, `text`, `body` | Lo que va dentro del componente, como el texto de un botón o de una etiqueta. |
 | `iconStart` | `iconPosition`, `leftIcon`, `startIcon`, `iconLeft` | Icono **delante** del texto. Se dice *start* y no *left* porque en los idiomas que se escriben de derecha a izquierda va a la derecha. Un componente con un solo icono, como Input, Badge o CardHeader, también lo llama `iconStart`, para que sea el mismo nombre en todos. |
 | `iconEnd` | `iconPosition`, `rightIcon`, `endIcon`, `iconRight` | Icono **detrás** del texto. |
@@ -35,7 +38,7 @@ Qué nombre lleva cada prop y cada valor de `variant` en los componentes de Pris
 | `primary` | `brand`, `main` | La acción principal de la pantalla. Usa los tokens del rol **`primary`**: el verde de la marca, que en otros sitios se llama *brand*. Por ejemplo, `component.button.background.primary…` → `semantic.color.background.primary…`. |
 | `secondary` | `outline`, `default` | Una alternativa a la acción principal, con borde y sin color de marca. Usa los tokens del rol **`neutral`**: fondo, texto y borde neutros. |
 | `ghost` | `tertiary`, `text`, `link`, `subtle` | Una acción discreta, sin fondo en reposo. Usa el texto del rol **`primary`** y los fondos del rol **`neutral`** al pasar el ratón y al pulsar. |
-| `error` | `danger`, `destructive` | Una acción que borra algo o un problema. Usa los tokens del rol **`danger`**: el rojo. `danger` sale hoy como valor de `variant` en Button y en Badge, y como rol de los tokens. Como valor de `variant` queda prohibido; el rol de los tokens sigue llamándose `danger` hasta que se decida otra cosa. |
+| `error` | `danger`, `destructive` | Una acción que borra algo o un problema. Usa los tokens del rol **`danger`**: el rojo. `danger` era el valor de `variant` en Button y en Badge, y sigue siendo el nombre del rol en los tokens semánticos. Como valor de `variant` queda prohibido. Los tokens de componente de esta variante ya se llaman `…error…` (por ejemplo, `component.button.background.error…`) y apuntan a los semánticos `…danger…`. |
 
 Estos cuatro valores son los de **énfasis**, los que eligen lo importante que es una acción. Los valores de intención de Badge (`neutral`, `info`, `success` y `warning`) y los de superficie de Card (`outlined`, `elevated` y `filled`) no entran en este mapa todavía.
 

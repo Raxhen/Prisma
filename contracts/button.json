@@ -13,10 +13,10 @@
   "props": [
     {
       "name": "variant",
-      "type": "'primary' | 'secondary' | 'ghost' | 'danger'",
+      "type": "'primary' | 'secondary' | 'ghost' | 'error'",
       "default": "'primary'",
       "required": false,
-      "description": "Aspecto del botón: primary es la acción principal de la pantalla; secondary, una alternativa; ghost, una acción discreta; danger, una acción que borra algo.",
+      "description": "Aspecto del botón: primary es la acción principal de la pantalla; secondary, una alternativa; ghost, una acción discreta; error, una acción que borra algo.",
       "inherited": false
     },
     {
@@ -44,19 +44,19 @@
       "inherited": true
     },
     {
-      "name": "iconLeft",
+      "name": "iconStart",
       "type": "ReactNode",
       "default": null,
       "required": false,
-      "description": "Icono antes del texto. Es decorativo: queda oculto al lector de pantalla.",
+      "description": "Icono delante del texto. Es decorativo: queda oculto al lector de pantalla.",
       "inherited": false
     },
     {
-      "name": "iconRight",
+      "name": "iconEnd",
       "type": "ReactNode",
       "default": null,
       "required": false,
-      "description": "Icono después del texto. Es decorativo: queda oculto al lector de pantalla.",
+      "description": "Icono detrás del texto. Es decorativo: queda oculto al lector de pantalla.",
       "inherited": false
     },
     {
@@ -136,10 +136,10 @@
       "description": "El propio botón: fondo, borde, relleno, radio y anillo de foco."
     },
     {
-      "part": "icon-left",
+      "part": "icon-start",
       "element": "svg",
       "optional": true,
-      "description": "Icono antes del texto, dentro de una caja oculta al lector (aria-hidden). Si el botón no tiene texto, la caja es un cuadrado del alto de una línea."
+      "description": "Icono delante del texto, dentro de una caja oculta al lector (aria-hidden). Si el botón no tiene texto, la caja es un cuadrado del alto de una línea."
     },
     {
       "part": "label",
@@ -148,17 +148,17 @@
       "description": "El texto del botón, que va directamente dentro de button. Falta si el botón solo tiene un icono."
     },
     {
-      "part": "icon-right",
+      "part": "icon-end",
       "element": "svg",
       "optional": true,
-      "description": "Icono después del texto, oculto al lector (aria-hidden)."
+      "description": "Icono detrás del texto, oculto al lector (aria-hidden)."
     }
   ],
   "tokens": [
-    "component.button.background.danger.default.active",
-    "component.button.background.danger.default.disabled",
-    "component.button.background.danger.default.hover",
-    "component.button.background.danger.default.rest",
+    "component.button.background.error.default.active",
+    "component.button.background.error.default.disabled",
+    "component.button.background.error.default.hover",
+    "component.button.background.error.default.rest",
     "component.button.background.ghost.default.active",
     "component.button.background.ghost.default.hover",
     "component.button.background.primary.default.active",
@@ -179,8 +179,8 @@
     "component.button.font-size.md",
     "component.button.font-size.sm",
     "component.button.font-weight.default",
-    "component.button.icon.danger.default.disabled",
-    "component.button.icon.danger.default.rest",
+    "component.button.icon.error.default.disabled",
+    "component.button.icon.error.default.rest",
     "component.button.icon.ghost.default.disabled",
     "component.button.icon.ghost.default.rest",
     "component.button.icon.primary.default.disabled",
@@ -198,8 +198,8 @@
     "component.button.spacing.padding-y.lg",
     "component.button.spacing.padding-y.md",
     "component.button.spacing.padding-y.sm",
-    "component.button.text.danger.default.disabled",
-    "component.button.text.danger.default.rest",
+    "component.button.text.error.default.disabled",
+    "component.button.text.error.default.rest",
     "component.button.text.ghost.default.disabled",
     "component.button.text.ghost.default.rest",
     "component.button.text.primary.default.disabled",

@@ -21,7 +21,7 @@
     },
     {
       "name": "variant",
-      "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+      "type": "'neutral' | 'info' | 'success' | 'warning' | 'error'",
       "default": "'neutral'",
       "required": false,
       "description": "Color según el significado: neutro, informativo, correcto, aviso o problema.",
@@ -36,11 +36,11 @@
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "ReactNode",
       "default": null,
       "required": false,
-      "description": "Icono antes del texto. Es decorativo: queda oculto al lector de pantalla.",
+      "description": "Icono delante del texto. Es decorativo: queda oculto al lector de pantalla.",
       "inherited": false
     },
     {
@@ -64,10 +64,10 @@
       "description": "La etiqueta: fondo, borde, radio y relleno según su variante y tamaño."
     },
     {
-      "part": "icon",
+      "part": "icon-start",
       "element": "svg",
       "optional": true,
-      "description": "Icono antes del texto, oculto al lector (aria-hidden)."
+      "description": "Icono delante del texto, oculto al lector (aria-hidden)."
     },
     {
       "part": "label",
@@ -77,13 +77,13 @@
     }
   ],
   "tokens": [
-    "component.badge.background.danger.default.rest",
+    "component.badge.background.error.default.rest",
     "component.badge.background.info.default.rest",
     "component.badge.background.neutral.default.rest",
     "component.badge.background.success.default.rest",
     "component.badge.background.warning.default.rest",
     "component.badge.border-width.default",
-    "component.badge.border.danger.default.rest",
+    "component.badge.border.error.default.rest",
     "component.badge.border.info.default.rest",
     "component.badge.border.neutral.default.rest",
     "component.badge.border.success.default.rest",
@@ -91,7 +91,7 @@
     "component.badge.font-size.md",
     "component.badge.font-size.sm",
     "component.badge.font-weight.default",
-    "component.badge.icon.danger.default.rest",
+    "component.badge.icon.error.default.rest",
     "component.badge.icon.info.default.rest",
     "component.badge.icon.neutral.default.rest",
     "component.badge.icon.success.default.rest",
@@ -104,7 +104,7 @@
     "component.badge.spacing.padding-x.sm",
     "component.badge.spacing.padding-y.md",
     "component.badge.spacing.padding-y.sm",
-    "component.badge.text.danger.default.rest",
+    "component.badge.text.error.default.rest",
     "component.badge.text.info.default.rest",
     "component.badge.text.neutral.default.rest",
     "component.badge.text.success.default.rest",

@@ -28,19 +28,27 @@
       "inherited": false
     },
     {
-      "name": "error",
-      "type": "string",
+      "name": "invalid",
+      "type": "boolean",
       "default": null,
       "required": false,
-      "description": "Mensaje de error. Si existe, el borde y el foco se ponen en rojo, el campo se marca como no válido y el lector lee el mensaje.",
+      "description": "Marca el campo como no válido: borde y anillo de foco rojos, y aria-invalid. Si no se pone, el campo es no válido cuando tiene errorMessage.",
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "errorMessage",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto del error. Se enseña debajo del campo y el lector lo lee, cuando el campo no es válido.",
+      "inherited": false
+    },
+    {
+      "name": "iconStart",
       "type": "ReactNode",
       "default": null,
       "required": false,
-      "description": "Icono dentro del campo, a la izquierda. Es decorativo: queda oculto al lector de pantalla.",
+      "description": "Icono delante del texto, dentro del campo. Es decorativo: queda oculto al lector de pantalla.",
       "inherited": false
     },
     {
@@ -137,9 +145,9 @@
     ],
     "authored": [
       {
-        "name": "error",
-        "prop": "error",
-        "description": "Borde y anillo de foco rojos, aria-invalid y el mensaje de error debajo, unido al campo."
+        "name": "invalid",
+        "prop": "invalid",
+        "description": "Borde y anillo de foco rojos y aria-invalid; si hay errorMessage, el mensaje sale debajo, unido al campo. Se activa también solo con errorMessage."
       },
       {
         "name": "disabled",
@@ -179,10 +187,10 @@
       "description": "Caja con borde, fondo, radio y anillo de foco que envuelve el icono y el campo."
     },
     {
-      "part": "icon",
+      "part": "icon-start",
       "element": "svg",
       "optional": true,
-      "description": "Icono a la izquierda del campo, oculto al lector (aria-hidden)."
+      "description": "Icono delante del texto del campo, oculto al lector (aria-hidden)."
     },
     {
       "part": "field",
@@ -194,7 +202,7 @@
       "part": "error",
       "element": "p",
       "optional": true,
-      "description": "Mensaje de error debajo del campo, unido con aria-describedby."
+      "description": "Mensaje de error (errorMessage) debajo del campo, unido con aria-describedby. Solo sale si el campo no es válido."
     },
     {
       "part": "hint",
@@ -263,10 +271,10 @@
     "notes": [
       "El rol depende de type: textbox para text, email y tel; searchbox para search.",
       "Nombre accesible (regla 3): sale de label, que es obligatoria y visible, y está unida al campo con htmlFor. El texto de ejemplo no sirve de nombre.",
-      "La ayuda (hint) y el error se unen al campo con aria-describedby, y el error añade aria-invalid. Si se pasa otro aria-describedby, se suma a estos.",
+      "La ayuda (hint) y el mensaje de error (errorMessage) se unen al campo con aria-describedby, e invalid añade aria-invalid. Si se pasa otro aria-describedby, se suma a estos.",
       "Obligatorio: el asterisco está oculto al lector; el lector anuncia «obligatorio» por el atributo required.",
       "Lector de pantalla (regla 4): el icono es decorativo y queda oculto (aria-hidden).",
-      "Teclado y foco (regla 2): es un input de HTML. El anillo de foco doble va en la caja con borde, con focus-ring-input-primary o, con error, focus-ring-input-danger. El input no tiene contorno propio (outline-none). Si está desactivado, Tab se lo salta.",
+      "Teclado y foco (regla 2): es un input de HTML. El anillo de foco doble va en la caja con borde, con focus-ring-input-primary o, si no es válido, focus-ring-input-danger. El input no tiene contorno propio (outline-none). Si está desactivado, Tab se lo salta.",
       "Zona táctil (ADR-001, P3): mide 46, 50 o 62 px de alto, contando el borde.",
       "Contraste (regla 1): sus 10 combinaciones de color, en modo claro y oscuro, están en docs/contraste.md y pasan: 9 con su mínimo y 1 exenta, la del estado desactivado.",
       "Pruebas de Storybook: Input → Teclado (recorre los campos con Tab, comprueba el anillo en la caja, que se puede escribir y que se salta el desactivado) pasa en modo claro y oscuro.",

@@ -16,10 +16,10 @@ const meta = {
   argTypes: {
     variant: {
       control: 'inline-radio',
-      options: ['neutral', 'info', 'success', 'warning', 'danger'],
+      options: ['neutral', 'info', 'success', 'warning', 'error'],
     },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
-    icon: { control: false },
+    iconStart: { control: false },
   },
 } satisfies Meta<typeof Badge>
 
@@ -39,13 +39,13 @@ export const Variantes: Story = {
       <Badge {...args} variant="info">
         Informativo
       </Badge>
-      <Badge {...args} variant="success" icon={<IconCheck />}>
+      <Badge {...args} variant="success" iconStart={<IconCheck />}>
         Correcto
       </Badge>
-      <Badge {...args} variant="warning" icon={<IconAlertTriangle />}>
+      <Badge {...args} variant="warning" iconStart={<IconAlertTriangle />}>
         Aviso
       </Badge>
-      <Badge {...args} variant="danger">
+      <Badge {...args} variant="error">
         Problema
       </Badge>
     </div>

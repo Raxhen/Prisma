@@ -139,7 +139,7 @@ export default function Antes() {
           <Button
             variant="ghost"
             size="sm"
-            iconLeft={<IconTrash />}
+            iconStart={<IconTrash />}
             onClick={() => setMessages([])}
             disabled={thinking}
           >
@@ -192,7 +192,7 @@ export default function Antes() {
         />
         <Button
           type="submit"
-          iconLeft={<IconSend />}
+          iconStart={<IconSend />}
           disabled={!draft.trim() || thinking}
         >
           Enviar

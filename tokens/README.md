@@ -60,7 +60,7 @@ Los tokens **semánticos** de color siguen siempre esta fórmula, con **las cinc
 | `modifier` | Cuánto destaca | `default` (el normal) · `subtle` (más suave) · `strong` (más contraste) · `inverse` (para ponerlo sobre un fondo fuerte, como el texto blanco de un botón primario) |
 | `state` | En qué momento se usa | `rest` (en reposo, el normal) · `hover` (con el ratón encima) · `active` (al pulsar) · `disabled` (desactivado) · `selected` (seleccionado) |
 
-Los valores de `role` son los mismos que la tabla de P5 del ADR-001, para que el aspecto de un componente (`variant="danger"`) y su color (`…danger…`) se llamen igual.
+En los tokens **semánticos**, el rol de error se llama `danger`. En los componentes, la variante se llama `error` (`variant="error"`, ver `docs/prop-map.md`), y su token de componente también (`component.button.background.error…`), que apunta al semántico `…danger…`.
 
 **Las cinco partes se escriben siempre**, aunque sean las normales (`default` y `rest`). Así todos los nombres tienen la misma forma y se pueden comprobar. Además, en DTCG un token no puede tener otros tokens dentro: si existiera `color.text.neutral` como token, no podría existir también `color.text.neutral.strong`.
 
@@ -89,7 +89,7 @@ component.[componente].[parte].[element].[role].[modifier].[state]
   - **Solo se escribe cuando el componente tiene más de una pieza.** La pieza principal (la caja del botón, del campo, de la tarjeta) no lleva parte: `component.input.border…`, pero `component.input.label.text…`.
   - Las partes no pueden llamarse como un `element` ni como una categoría, para que no se confundan.
 - **`role`** es el valor de `variant` del componente, con las palabras de la tabla de P5 del ADR-001:
-  - además de los roles de arriba, aquí valen `secondary`, `ghost`, `outlined`, `elevated` y `filled`;
+  - además de los roles de arriba, aquí valen `secondary`, `ghost`, `error`, `outlined`, `elevated` y `filled`;
   - así, `variant="ghost"` usa `component.button.…ghost…`;
   - si el componente no tiene variantes de color, se usa el rol del semántico al que apunta, como `neutral` o `primary`.
 - **`modifier`** es `default` mientras el componente no tenga variantes de intensidad.

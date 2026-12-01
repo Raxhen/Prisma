@@ -1,18 +1,18 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'error'
 type ButtonSize = 'sm' | 'md' | 'lg'
 
 interface ButtonBaseProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
-  /** Aspecto del botón. `primary` es la acción principal de la pantalla. */
+  /** Aspecto del botón: `primary` es la acción principal; `error`, una acción que borra algo (docs/prop-map.md). */
   variant?: ButtonVariant
   /** Tamaño del botón. */
   size?: ButtonSize
-  /** Icono que aparece antes del texto. Es decorativo: el lector de pantalla no lo lee. */
-  iconLeft?: ReactNode
-  /** Icono que aparece después del texto. Es decorativo: el lector de pantalla no lo lee. */
-  iconRight?: ReactNode
+  /** Icono delante del texto. Es decorativo: el lector de pantalla no lo lee. */
+  iconStart?: ReactNode
+  /** Icono detrás del texto. Es decorativo: el lector de pantalla no lo lee. */
+  iconEnd?: ReactNode
   /** Ocupa todo el ancho disponible. */
   fullWidth?: boolean
 }
@@ -57,10 +57,10 @@ const variants: Record<ButtonVariant, string> = {
     'border-transparent text-button-text-ghost [&_svg]:text-button-icon-ghost ' +
     'enabled:hover:bg-button-background-ghost-hover enabled:active:bg-button-background-ghost-active ' +
     'disabled:text-button-text-ghost-disabled disabled:[&_svg]:text-button-icon-ghost-disabled',
-  danger:
-    'border-transparent bg-button-background-danger text-button-text-danger [&_svg]:text-button-icon-danger ' +
-    'enabled:hover:bg-button-background-danger-hover enabled:active:bg-button-background-danger-active ' +
-    'disabled:bg-button-background-danger-disabled disabled:text-button-text-danger-disabled disabled:[&_svg]:text-button-icon-danger-disabled',
+  error:
+    'border-transparent bg-button-background-error text-button-text-error [&_svg]:text-button-icon-error ' +
+    'enabled:hover:bg-button-background-error-hover enabled:active:bg-button-background-error-active ' +
+    'disabled:bg-button-background-error-disabled disabled:text-button-text-error-disabled disabled:[&_svg]:text-button-icon-error-disabled',
 }
 
 // El alto sale del relleno vertical, la altura de línea y el borde: 46, 50 y 62 px.
@@ -87,8 +87,8 @@ const iconOnlyPaddingX: Record<ButtonSize, string> = {
 export function Button({
   variant = 'primary',
   size = 'md',
-  iconLeft,
-  iconRight,
+  iconStart,
+  iconEnd,
   fullWidth = false,
   type = 'button',
   className = '',
@@ -106,13 +106,13 @@ export function Button({
       {/* Los iconos son decorativos: el nombre sale del texto o del aria-label. Si el botón
           solo tiene un icono, su caja es un cuadrado del alto de una línea de texto (h-lh), para que el botón
           mida lo mismo que uno con texto: nunca menos de 44 px. */}
-      {iconLeft && (
+      {iconStart && (
         <span aria-hidden="true" className={iconOnly ? 'flex aspect-square h-lh items-center justify-center' : 'contents'}>
-          {iconLeft}
+          {iconStart}
         </span>
       )}
       {children}
-      {iconRight && <span aria-hidden="true" className="contents">{iconRight}</span>}
+      {iconEnd && <span aria-hidden="true" className="contents">{iconEnd}</span>}
     </button>
   )
 }
