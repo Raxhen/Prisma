@@ -12,6 +12,8 @@
 
 *Revisado el 26 de noviembre de 2026: Storybook ya tiene selector de modo claro y oscuro, así que esa fila sale de la tabla de lo que no se cumple.*
 
+*Revisado el 1 de diciembre de 2026: la tabla de vocabulario de P5 queda sustituida por el [ADR-002](002-api.md) y `docs/prop-map.md`. La fila de P5 sale de la tabla de lo que no se cumple.*
+
 Un ADR (*Architecture Decision Record*) es un documento corto que deja por escrito una decisión importante y por qué se tomó. Este es el primero de Prisma: dice qué cubre el design system y qué reglas tiene que cumplir todo lo que se haga con él.
 
 ## Contexto
@@ -93,6 +95,9 @@ Los tokens de color, radio, sombra, tamaño de texto y tamaño de icono viven en
 - Storybook tiene un selector de modo claro y oscuro, y cada historia pasa la revisión de accesibilidad en los dos.
 
 **P5 · Un nombre, un significado.**
+
+> **La tabla de vocabulario de P5 está sustituida por el [ADR-002](002-api.md).** Los nombres de las props y de los valores de `variant` están ahora en [`docs/prop-map.md`](../prop-map.md). El principio sigue igual: un nombre para cada significado, sin sinónimos. La tabla de abajo se deja como estaba, para saber de dónde venimos.
+
 Para estas cinco cosas, todos los componentes usan las mismas palabras. Si hace falta una nueva, se añade a esta tabla en la misma PR que la usa. Las demás props (`label`, `title`, `hint`…) no están limitadas por esta tabla.
 
 | Para… | Prop | Valores permitidos |
@@ -115,7 +120,7 @@ Para estas cinco cosas, todos los componentes usan las mismas palabras. Si hace 
 | **P2** · Las pantallas usan componentes, no los copian | ✅ En `src/screens/` no hay clases de color (`bg-`, `text-` con color, `border-` con color), de radio (`rounded-`) ni de sombra (`shadow-`). Cada componente de `src/components/` tiene su archivo `.stories.tsx` y su fila en `docs/componentes.md`. | ✅ Cada componente aparece en el menú de Storybook y en la página **Status**. |
 | **P3** · Accesible, y 7:1 en la información médica | ✅ Las dosis, los resultados y las fechas de citas usan `semantic.color.text.neutral.strong.rest`. La tabla de contrastes de `tokens/tokens.json` da al menos 7:1 para `semantic.color.text.neutral.strong.rest` y 4,5:1 para el resto de textos, en los dos modos. Los botones, campos y enlaces tienen una altura mínima de 44 px (`min-h-11` o más). | ✅ La pestaña **Accessibility** no muestra fallos en ninguna historia. Recorriendo cada historia con **Tab**, todos los elementos se alcanzan y se ve su contorno de foco. |
 | **P4** · Modo claro y modo oscuro | ✅ Cada token de color de `tokens/tokens.json` tiene valor claro y oscuro. Ningún componente usa clases `dark:`. | ✅ Con el selector de modo de Storybook, la pestaña **Accessibility** no muestra fallos en ninguna historia, ni en modo claro ni en modo oscuro. |
-| **P5** · Un nombre, un significado | ✅ En los tipos de las props de cada componente, el aspecto, el tamaño, el icono, su posición y el error se eligen con las palabras y los valores de la tabla de P5, sin sinónimos. Si aparece una palabra nueva, esa misma PR la añade a la tabla. | ✅ En el panel de controles de cada historia, `variant`, `size` e `iconPosition` solo ofrecen valores de la tabla. |
+| **P5** · Un nombre, un significado | ✅ Las props y los valores de `variant` de cada componente usan los nombres correctos de `docs/prop-map.md`, y ninguno de sus prohibidos (ADR-002). Si aparece un nombre nuevo, esa misma PR lo añade al mapa. | ✅ En el panel de controles de cada historia, las props y los valores de `variant` son los de `docs/prop-map.md`. |
 
 ### 4. Cómo se decide un cambio
 
@@ -150,7 +155,6 @@ Según la auditoría, hoy Prisma **no cumple** estos principios en varios puntos
 | P3 | Hay elementos que se pulsan y miden menos de 44 px: Button `sm` (36 px) e Input `sm` y `md` (32 y 40 px). | `Button.tsx:36`, `Input.tsx:21–22` |
 | P2 | `CardHeader` siempre usa un `h3`, así que no se puede elegir el nivel del título. Por eso la pantalla del asistente lo copió en vez de usarlo. | `Card.tsx:75` |
 | P4 | La app todavía no tiene forma de cambiar a modo oscuro: de momento solo se puede ver en Storybook. | `src/App.tsx` |
-| P5 | Card usa `padding` en vez de `size`. El icono de Button se pasa con `iconLeft` e `iconRight`, en vez de `icon` con `iconPosition`. | `Card.tsx:10`, `Button.tsx:12–14` |
 | Marca | `teal` sigue en Input y Card. | `Input.tsx:75`, `Card.tsx:16` y `Card.tsx:68` |
 
 La rama **`antes`** guarda Prisma tal y como está hoy, antes de aplicar este ADR, para comparar el resultado cuando se cumplan las reglas.
