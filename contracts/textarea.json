@@ -1,0 +1,286 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Textarea",
+  "file": "src/components/Textarea.tsx",
+  "import": "import { Textarea } from '../components'",
+  "purpose": "Área de texto de varias líneas para escribir un texto largo, como una nota de la consulta o cómo se siente la persona, con su etiqueta, una ayuda y un mensaje de error.",
+  "neverUseFor": [
+    "Para un texto corto de una línea, como un nombre o un correo: usa Input.",
+    "Para elegir entre opciones fijas: hace falta un selector. Prisma todavía no lo tiene.",
+    "Sin etiqueta visible, solo con un texto de ejemplo: el texto de ejemplo desaparece al escribir y no sirve de nombre."
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Texto que explica qué hay que escribir. Siempre visible: es el nombre del área de texto para el lector de pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Ayuda que aparece debajo. El lector de pantalla la lee al llegar al área de texto.",
+      "inherited": false
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Marca el área de texto como no válida: borde y anillo de foco rojos, y aria-invalid. Si no se pone, no es válida cuando tiene errorMessage.",
+      "inherited": false
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto del error. Se enseña debajo y el lector lo lee, cuando el área de texto no es válida.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "'md'",
+      "required": false,
+      "description": "Tamaño de la letra y del relleno.",
+      "inherited": false
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "default": 4,
+      "required": false,
+      "description": "Alto inicial, en líneas de texto. La persona puede hacerla más alta arrastrando la esquina.",
+      "inherited": true
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "default": null,
+      "required": false,
+      "description": "Número máximo de caracteres.",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador. Si no se pone, Prisma crea uno para unir la etiqueta, la ayuda y el error.",
+      "inherited": true
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Campo obligatorio: añade un asterisco rojo a la etiqueta (oculto al lector) y el lector anuncia que es obligatorio.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Desactiva el área de texto: fondo y texto grises, no se puede escribir y Tab se la salta.",
+      "inherited": true
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto de ejemplo con el área de texto vacía. No sustituye a la etiqueta.",
+      "inherited": true
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto, si lo controla la pantalla.",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "ChangeEventHandler<HTMLTextAreaElement>",
+      "default": null,
+      "required": false,
+      "description": "Qué pasa cuando cambia el texto.",
+      "inherited": true
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Otros textos que la describen. Se suman a la ayuda y al error.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "''",
+      "required": false,
+      "description": "Clases extra para la caja que envuelve la etiqueta, el área de texto y los textos. Solo de colocación.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "focus",
+        "description": "Al llegar al área de texto (con el teclado o con un clic), se ve el anillo de foco doble, rojo si no es válida."
+      },
+      {
+        "name": "placeholder-shown",
+        "description": "Vacía, enseña el texto de ejemplo en el color de texto de apoyo."
+      }
+    ],
+    "authored": [
+      {
+        "name": "invalid",
+        "prop": "invalid",
+        "description": "Borde y anillo de foco rojos y aria-invalid; si hay errorMessage, el mensaje sale debajo, unido al área de texto. Se activa también solo con errorMessage."
+      },
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "Fondo y texto grises con los tokens -disabled; no se puede escribir."
+      },
+      {
+        "name": "required",
+        "prop": "required",
+        "description": "Asterisco rojo junto a la etiqueta, oculto al lector; el lector anuncia que es obligatoria."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "div",
+      "optional": false,
+      "description": "Caja que envuelve todo, con la separación entre la etiqueta, el área de texto y los textos. Recibe className."
+    },
+    {
+      "part": "label",
+      "element": "label",
+      "optional": false,
+      "description": "Etiqueta visible, unida al área de texto con htmlFor."
+    },
+    {
+      "part": "required",
+      "element": "span",
+      "optional": true,
+      "description": "Asterisco rojo de campo obligatorio, oculto al lector (aria-hidden)."
+    },
+    {
+      "part": "field",
+      "element": "textarea",
+      "optional": false,
+      "description": "El área de texto, con borde, fondo, radio y anillo de foco. Se puede hacer más alta, no más ancha."
+    },
+    {
+      "part": "error",
+      "element": "p",
+      "optional": true,
+      "description": "Mensaje de error (errorMessage) debajo, unido con aria-describedby. Solo sale si no es válida."
+    },
+    {
+      "part": "hint",
+      "element": "p",
+      "optional": true,
+      "description": "Texto de ayuda debajo, unido con aria-describedby."
+    }
+  ],
+  "tokens": [
+    "component.textarea.background.neutral.default.rest",
+    "component.textarea.background.neutral.default.disabled",
+    "component.textarea.text.neutral.default.rest",
+    "component.textarea.text.neutral.default.disabled",
+    "component.textarea.border.neutral.default.rest",
+    "component.textarea.border.danger.default.rest",
+    "component.textarea.focus.primary.default.rest",
+    "component.textarea.focus.danger.default.rest",
+    "component.textarea.focus.neutral.default.rest",
+    "component.textarea.placeholder.text.neutral.default.rest",
+    "component.textarea.label.text.neutral.default.rest",
+    "component.textarea.label.font-size.default",
+    "component.textarea.label.line-height.default",
+    "component.textarea.label.font-weight.default",
+    "component.textarea.required.text.danger.default.rest",
+    "component.textarea.required.spacing.margin-left",
+    "component.textarea.hint.text.neutral.default.rest",
+    "component.textarea.hint.font-size.default",
+    "component.textarea.hint.line-height.default",
+    "component.textarea.hint.font-weight.default",
+    "component.textarea.error.text.danger.default.rest",
+    "component.textarea.error.font-size.default",
+    "component.textarea.error.line-height.default",
+    "component.textarea.error.font-weight.default",
+    "component.textarea.spacing.padding-y.sm",
+    "component.textarea.spacing.padding-y.md",
+    "component.textarea.spacing.padding-y.lg",
+    "component.textarea.spacing.padding-x",
+    "component.textarea.spacing.gap",
+    "component.textarea.font-size.sm",
+    "component.textarea.font-size.md",
+    "component.textarea.font-size.lg",
+    "component.textarea.line-height.sm",
+    "component.textarea.line-height.md",
+    "component.textarea.line-height.lg",
+    "component.textarea.radius.default",
+    "component.textarea.border-width.default",
+    "component.textarea.border-width.focus"
+  ],
+  "a11y": {
+    "role": "textbox",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Lleva el foco al siguiente elemento, en el orden de lectura."
+      },
+      {
+        "keys": "Mayúsculas + Tab",
+        "action": "Lleva el foco al elemento anterior."
+      },
+      {
+        "keys": "Letras y números",
+        "action": "Escriben en el área de texto."
+      },
+      {
+        "keys": "Enter",
+        "action": "Empieza una línea nueva (no envía el formulario)."
+      }
+    ],
+    "notes": [
+      "Es un textarea de HTML: el lector de pantalla lo anuncia como un campo de texto de varias líneas.",
+      "Nombre accesible (regla 3): sale de label, que es obligatoria y visible, y está unida con htmlFor.",
+      "La ayuda (hint) y el mensaje de error (errorMessage) se unen con aria-describedby, e invalid añade aria-invalid.",
+      "Obligatorio: el asterisco está oculto al lector; el lector anuncia «obligatorio» por el atributo required.",
+      "Teclado y foco (regla 2): anillo de foco doble con focus-ring-textarea-primary o, si no es válida, focus-ring-textarea-danger. Si está desactivada, Tab se la salta.",
+      "Contraste (regla 1): sus colores son los mismos semánticos que los de Input, y pasan en docs/contraste.md, en modo claro y oscuro.",
+      "Pruebas de Storybook: Textarea → Teclado (recorre las áreas de texto con Tab, comprueba el anillo, escribe varias líneas y se salta la desactivada)."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "El ancho y la colocación del conjunto, con className.",
+      "El alto inicial con rows, y el número máximo de caracteres con maxLength.",
+      "Los textos de la etiqueta, la ayuda, el error y el ejemplo."
+    ],
+    "mustEscalateToDS": [
+      "Un contador de caracteres.",
+      "Que crezca solo al escribir.",
+      "Otros tamaños, colores, radios o estilos de borde."
+    ]
+  }
+}
