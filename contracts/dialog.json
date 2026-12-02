@@ -1,0 +1,197 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Dialog",
+  "file": "src/components/Dialog.tsx",
+  "import": "import { Dialog } from '../components'",
+  "purpose": "Ventana que se abre por encima de la pantalla para pedir una decisión o enseñar algo que necesita atención, como confirmar antes de borrar una nota. Mientras está abierta, lo de detrás no se puede usar.",
+  "neverUseFor": [
+    "Para avisos que no necesitan respuesta, como «Nota guardada»: usa Toast.",
+    "Para formularios largos o contenido que se lee con calma: hace falta una pantalla propia.",
+    "Para abrir un diálogo encima de otro."
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": null,
+      "required": true,
+      "description": "Si el diálogo está abierto. Es el atributo open de HTML: Prisma abre el diálogo como modal con showModal().",
+      "inherited": false
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "default": null,
+      "required": true,
+      "description": "Lo que pasa al cerrar: con el botón de cerrar, con Esc o con un clic fuera del diálogo. Tiene que poner open en false.",
+      "inherited": false
+    },
+    {
+      "name": "heading",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Encabezado del diálogo. Es también su nombre para el lector de pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Texto corto debajo del encabezado. El lector lo lee al abrir el diálogo.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Contenido del diálogo, entre la cabecera y el pie.",
+      "inherited": false
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Botones del pie, alineados a la derecha. La acción principal va la última.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "''",
+      "required": false,
+      "description": "Clases extra para el diálogo, solo de colocación.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": [
+      {
+        "name": "open",
+        "prop": "open",
+        "description": "Abierto: el diálogo sale en el centro, la capa oscura tapa la pantalla y lo de detrás no se puede usar ni alcanzar con Tab."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "backdrop",
+      "element": "dialog",
+      "optional": false,
+      "description": "Capa semitransparente que tapa la pantalla detrás del diálogo (el ::backdrop del elemento dialog)."
+    },
+    {
+      "part": "container",
+      "element": "dialog",
+      "optional": false,
+      "description": "El diálogo: fondo, radio, sombra y relleno."
+    },
+    {
+      "part": "header",
+      "element": "div",
+      "optional": false,
+      "description": "Cabecera con el encabezado, la descripción y el botón de cerrar."
+    },
+    {
+      "part": "heading",
+      "element": "h2",
+      "optional": false,
+      "description": "Encabezado del diálogo, unido con aria-labelledby."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "Texto corto debajo del encabezado, unido con aria-describedby."
+    },
+    {
+      "part": "close",
+      "element": "Button",
+      "optional": false,
+      "description": "Botón de cerrar, con solo un icono (IconX) y aria-label «Cerrar»."
+    },
+    {
+      "part": "content",
+      "element": "div",
+      "optional": true,
+      "description": "El contenido del diálogo."
+    },
+    {
+      "part": "footer",
+      "element": "div",
+      "optional": true,
+      "description": "Pie con los botones."
+    }
+  ],
+  "tokens": [
+    "component.dialog.background.neutral.default.rest",
+    "component.dialog.text.neutral.default.rest",
+    "component.dialog.backdrop.background.neutral.default.rest",
+    "component.dialog.heading.text.neutral.default.rest",
+    "component.dialog.heading.font-size.default",
+    "component.dialog.heading.line-height.default",
+    "component.dialog.heading.font-weight.default",
+    "component.dialog.description.text.neutral.default.rest",
+    "component.dialog.description.font-size.default",
+    "component.dialog.description.line-height.default",
+    "component.dialog.description.font-weight.default",
+    "component.dialog.description.spacing.margin-top",
+    "component.dialog.spacing.padding",
+    "component.dialog.spacing.gap",
+    "component.dialog.header.spacing.gap",
+    "component.dialog.footer.spacing.gap",
+    "component.dialog.radius.default",
+    "component.dialog.shadow.default"
+  ],
+  "a11y": {
+    "role": "dialog",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Recorre solo los elementos del diálogo: lo de detrás no se alcanza mientras está abierto."
+      },
+      {
+        "keys": "Mayúsculas + Tab",
+        "action": "Lleva el foco al elemento anterior."
+      },
+      {
+        "keys": "Esc",
+        "action": "Cierra el diálogo y llama a onClose."
+      },
+      {
+        "keys": "Enter",
+        "action": "Pulsa el botón que tiene el foco."
+      }
+    ],
+    "notes": [
+      "Usa el elemento dialog de HTML abierto con showModal(): el navegador lleva el foco dentro al abrir, no deja salir de él con Tab, cierra con Esc y devuelve el foco al botón que lo abrió al cerrar.",
+      "Lo de detrás del diálogo queda inerte: ni se puede pulsar ni lo lee el lector de pantalla.",
+      "Nombre accesible (regla 3): el diálogo se llama como su encabezado (aria-labelledby), y la descripción se lee con aria-describedby. El botón de cerrar se llama «Cerrar».",
+      "Lector de pantalla (regla 4): el encabezado es un h2. El icono del botón de cerrar es decorativo.",
+      "Foco (regla 2): el botón de cerrar es un Button, con su anillo de foco doble.",
+      "Contraste (regla 1): el texto del diálogo usa los semánticos text.neutral.default y text.neutral.subtle sobre background.neutral.default, que pasan en docs/contraste.md.",
+      "Pruebas de Storybook: Dialog → Teclado (abre con Enter, comprueba que el foco está dentro y se ve el anillo, cierra con Esc y comprueba que el foco vuelve al botón que lo abrió)."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "El contenido y los botones del pie.",
+      "Clases de colocación con className."
+    ],
+    "mustEscalateToDS": [
+      "Otros anchos o tamaños de diálogo.",
+      "Un diálogo sin botón de cerrar o que no se cierre con Esc.",
+      "Cambiar los colores, el radio, la sombra o la capa de detrás."
+    ]
+  },
+  "composedOf": [
+    "Button"
+  ]
+}

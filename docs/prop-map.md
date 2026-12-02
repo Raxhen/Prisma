@@ -23,6 +23,10 @@ Qué nombre lleva cada prop y cada valor de `variant` en los componentes de Pris
 | `onChange` | `onValueChange`, `onUpdate`, `onInput` | Lo que pasa cuando cambia el valor de un campo. |
 | `label` | `text`, `caption`, `name`, `title` | Nombre visible de un campo, que es también su nombre para el lector de pantalla. `name` y `title` son atributos de HTML con otro significado (sección 3). |
 | `heading` | `title`, `header`, `headline` | Encabezado visible de una tarjeta o de una sección, como el de CardHeader. No se llama `title` porque `title` es un atributo de HTML (sección 3). Su nivel (`h2`, `h3`…) se elige con `headingLevel`. |
+| `description` | `subtitle`, `subheading`, `body` | Texto corto que explica el encabezado, debajo de él (CardHeader, Dialog). |
+| `footer` | `actions`, `buttons`, `bottom` | Hueco al final de un componente para sus botones, como el pie de un Dialog. |
+| `onClose` | `onDismiss`, `onCancel`, `onHide` | Lo que pasa al cerrar: con el botón de cerrar, con Esc o cuando un aviso se cierra solo. Quien usa el componente quita el componente o pone `open` en `false`. |
+| `duration` | `timeout`, `delay`, `autoHideDuration`, `autoClose` | Milisegundos que tarda en cerrarse solo un aviso (Toast). `null` para que no se cierre solo. |
 | `children` | `content`, `text`, `body` | Lo que va dentro del componente, como el texto de un botón o de una etiqueta. |
 | `iconStart` | `iconPosition`, `leftIcon`, `startIcon`, `iconLeft` | Icono **delante** del texto. Se dice *start* y no *left* porque en los idiomas que se escriben de derecha a izquierda va a la derecha. Un componente con un solo icono, como Input, Badge o CardHeader, también lo llama `iconStart`, para que sea el mismo nombre en todos. |
 | `iconEnd` | `iconPosition`, `rightIcon`, `endIcon`, `iconRight` | Icono **detrás** del texto. |
@@ -55,6 +59,8 @@ Los atributos de HTML **no se renombran**. Si un componente pasa el atributo a s
 | `title` | Texto emergente del navegador |
 | `id` | Identificador del elemento |
 | `value`, `defaultValue` | Valor de un campo |
+| `rows`, `maxLength` | Alto en líneas y número máximo de caracteres de un área de texto |
+| `open` | Si un diálogo está abierto |
 | `placeholder` | Texto de ejemplo de un campo vacío |
 | `required` | Campo obligatorio |
 | `disabled` | Elemento desactivado (también está en la sección 1) |

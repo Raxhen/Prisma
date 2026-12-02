@@ -1,0 +1,184 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Toast",
+  "file": "src/components/Toast.tsx",
+  "import": "import { Toast } from '../components'",
+  "purpose": "Aviso corto que aparece por encima de la pantalla para contar lo que acaba de pasar, como «Nota guardada» o «No se ha podido enviar», y que se cierra solo o con su botón.",
+  "neverUseFor": [
+    "Para pedir una decisión o una confirmación: usa Dialog.",
+    "Para información médica importante que la persona no debe perderse: va en la propia pantalla, no en un aviso que desaparece.",
+    "Para el estado de algo que sigue en pantalla, como «Tomada»: usa Badge.",
+    "Para el error de un campo: usa errorMessage en Input o Textarea."
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Texto del aviso.",
+      "inherited": false
+    },
+    {
+      "name": "heading",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Encabezado corto, encima del texto.",
+      "inherited": false
+    },
+    {
+      "name": "variant",
+      "type": "'neutral' | 'info' | 'success' | 'warning' | 'error'",
+      "default": "'neutral'",
+      "required": false,
+      "description": "Color e icono según el significado: neutro, informativo, algo que ha ido bien, un aviso o un error.",
+      "inherited": false
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "default": null,
+      "required": false,
+      "description": "Lo que pasa al cerrarse, con el botón de cerrar o solo, al acabar duration. Si se pone, sale el botón de cerrar.",
+      "inherited": false
+    },
+    {
+      "name": "duration",
+      "type": "number | null",
+      "default": "5000",
+      "required": false,
+      "description": "Milisegundos hasta que se cierra solo. null para que no se cierre solo. Los avisos de error no se cierran solos si no se pone duration. Se para mientras el ratón o el foco están encima.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "''",
+      "required": false,
+      "description": "Clases extra para el aviso, solo de colocación (dónde sale en la pantalla).",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "hover",
+        "description": "Con el ratón encima, la cuenta atrás para cerrarse solo se para."
+      },
+      {
+        "name": "focus-within",
+        "description": "Con el foco en su botón de cerrar, la cuenta atrás se para."
+      }
+    ],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "div",
+      "optional": false,
+      "description": "El aviso: fondo, borde, radio, sombra y relleno según su variante."
+    },
+    {
+      "part": "icon",
+      "element": "svg",
+      "optional": false,
+      "description": "Icono de la variante, de Tabler Icons, oculto al lector (aria-hidden)."
+    },
+    {
+      "part": "heading",
+      "element": "p",
+      "optional": true,
+      "description": "Encabezado corto, encima del texto."
+    },
+    {
+      "part": "message",
+      "element": "p",
+      "optional": false,
+      "description": "Texto del aviso."
+    },
+    {
+      "part": "close",
+      "element": "Button",
+      "optional": true,
+      "description": "Botón de cerrar, con solo un icono (IconX) y aria-label «Cerrar». Sale si hay onClose."
+    }
+  ],
+  "tokens": [
+    "component.toast.background.neutral.default.rest",
+    "component.toast.background.info.default.rest",
+    "component.toast.background.success.default.rest",
+    "component.toast.background.warning.default.rest",
+    "component.toast.background.error.default.rest",
+    "component.toast.border.neutral.default.rest",
+    "component.toast.border.info.default.rest",
+    "component.toast.border.success.default.rest",
+    "component.toast.border.warning.default.rest",
+    "component.toast.border.error.default.rest",
+    "component.toast.icon.neutral.default.rest",
+    "component.toast.icon.info.default.rest",
+    "component.toast.icon.success.default.rest",
+    "component.toast.icon.warning.default.rest",
+    "component.toast.icon.error.default.rest",
+    "component.toast.heading.text.neutral.default.rest",
+    "component.toast.heading.font-size.default",
+    "component.toast.heading.line-height.default",
+    "component.toast.heading.font-weight.default",
+    "component.toast.message.text.neutral.default.rest",
+    "component.toast.message.font-size.default",
+    "component.toast.message.line-height.default",
+    "component.toast.message.font-weight.default",
+    "component.toast.message.spacing.margin-top",
+    "component.toast.spacing.padding",
+    "component.toast.spacing.gap",
+    "component.toast.icon-size.default",
+    "component.toast.radius.default",
+    "component.toast.border-width.default",
+    "component.toast.shadow.default"
+  ],
+  "a11y": {
+    "role": "status",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Lleva el foco al siguiente elemento, en el orden de lectura."
+      },
+      {
+        "keys": "Enter",
+        "action": "Con el foco en el botón de cerrar, cierra el aviso."
+      },
+      {
+        "keys": "Espacio",
+        "action": "Con el foco en el botón de cerrar, cierra el aviso."
+      }
+    ],
+    "notes": [
+      "role: status (el lector lo lee cuando termina lo que está diciendo) en neutral, info y success; alert (lo lee enseguida) en warning y error.",
+      "El lector de pantalla lee el aviso al aparecer. Para que lo lea seguro, el aviso tiene que añadirse a la pantalla, no estar escondido.",
+      "Tiempo suficiente: la cuenta atrás se para con el ratón o el foco encima, y los errores no se cierran solos si no se pone duration.",
+      "Nombre y significado (regla 3): el texto es obligatorio, así que no depende solo del color ni del icono. El botón de cerrar se llama «Cerrar».",
+      "Lector de pantalla (regla 4): el icono de la variante es decorativo y queda oculto (aria-hidden).",
+      "Foco (regla 2): el botón de cerrar es un Button, con su anillo de foco doble. El aviso no se lleva el foco al aparecer.",
+      "Contraste (regla 1): texto, icono y borde de cada variante sobre su fondo suave son parejas de docs/contraste.md que pasan.",
+      "Pruebas de Storybook: Toast → Teclado (llega al botón de cerrar con Tab, se ve el anillo y Enter cierra el aviso)."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Dónde sale en la pantalla, con className.",
+      "El texto, el encabezado y cuánto tarda en cerrarse (duration)."
+    ],
+    "mustEscalateToDS": [
+      "Una variante o un icono nuevos.",
+      "Un botón de acción dentro del aviso (por ejemplo, «Deshacer»).",
+      "Una pila de avisos que se ordenen solos."
+    ]
+  },
+  "composedOf": [
+    "Button"
+  ]
+}

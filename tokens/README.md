@@ -57,7 +57,7 @@ Los tokens **semánticos** de color siguen siempre esta fórmula, con **las cinc
 | `category` | De qué tipo es el token | `color` |
 | `element` | A qué parte se aplica | `background` (fondo) · `text` (texto) · `icon` (icono) · `border` (borde) · `focus` (contorno de foco) |
 | `role` | Qué significa | `neutral` · `primary` (la marca) · `info` · `success` · `warning` · `danger` |
-| `modifier` | Cuánto destaca | `default` (el normal) · `subtle` (más suave) · `strong` (más contraste) · `inverse` (para ponerlo sobre un fondo fuerte, como el texto blanco de un botón primario) |
+| `modifier` | Cuánto destaca | `default` (el normal) · `subtle` (más suave) · `strong` (más contraste) · `inverse` (para ponerlo sobre un fondo fuerte, como el texto blanco de un botón primario) · `overlay` (capa semitransparente que tapa lo de detrás, como el fondo de un diálogo; solo en `background`) |
 | `state` | En qué momento se usa | `rest` (en reposo, el normal) · `hover` (con el ratón encima) · `active` (al pulsar) · `disabled` (desactivado) · `selected` (seleccionado) |
 
 En los tokens **semánticos**, el rol de error se llama `danger`. En los componentes, la variante se llama `error` (`variant="error"`, ver `docs/prop-map.md`), y su token de componente también (`component.button.background.error…`), que apunta al semántico `…danger…`.
