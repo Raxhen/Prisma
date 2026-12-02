@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef } from 'react'
 import type { HTMLAttributes, KeyboardEvent, MouseEvent, ReactNode } from 'react'
 import { IconX } from '@tabler/icons-react'
-import { Button } from './Button'
+import { Button } from '@/components'
 
 export interface DialogProps
   extends Omit<HTMLAttributes<HTMLDialogElement>, 'children'> {

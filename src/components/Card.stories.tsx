@@ -2,9 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { expectFocusRing } from '../stories/teclado'
 import { IconCalendarEvent, IconChartBar, IconPill } from '@tabler/icons-react'
-import { Badge } from './Badge'
-import { Button } from './Button'
-import { Card, CardFooter, CardHeader } from './Card'
+import { Badge, Button, Card, CardFooter, CardHeader } from '@/components'
 
 const meta = {
   title: 'Componentes/Card',

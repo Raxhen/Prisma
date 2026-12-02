@@ -8,7 +8,7 @@ import {
   IconInfoCircle,
   IconX,
 } from '@tabler/icons-react'
-import { Button } from './Button'
+import { Button } from '@/components'
 
 type ToastVariant = 'neutral' | 'info' | 'success' | 'warning' | 'error'
 

@@ -14,7 +14,7 @@ import {
   IconPill,
   IconStethoscope,
 } from '@tabler/icons-react'
-import { Badge, Button, Card, CardFooter, CardHeader, Input } from '../components'
+import { Badge, Button, Card, CardFooter, CardHeader, Input } from '@/components'
 
 // Los valores de las secciones de Tailwind son los que trae Tailwind CSS v4
 // por defecto. Todavía no son los de Prisma.

@@ -1,9 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
-import { Button } from './Button'
+import { Badge, Button } from '@/components'
 import { expectFocusRing } from '../stories/teclado'
 import { IconAlertTriangle, IconCheck } from '@tabler/icons-react'
-import { Badge } from './Badge'
 
 const meta = {
   title: 'Componentes/Badge',
