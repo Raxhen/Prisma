@@ -22,6 +22,7 @@ Prisma reúne los fundamentos visuales (colores, tipografía, espaciados, iconos
 - **Ramas y PR:** cada cambio va en su propia rama y se propone con una pull request. No subas nada directamente a `main`.
 - **Explicaciones sin jerga:** explica qué has cambiado y por qué con palabras sencillas, como si lo contaras a alguien que no programa. Si un término técnico es imprescindible, explícalo en una frase.
 - **Dependencias:** si cambias `package.json`, actualiza también `package-lock.json` (con `npm install`) e incluye los dos archivos en la misma PR.
+- **Tests:** cada componente tiene su test de lógica al lado, con su mismo nombre (`Button.test.tsx`), que prueba cada prop y cada estado de su contrato. Si añades o cambias un componente, añade o cambia su test en la misma PR y comprueba que `npm test` pasa. El teclado y la accesibilidad se prueban en sus historias de Storybook, no aquí.
 - **Tokens:** si cambias `tokens/tokens.json`, ejecuta `npm run tokens` e incluye en la misma PR los archivos que genera (`src/styles/tokens.css`, `src/styles/theme.css` y `docs/tokens.md`). No edites esos tres archivos a mano. Ejecuta también `npm run contrast` y revisa en `docs/contraste.md` que no haya parejas que no pasen; si añades un fondo, ponlo en su grupo de `tokens/contrast-pairs.json`. En los componentes, usa las clases de sus tokens (están en `docs/tokens.md`), nunca colores de la paleta ni escalas de Tailwind.
 
 ## Decisiones
