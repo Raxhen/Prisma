@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { expectFocusRing } from '../stories/teclado'
 import { IconCheck, IconPlus, IconTrash } from '@tabler/icons-react'
-import { Button } from './Button'
+import { Button } from '@/components'
 
 /**
  * Botón con esquinas totalmente redondeadas. Sus colores, medidas y tipografía salen

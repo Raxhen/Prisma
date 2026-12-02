@@ -13,6 +13,7 @@ Prisma reúne los fundamentos visuales (colores, tipografía, espaciados, iconos
 - **React con TypeScript**, sobre **Vite**.
 - **Tailwind CSS** para los estilos.
 - **Tabler Icons** para los iconos. No uses otras librerías de iconos.
+- **Imports de componentes:** siempre desde `src/components/index.ts` con el alias `@/components` (`import { Button } from '@/components'`), también dentro de `src/components/`. Nunca con rutas relativas como `'./Button'` o `'../components'`. Cada componente nuevo se exporta en `index.ts` junto con sus tipos.
 - **Ninguna librería de componentes** (nada de MUI, Chakra, shadcn/ui, Radix, Headless UI ni similares). Todos los componentes se crean desde cero en este repositorio.
 
 ## Cómo trabajamos

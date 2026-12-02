@@ -34,9 +34,9 @@
       "pattern": "^src/components/[A-Za-z0-9/_-]+\\.tsx$"
     },
     "import": {
-      "description": "Línea exacta para importar el componente desde una pantalla. Por ejemplo, «import { Button } from '../components'».",
+      "description": "Línea exacta para importar el componente desde cualquier archivo del proyecto, siempre con el alias @/components. Por ejemplo, «import { Button } from '@/components'».",
       "type": "string",
-      "pattern": "^import \\{ [A-Za-z0-9_, ]+ \\} from '[^']+'$"
+      "pattern": "^import \\{ [A-Za-z0-9_, ]+ \\} from '@/components'$"
     },
     "purpose": {
       "description": "Para qué sirve el componente, en una o dos frases y en lenguaje llano.",

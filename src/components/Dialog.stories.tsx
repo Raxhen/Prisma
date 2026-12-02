@@ -2,9 +2,8 @@ import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { IconTrash } from '@tabler/icons-react'
-import { Button } from './Button'
-import { Dialog } from './Dialog'
-import type { DialogProps } from './Dialog'
+import { Button, Dialog } from '@/components'
+import type { DialogProps } from '@/components'
 import { expectFocusRing } from '../stories/teclado'
 
 /** Un botón que abre el diálogo, como se usa en una pantalla. */

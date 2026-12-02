@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Card",
   "file": "src/components/Card.tsx",
-  "import": "import { Card, CardHeader, CardFooter } from '../components'",
+  "import": "import { Card, CardHeader, CardFooter } from '@/components'",
   "purpose": "Caja que agrupa la información de una sola cosa, como un medicamento, una cita o un objetivo, con una cabecera (CardHeader) y un pie con botones (CardFooter), los dos opcionales.",
   "neverUseFor": [
     "Como botón o enlace (con onClick en Card): no se podría usar con el teclado. Pon un Button dentro, en CardFooter.",

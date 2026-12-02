@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Dialog",
   "file": "src/components/Dialog.tsx",
-  "import": "import { Dialog } from '../components'",
+  "import": "import { Dialog } from '@/components'",
   "purpose": "Ventana que se abre por encima de la pantalla para pedir una decisión o enseñar algo que necesita atención, como confirmar antes de borrar una nota. Mientras está abierta, lo de detrás no se puede usar.",
   "neverUseFor": [
     "Para avisos que no necesitan respuesta, como «Nota guardada»: usa Toast.",

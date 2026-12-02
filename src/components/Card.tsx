@@ -100,11 +100,14 @@ export function CardHeader({
   )
 }
 
+/** Props de CardFooter: las de un <div>. */
+export type CardFooterProps = HTMLAttributes<HTMLDivElement>
+
 export function CardFooter({
   className = '',
   children,
   ...rest
-}: HTMLAttributes<HTMLDivElement>) {
+}: CardFooterProps) {
   return (
     <div
       className={`mt-card-footer-margin-top flex flex-wrap items-center justify-end gap-card-footer-gap ${className}`}

@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Textarea",
   "file": "src/components/Textarea.tsx",
-  "import": "import { Textarea } from '../components'",
+  "import": "import { Textarea } from '@/components'",
   "purpose": "Área de texto de varias líneas para escribir un texto largo, como una nota de la consulta o cómo se siente la persona, con su etiqueta, una ayuda y un mensaje de error.",
   "neverUseFor": [
     "Para un texto corto de una línea, como un nombre o un correo: usa Input.",

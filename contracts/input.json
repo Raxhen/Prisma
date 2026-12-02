@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Input",
   "file": "src/components/Input.tsx",
-  "import": "import { Input } from '../components'",
+  "import": "import { Input } from '@/components'",
   "purpose": "Campo de una línea para escribir un texto corto, como un nombre, un correo, una fecha o una búsqueda, con su etiqueta, una ayuda y un mensaje de error.",
   "neverUseFor": [
     "Para textos largos de varias líneas, como una nota de la consulta: hace falta un área de texto. Prisma todavía no la tiene.",

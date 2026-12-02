@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Button",
   "file": "src/components/Button.tsx",
-  "import": "import { Button } from '../components'",
+  "import": "import { Button } from '@/components'",
   "purpose": "Botón para lanzar una acción en la misma pantalla: confirmar una cita, guardar una nota, borrar algo.",
   "neverUseFor": [
     "Para ir a otra página o a otra dirección: hace falta un enlace (<a>). Prisma todavía no tiene componente de enlace.",

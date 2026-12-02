@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Toast",
   "file": "src/components/Toast.tsx",
-  "import": "import { Toast } from '../components'",
+  "import": "import { Toast } from '@/components'",
   "purpose": "Aviso corto que aparece por encima de la pantalla para contar lo que acaba de pasar, como «Nota guardada» o «No se ha podido enviar», y que se cierra solo o con su botón.",
   "neverUseFor": [
     "Para pedir una decisión o una confirmación: usa Dialog.",

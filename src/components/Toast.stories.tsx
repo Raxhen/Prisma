@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
-import { Button } from './Button'
-import { Toast } from './Toast'
+import { Button, Toast } from '@/components'
 import { expectFocusRing } from '../stories/teclado'
 
 const meta = {

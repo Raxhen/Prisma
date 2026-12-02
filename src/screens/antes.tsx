@@ -6,7 +6,7 @@ import {
   IconSparkles,
   IconTrash,
 } from '@tabler/icons-react'
-import { Badge, Button, Card, Input } from '../components'
+import { Badge, Button, Card, Input } from '@/components'
 
 /** Nombre de la pantalla en el menú. */
 export const title = 'Asistente (antes)'
