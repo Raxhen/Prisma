@@ -11,7 +11,7 @@ Una fila por componente de `src/components/`. Cuando añadas o cambies un compon
 
 **Solo tokens** quiere decir que el componente no usa colores de la paleta de Tailwind (`bg-blue-600`…) ni sus escalas de texto, espaciado, radio, borde o sombra (`text-sm`, `p-4`, `rounded-lg`…). Todo eso sale de sus tokens de componente. Las clases de cada token están en `docs/tokens.md`.
 
-Todavía quedan sin token, porque no existen tokens para ellos, los tamaños de los iconos (`size-4`, `size-5`…) y de la caja del icono de CardHeader (`size-10`).
+Los tamaños de los iconos también salen de tokens (`icon-size`). Las únicas clases de Tailwind que quedan en los componentes son de **colocación**, que no tiene tokens: `flex`, `w-full`, `min-w-0`, `basis-24` (el ancho mínimo del encabezado de CardHeader antes de que su etiqueta baje de línea) y `h-lh` (la caja del icono de un botón sin texto, que mide una línea de texto).
 
 **Teclado** quiere decir que el componente cumple la regla 2 de `docs/accesibilidad.md` y que su historia **Teclado** de Storybook pasa: recorre con Tab sus partes interactivas, en orden, y comprueba que se ve el anillo de foco doble. Si el componente no es interactivo, como Card o Badge, comprueba que Tab no se para en él.
 

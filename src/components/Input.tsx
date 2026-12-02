@@ -67,7 +67,7 @@ export function Input({
         {label}
         {rest.required && (
           <span
-            className="ml-space-2xs text-input-required-text-danger"
+            className="ml-input-required-margin-left text-input-required-text-danger"
             aria-hidden="true"
           >
             *
@@ -87,7 +87,7 @@ export function Input({
         }
       >
         {iconStart && (
-          <span aria-hidden="true" className="pointer-events-none flex shrink-0 items-center text-input-icon-neutral [&_svg]:size-5">
+          <span aria-hidden="true" className="pointer-events-none flex shrink-0 items-center text-input-icon-neutral [&_svg]:size-input-icon-size">
             {iconStart}
           </span>
         )}

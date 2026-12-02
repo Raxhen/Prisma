@@ -79,7 +79,7 @@ export function CardHeader({
     // en vez de montarse sobre el encabezado.
     <div className={`flex flex-wrap items-start gap-card-header-gap ${className}`} {...rest}>
       {iconStart && (
-        <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-card-header-icon-radius bg-card-header-icon-background-primary text-card-header-icon-icon-primary [&_svg]:size-5">
+        <span aria-hidden="true" className="flex size-card-header-icon-icon-size-container shrink-0 items-center justify-center rounded-card-header-icon-radius bg-card-header-icon-background-primary text-card-header-icon-icon-primary [&_svg]:size-card-header-icon-icon-size">
           {iconStart}
         </span>
       )}
@@ -90,7 +90,7 @@ export function CardHeader({
           {heading}
         </Heading>
         {description && (
-          <p className="mt-space-2xs text-card-description wrap-anywhere text-card-description-text-neutral">
+          <p className="mt-card-description-margin-top text-card-description wrap-anywhere text-card-description-text-neutral">
             {description}
           </p>
         )}

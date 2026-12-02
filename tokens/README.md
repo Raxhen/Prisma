@@ -125,7 +125,7 @@ Usan la misma idea, con menos partes: `[category].[uso]` o `[category].[uso].[mo
 - `semantic.spacing.inline.default`;
 - `semantic.font-size.body`.
 
-Las categorías son las mismas que en los primitivos: `spacing`, `radius`, `border-width`, `font-family`, `font-size`, `font-weight`, `line-height`, `shadow` y `breakpoint`.
+Las categorías son las mismas que en los primitivos (`spacing`, `radius`, `border-width`, `font-family`, `font-size`, `font-weight`, `line-height`, `shadow` y `breakpoint`), más una que solo existe a partir de los semánticos: **`icon-size`**, los tamaños de icono (`semantic.icon-size.md`). Sus valores salen de la escala de `spacing` de los primitivos, y su clase es `size-*` (por ejemplo, `size-icon-size-md` o, para el icono de dentro de un componente, `[&_svg]:size-button-icon-size-md`).
 
 ### Reglas de escritura
 
