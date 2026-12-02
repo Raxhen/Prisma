@@ -64,11 +64,10 @@ const variants: Record<ButtonVariant, string> = {
 }
 
 // El alto sale del relleno vertical, la altura de línea y el borde: 46, 50 y 62 px.
-// Los iconos todavía no tienen tokens de tamaño.
 const sizes: Record<ButtonSize, string> = {
-  sm: 'py-button-padding-y-sm text-button-sm [&_svg]:size-4',
-  md: 'py-button-padding-y-md text-button-md [&_svg]:size-5',
-  lg: 'py-button-padding-y-lg text-button-lg [&_svg]:size-6',
+  sm: 'py-button-padding-y-sm text-button-sm [&_svg]:size-button-icon-size-sm',
+  md: 'py-button-padding-y-md text-button-md [&_svg]:size-button-icon-size-md',
+  lg: 'py-button-padding-y-lg text-button-lg [&_svg]:size-button-icon-size-lg',
 }
 
 // Relleno de los lados: el normal si hay texto; si el botón solo tiene un icono, el

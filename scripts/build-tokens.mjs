@@ -118,7 +118,7 @@ const TAILWIND_KEYS = new Set(tailwindTheme.match(/--[a-z0-9-]+(?=:)/g))
 
 const ELEMENTS = new Set(['background', 'text', 'icon', 'border', 'focus'])
 const COLOR_UTILITY = { background: 'bg', text: 'text', icon: 'text', border: 'border', focus: 'outline' }
-const SPACING_UTILITY = { 'padding-x': 'px', 'padding-y': 'py', padding: 'p', gap: 'gap', 'icon-gap': 'gap', 'margin-top': 'mt' }
+const SPACING_UTILITY = { 'padding-x': 'px', 'padding-y': 'py', padding: 'p', gap: 'gap', 'icon-gap': 'gap', 'margin-top': 'mt', 'margin-left': 'ml' }
 const drop = (parts) => parts.filter((p) => p !== 'default' && p !== 'rest')
 
 /**
@@ -138,7 +138,7 @@ function classFor({ path, type }) {
     return { theme: `--color-${key}`, cls: `${COLOR_UTILITY[element]}-${key}`, key }
   }
 
-  const category = rest.find((p) => ['spacing', 'radius', 'border-width', 'font-size', 'line-height', 'font-weight', 'shadow'].includes(p))
+  const category = rest.find((p) => ['spacing', 'icon-size', 'radius', 'border-width', 'font-size', 'line-height', 'font-weight', 'shadow'].includes(p))
   const before = rest.slice(0, rest.indexOf(category)) // componente y parte
   const after = rest.slice(rest.indexOf(category) + 1) // uso o talla
 
@@ -146,6 +146,11 @@ function classFor({ path, type }) {
     const key = layer === 'semantic' ? `space-${after.join('-')}` : drop([...before, ...after]).join('-')
     const utility = layer === 'semantic' ? 'p' : SPACING_UTILITY[after[0]] ?? 'p'
     return { theme: `--spacing-${key}`, cls: `${utility}-${key}`, key }
+  }
+  // Tamaños de icono: van en la escala de espaciado de Tailwind, y se usan con size-*.
+  if (category === 'icon-size') {
+    const key = drop([...before, 'icon-size', ...after]).join('-')
+    return { theme: `--spacing-${key}`, cls: `size-${key}`, key }
   }
   if (category === 'radius') {
     const key = layer === 'semantic' ? `radius-${after.join('-')}` : drop([...before, 'radius', ...after]).join('-')
@@ -257,6 +262,8 @@ function buildThemeCss() {
   }
   section('Espaciado semántico → p-space-*, m-space-*, gap-space-*…')
   mapped.filter((m) => m.path[0] === 'semantic' && m.path[1] === 'spacing').forEach((m) => lines.push(`  ${m.theme}: ${value(m)};`))
+  section('Tamaños de icono semánticos → size-icon-size-*')
+  mapped.filter((m) => m.path[0] === 'semantic' && m.path[1] === 'icon-size').forEach((m) => lines.push(`  ${m.theme}: ${value(m)};`))
   section('Radios semánticos → rounded-radius-*')
   mapped.filter((m) => m.path[0] === 'semantic' && m.path[1] === 'radius').forEach((m) => lines.push(`  ${m.theme}: ${value(m)};`))
   section('Sombras semánticas → shadow-elevation-*')
@@ -311,6 +318,7 @@ function buildDocs() {
     ['Colores', semantic.filter((m) => m.type === 'color')],
     ['Tipografía', semantic.filter((m) => m.typography)],
     ['Espaciado', semantic.filter((m) => m.path[1] === 'spacing')],
+    ['Tamaños de icono', semantic.filter((m) => m.path[1] === 'icon-size')],
     ['Radios', semantic.filter((m) => m.path[1] === 'radius')],
     ['Grosores de borde', semantic.filter((m) => m.path[1] === 'border-width')],
     ['Sombras', semantic.filter((m) => m.path[1] === 'shadow')],
@@ -336,6 +344,7 @@ La clase es **la utilidad de Tailwind + el nombre del token**, sin las partes \`
 | Color de foco suelto | \`outline-\` | \`semantic.color.focus.primary.default.rest\` → \`outline-focus-primary\` |
 | Estilo de texto (tamaño, altura de línea y peso juntos) | \`text-\` | \`semantic.font-size.heading\` → \`text-heading\` |
 | Espaciado | \`p-\`, \`m-\`, \`gap-\`… | \`semantic.spacing.md\` → \`p-space-md\`, \`gap-space-md\`… |
+| Tamaño de icono | \`size-\` (para el icono de dentro, \`[&_svg]:size-…\`) | \`semantic.icon-size.md\` → \`size-icon-size-md\` |
 | Radio | \`rounded-\` | \`semantic.radius.md\` → \`rounded-radius-md\` |
 | Grosor de borde | \`border-width-\` y \`outline-width-\` | \`semantic.border-width.default\` → \`border-width-default\` |
 | Sombra | \`shadow-\` | \`semantic.shadow.elevation.md\` → \`shadow-elevation-md\` |

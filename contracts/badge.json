@@ -91,6 +91,8 @@
     "component.badge.font-size.md",
     "component.badge.font-size.sm",
     "component.badge.font-weight.default",
+    "component.badge.icon-size.md",
+    "component.badge.icon-size.sm",
     "component.badge.icon.error.default.rest",
     "component.badge.icon.info.default.rest",
     "component.badge.icon.neutral.default.rest",

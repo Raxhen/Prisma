@@ -29,10 +29,9 @@ const variants: Record<BadgeVariant, string> = {
   error: 'border-badge-border-error bg-badge-background-error text-badge-text-error [&_svg]:text-badge-icon-error',
 }
 
-// Los iconos todavía no tienen tokens de tamaño.
 const sizes: Record<BadgeSize, string> = {
-  sm: 'px-badge-padding-x-sm py-badge-padding-y-sm text-badge-sm [&_svg]:size-3.5',
-  md: 'px-badge-padding-x-md py-badge-padding-y-md text-badge-md [&_svg]:size-4',
+  sm: 'px-badge-padding-x-sm py-badge-padding-y-sm text-badge-sm [&_svg]:size-badge-icon-size-sm',
+  md: 'px-badge-padding-x-md py-badge-padding-y-md text-badge-md [&_svg]:size-badge-icon-size-md',
 }
 
 export function Badge({

@@ -18,6 +18,7 @@ La clase es **la utilidad de Tailwind + el nombre del token**, sin las partes `d
 | Color de foco suelto | `outline-` | `semantic.color.focus.primary.default.rest` → `outline-focus-primary` |
 | Estilo de texto (tamaño, altura de línea y peso juntos) | `text-` | `semantic.font-size.heading` → `text-heading` |
 | Espaciado | `p-`, `m-`, `gap-`… | `semantic.spacing.md` → `p-space-md`, `gap-space-md`… |
+| Tamaño de icono | `size-` (para el icono de dentro, `[&_svg]:size-…`) | `semantic.icon-size.md` → `size-icon-size-md` |
 | Radio | `rounded-` | `semantic.radius.md` → `rounded-radius-md` |
 | Grosor de borde | `border-width-` y `outline-width-` | `semantic.border-width.default` → `border-width-default` |
 | Sombra | `shadow-` | `semantic.shadow.elevation.md` → `shadow-elevation-md` |
@@ -131,6 +132,16 @@ Ninguna clase se llama igual que una de las que ya trae Tailwind, y las escalas 
 | `semantic.spacing.3xl` | `--semantic-spacing-3xl` | `p-space-3xl` |
 | `semantic.spacing.4xl` | `--semantic-spacing-4xl` | `p-space-4xl` |
 
+### Tamaños de icono
+
+| Token | Variable CSS | Clase de Tailwind |
+|---|---|---|
+| `semantic.icon-size.xs` | `--semantic-icon-size-xs` | `size-icon-size-xs` |
+| `semantic.icon-size.sm` | `--semantic-icon-size-sm` | `size-icon-size-sm` |
+| `semantic.icon-size.md` | `--semantic-icon-size-md` | `size-icon-size-md` |
+| `semantic.icon-size.lg` | `--semantic-icon-size-lg` | `size-icon-size-lg` |
+| `semantic.icon-size.container` | `--semantic-icon-size-container` | `size-icon-size-container` |
+
 ### Radios
 
 | Token | Variable CSS | Clase de Tailwind |
@@ -205,6 +216,9 @@ Ninguna clase se llama igual que una de las que ya trae Tailwind, y las escalas 
 | `component.button.spacing.padding-y.md` | `--component-button-spacing-padding-y-md` | `py-button-padding-y-md` |
 | `component.button.spacing.padding-y.lg` | `--component-button-spacing-padding-y-lg` | `py-button-padding-y-lg` |
 | `component.button.spacing.gap` | `--component-button-spacing-gap` | `gap-button-gap` |
+| `component.button.icon-size.sm` | `--component-button-icon-size-sm` | `size-button-icon-size-sm` |
+| `component.button.icon-size.md` | `--component-button-icon-size-md` | `size-button-icon-size-md` |
+| `component.button.icon-size.lg` | `--component-button-icon-size-lg` | `size-button-icon-size-lg` |
 | `component.button.font-size.sm` | `--component-button-font-size-sm` | `text-button-sm` |
 | `component.button.font-size.md` | `--component-button-font-size-md` | `text-button-md` |
 | `component.button.font-size.lg` | `--component-button-font-size-lg` | `text-button-lg` |
@@ -236,6 +250,7 @@ Ninguna clase se llama igual que una de las que ya trae Tailwind, y las escalas 
 | `component.input.label.line-height.default` | `--component-input-label-line-height-default` | `text-input-label` |
 | `component.input.label.font-weight.default` | `--component-input-label-font-weight-default` | `text-input-label` |
 | `component.input.required.text.danger.default.rest` | `--component-input-required-text-danger-default-rest` | `text-input-required-text-danger` |
+| `component.input.required.spacing.margin-left` | `--component-input-required-spacing-margin-left` | `ml-input-required-margin-left` |
 | `component.input.hint.text.neutral.default.rest` | `--component-input-hint-text-neutral-default-rest` | `text-input-hint-text-neutral` |
 | `component.input.hint.font-size.default` | `--component-input-hint-font-size-default` | `text-input-hint` |
 | `component.input.hint.line-height.default` | `--component-input-hint-line-height-default` | `text-input-hint` |
@@ -250,6 +265,7 @@ Ninguna clase se llama igual que una de las que ya trae Tailwind, y las escalas 
 | `component.input.spacing.padding-x` | `--component-input-spacing-padding-x` | `px-input-padding-x` |
 | `component.input.spacing.icon-gap` | `--component-input-spacing-icon-gap` | `gap-input-icon-gap` |
 | `component.input.spacing.gap` | `--component-input-spacing-gap` | `gap-input-gap` |
+| `component.input.icon-size.default` | `--component-input-icon-size-default` | `size-input-icon-size` |
 | `component.input.font-size.sm` | `--component-input-font-size-sm` | `text-input-sm` |
 | `component.input.font-size.md` | `--component-input-font-size-md` | `text-input-md` |
 | `component.input.font-size.lg` | `--component-input-font-size-lg` | `text-input-lg` |
@@ -278,6 +294,8 @@ Ninguna clase se llama igual que una de las que ya trae Tailwind, y las escalas 
 | `component.card.header-icon.background.primary.default.rest` | `--component-card-header-icon-background-primary-default-rest` | `bg-card-header-icon-background-primary` |
 | `component.card.header-icon.icon.primary.default.rest` | `--component-card-header-icon-icon-primary-default-rest` | `text-card-header-icon-icon-primary` |
 | `component.card.header-icon.radius.default` | `--component-card-header-icon-radius-default` | `rounded-card-header-icon-radius` |
+| `component.card.header-icon.icon-size.default` | `--component-card-header-icon-icon-size-default` | `size-card-header-icon-icon-size` |
+| `component.card.header-icon.icon-size.container` | `--component-card-header-icon-icon-size-container` | `size-card-header-icon-icon-size-container` |
 | `component.card.header.spacing.gap` | `--component-card-header-spacing-gap` | `gap-card-header-gap` |
 | `component.card.heading.text.neutral.default.rest` | `--component-card-heading-text-neutral-default-rest` | `text-card-heading-text-neutral` |
 | `component.card.heading.font-size.default` | `--component-card-heading-font-size-default` | `text-card-heading` |
@@ -287,6 +305,7 @@ Ninguna clase se llama igual que una de las que ya trae Tailwind, y las escalas 
 | `component.card.description.font-size.default` | `--component-card-description-font-size-default` | `text-card-description` |
 | `component.card.description.line-height.default` | `--component-card-description-line-height-default` | `text-card-description` |
 | `component.card.description.font-weight.default` | `--component-card-description-font-weight-default` | `text-card-description` |
+| `component.card.description.spacing.margin-top` | `--component-card-description-spacing-margin-top` | `mt-card-description-margin-top` |
 | `component.card.footer.spacing.margin-top` | `--component-card-footer-spacing-margin-top` | `mt-card-footer-margin-top` |
 | `component.card.footer.spacing.gap` | `--component-card-footer-spacing-gap` | `gap-card-footer-gap` |
 
@@ -319,6 +338,8 @@ Ninguna clase se llama igual que una de las que ya trae Tailwind, y las escalas 
 | `component.badge.spacing.padding-y.sm` | `--component-badge-spacing-padding-y-sm` | `py-badge-padding-y-sm` |
 | `component.badge.spacing.padding-y.md` | `--component-badge-spacing-padding-y-md` | `py-badge-padding-y-md` |
 | `component.badge.spacing.gap` | `--component-badge-spacing-gap` | `gap-badge-gap` |
+| `component.badge.icon-size.sm` | `--component-badge-icon-size-sm` | `size-badge-icon-size-sm` |
+| `component.badge.icon-size.md` | `--component-badge-icon-size-md` | `size-badge-icon-size-md` |
 | `component.badge.font-size.sm` | `--component-badge-font-size-sm` | `text-badge-sm` |
 | `component.badge.font-size.md` | `--component-badge-font-size-md` | `text-badge-md` |
 | `component.badge.line-height.sm` | `--component-badge-line-height-sm` | `text-badge-sm` |
