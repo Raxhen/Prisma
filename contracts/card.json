@@ -184,6 +184,45 @@
   "usage": {
     "scope": "general"
   },
+  "guidelines": {
+    "do": [
+      "outlined es la tarjeta por defecto, para listas de tarjetas del mismo tipo (citas, medicamentos, análisis).",
+      "elevated, para una tarjeta que flota sobre el fondo o que hay que ver antes que las demás, como la próxima cita.",
+      "filled, para agrupar información secundaria dentro de una pantalla, como un resumen o una nota.",
+      "Elige headingLevel para que los encabezados de la pantalla vayan en orden: 2 si la tarjeta va justo debajo del h1.",
+      "Si CardHeader no encaja, amplíalo con una prop nueva en Prisma en vez de copiarlo en la pantalla."
+    ],
+    "dont": [
+      "No elijas la variante por cómo se ve: filled no sirve para destacar.",
+      "No copies CardHeader en una pantalla para cambiarle el nivel del encabezado o un tamaño: la copia no recibe los arreglos del original.",
+      "No uses Card para crear otra pieza, como una burbuja de mensaje o un estado vacío: si falta, se crea como componente.",
+      "No metas una tarjeta dentro de otra."
+    ],
+    "combinesWith": [
+      {
+        "component": "Badge",
+        "how": "Un Badge en el hueco action de CardHeader."
+      },
+      {
+        "component": "Button",
+        "how": "Los botones de la tarjeta van en CardFooter, con la acción principal la última."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El heading es corto y dice qué hay en la tarjeta: «Próxima cita», «Ibuprofeno 600 mg».",
+      "La description amplía el heading en una frase, sin repetirlo.",
+      "Las dosis, los resultados y las fechas de citas se escriben completos, sin abreviaturas que haya que adivinar: «Cada 8 horas», no «c/8h»."
+    ],
+    "examples": [
+      {
+        "correct": "Cada 8 horas, después de comer",
+        "incorrect": "c/8h pc",
+        "why": "La información médica tiene que entenderse a la primera."
+      }
+    ]
+  },
   "governance": {
     "mayExtendLocally": [
       "El ancho y la colocación de la tarjeta, con className.",

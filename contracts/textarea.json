@@ -271,6 +271,44 @@
   "usage": {
     "scope": "general"
   },
+  "guidelines": {
+    "do": [
+      "Para textos de varias líneas: una nota de la consulta, un comentario para el médico.",
+      "La etiqueta (label) siempre visible encima del área de texto.",
+      "rows según lo que se espera que escriban; la persona puede hacerla más alta.",
+      "maxLength si hay un límite, y dilo en el hint.",
+      "errorMessage al comprobarla, diciendo qué ha pasado y cómo arreglarlo."
+    ],
+    "dont": [
+      "No la uses para un dato corto, como un nombre o un correo: usa Input.",
+      "No uses el placeholder como etiqueta.",
+      "No marques un error solo con el color: lleva siempre su errorMessage."
+    ],
+    "combinesWith": [
+      {
+        "component": "Input",
+        "how": "En el mismo formulario, con el mismo size."
+      },
+      {
+        "component": "Button",
+        "how": "El botón que guarda el texto va debajo, alineado a la derecha."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "La etiqueta es un nombre corto, sin dos puntos: «Nota de la consulta».",
+      "La ayuda dice para qué sirve o quién lo verá: «Solo la verás tú».",
+      "El error dice qué hacer para arreglarlo: «Escribe al menos una palabra»."
+    ],
+    "examples": [
+      {
+        "correct": "Solo la verás tú",
+        "incorrect": "Escribe aquí tu nota",
+        "why": "La ayuda añade algo que la etiqueta no dice."
+      }
+    ]
+  },
   "governance": {
     "mayExtendLocally": [
       "El ancho y la colocación del conjunto, con className.",

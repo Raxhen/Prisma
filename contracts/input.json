@@ -286,6 +286,50 @@
   "usage": {
     "scope": "general"
   },
+  "guidelines": {
+    "do": [
+      "La etiqueta (label) siempre visible encima del campo.",
+      "hint para lo que hay que saber antes de escribir, como el formato.",
+      "errorMessage al comprobar el campo, diciendo qué ha pasado y cómo arreglarlo.",
+      "required en los campos obligatorios.",
+      "Junto a un Button, el mismo size en los dos."
+    ],
+    "dont": [
+      "No uses el placeholder como etiqueta: desaparece al escribir y tiene menos contraste.",
+      "No marques un error solo con el color: lleva siempre su errorMessage.",
+      "No uses Input para textos de varias líneas, como una nota: usa Textarea."
+    ],
+    "combinesWith": [
+      {
+        "component": "Button",
+        "how": "En un buscador o una barra para escribir, con el mismo size."
+      },
+      {
+        "component": "Textarea",
+        "how": "En el mismo formulario, con el mismo size, para que las etiquetas y los textos de ayuda se vean iguales."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "La etiqueta es un nombre corto, sin dos puntos: «Correo electrónico».",
+      "La ayuda (hint) es una frase corta que no repite la etiqueta.",
+      "El error dice qué hacer para arreglarlo, sin culpar: «Escribe un correo con @».",
+      "El placeholder, si lo hay, es un ejemplo, no una instrucción: «nombre@ejemplo.com»."
+    ],
+    "examples": [
+      {
+        "correct": "Escribe un correo con @, como nombre@ejemplo.com",
+        "incorrect": "Error: campo inválido",
+        "why": "Dice qué ha pasado y cómo arreglarlo."
+      },
+      {
+        "correct": "Correo electrónico",
+        "incorrect": "Correo electrónico:",
+        "why": "La etiqueta no lleva dos puntos."
+      }
+    ]
+  },
   "governance": {
     "mayExtendLocally": [
       "El ancho y la colocación del conjunto, con className.",

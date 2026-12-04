@@ -127,6 +127,38 @@
   "usage": {
     "scope": "general"
   },
+  "guidelines": {
+    "do": [
+      "Para un estado o una categoría que no se pulsa: «Tomada», «Próxima», «Nuevo».",
+      "Elige la variante por lo que significa: success si ha ido bien, warning si hay que prestar atención, error si hay un problema, info si solo informa y neutral si no tiene un significado especial.",
+      "El texto dice el estado: el color y el icono solo lo refuerzan."
+    ],
+    "dont": [
+      "No lo uses como botón ni como enlace: no se puede pulsar.",
+      "No uses error ni warning para decorar o llamar la atención: solo cuando hay un problema o un aviso de verdad.",
+      "No pongas varias etiquetas seguidas para decir lo mismo."
+    ],
+    "combinesWith": [
+      {
+        "component": "Card",
+        "how": "Un Badge en el hueco action de CardHeader, para el estado de lo que muestra la tarjeta."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "Una o dos palabras.",
+      "Solo la primera letra en mayúscula, sin punto final.",
+      "Un adjetivo o un participio que diga el estado: «Tomada», «Pendiente», «Cancelada»."
+    ],
+    "examples": [
+      {
+        "correct": "Pendiente",
+        "incorrect": "Esta cita está pendiente de confirmar",
+        "why": "Una etiqueta se lee de un vistazo; la explicación va en el texto de la tarjeta."
+      }
+    ]
+  },
   "governance": {
     "mayExtendLocally": [
       "La colocación de la etiqueta, con className.",

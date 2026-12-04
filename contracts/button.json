@@ -244,6 +244,55 @@
   "usage": {
     "scope": "general"
   },
+  "guidelines": {
+    "do": [
+      "Un solo botón primary por grupo de acciones: es la acción principal. Las demás del grupo son secondary o ghost.",
+      "La variante error, solo para acciones que borran algo o no se pueden deshacer, como «Borrar nota».",
+      "En un grupo de acciones, la principal va la última, a la derecha.",
+      "Dentro de un formulario, el botón que lo envía lleva type=\"submit\". Por defecto es type=\"button\" y no envía nada.",
+      "Junto a un Input, el mismo size en los dos, para que queden a la misma altura."
+    ],
+    "dont": [
+      "No elijas la variante por cómo se ve: ghost para una acción que borra algo (debe ser error) o primary para destacar una acción secundaria.",
+      "No pongas dos botones primary juntos: ya no se sabe cuál es la acción principal.",
+      "No cambies su aspecto con className (colores, radio, rellenos): cuál gana depende del orden interno de Tailwind. Si falta una variante, se pide a Prisma."
+    ],
+    "combinesWith": [
+      {
+        "component": "Card",
+        "how": "Los botones de una tarjeta van en CardFooter, con la acción principal la última."
+      },
+      {
+        "component": "Dialog",
+        "how": "Los botones de un diálogo van en su footer: «Cancelar» en secondary y la acción en primary, o en error si borra algo."
+      },
+      {
+        "component": "Input",
+        "how": "En un buscador o una barra para escribir, Input y Button con el mismo size."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "Empieza por un verbo que diga lo que pasa al pulsarlo: «Guardar nota», «Confirmar cita».",
+      "Corto: de una a tres palabras.",
+      "Solo la primera letra en mayúscula, sin punto final.",
+      "Nunca «Sí», «No», «OK» o «Aceptar» sueltos: el botón tiene que entenderse sin leer lo de alrededor.",
+      "Un botón solo con icono lleva un aria-label con el mismo estilo: «Borrar nota»."
+    ],
+    "examples": [
+      {
+        "correct": "Confirmar cita",
+        "incorrect": "OK",
+        "why": "Dice qué pasa al pulsarlo, también para quien llega al botón con el lector de pantalla."
+      },
+      {
+        "correct": "Borrar nota",
+        "incorrect": "Borrar Nota.",
+        "why": "Solo la primera letra en mayúscula y sin punto."
+      }
+    ]
+  },
   "governance": {
     "mayExtendLocally": [
       "El ancho, con fullWidth o con className.",
