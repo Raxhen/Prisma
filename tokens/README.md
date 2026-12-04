@@ -254,6 +254,23 @@ Solo los **semánticos de color** llevan modo oscuro. Los primitivos no cambian 
 - [ ] Los semánticos de color tienen las cinco partes del nombre, con palabras de las tablas.
 - [ ] Los semánticos de color tienen valor de modo oscuro en `$extensions`.
 - [ ] Los contrastes cumplen el principio P3 en los dos modos.
+- [ ] Cada token se usa según las reglas de uso (sección 6).
+
+## 6. Reglas de uso
+
+Qué token usar según lo que significa, no según cómo se ve. Son reglas que un script no puede comprobar del todo, así que se revisan en cada PR. Las de cada componente están en `guidelines` y `content` de su contrato (`contracts/`).
+
+- **`text.neutral.subtle` es solo texto de apoyo** (ayudas, horas, descripciones). Nunca para el texto principal ni para la información médica.
+- **La información médica, siempre con `text.neutral.strong`**: dosis y pautas, resultados de análisis y fechas de citas (ADR-001, P3).
+- **`danger`, solo para errores y para acciones que borran algo.** No sirve para decorar ni para llamar la atención.
+- **`primary` es la marca y la acción principal.** Para decir que algo ha ido bien se usa `success`, aunque los dos sean verdes.
+- **Un significado, un token.** El mismo error usa el mismo rojo en todos los sitios. Si dos componentes necesitan el mismo color para lo mismo, apuntan al mismo semántico.
+- **`border.neutral.default` es solo decorativo** (líneas que separan zonas). Los campos y los controles usan `border.neutral.strong`, que llega a 3:1.
+- **El foco, siempre con las utilidades `focus-ring-*`** de su componente. No se copia el contorno a mano.
+- **Los iconos, solo con los tamaños de `icon-size`** (14, 16, 20 y 24 px), y su caja de color con `icon-size.container`.
+- **Los estilos de texto van en orden:** `heading` para el título de la pantalla y `title` para secciones y tarjetas. Un título nunca es más grande que el de encima.
+- **`background.neutral.overlay`, solo detrás de un diálogo.**
+- **El color nunca va solo:** un color de `info`, `success`, `warning` o `danger` va siempre con un texto o un icono que diga lo mismo.
 
 ---
 
@@ -261,7 +278,7 @@ Solo los **semánticos de color** llevan modo oscuro. Los primitivos no cambian 
 
 - **`primitive`:** existe y cumple el manual: cada token tiene su `$value` y su `$description`.
 - **`semantic`:** existe. Cumple el manual: cada token tiene `$description`, es un alias a un primitivo y, si es de color, tiene sus cinco partes y su valor de modo oscuro. Se ve en Storybook, en **Fundamentos → Semánticos**, con una página por categoría. Con el botón **Modo** de la barra de arriba, los componentes se ven en modo claro u oscuro.
-- **`component`:** existe. Tiene los tokens de Button, Input, Card y Badge. Cada uno es un alias a un semántico y tiene su `$description`. Se ve en Storybook, en **Fundamentos → Tokens de componente**, con una página por componente. Los componentes ya los usan, con sus clases de Tailwind.
+- **`component`:** existe. Tiene los tokens de Badge, Button, Card, Dialog, Input, Textarea y Toast. Cada uno es un alias a un semántico y tiene su `$description`. Se ve en Storybook, en **Fundamentos → Tokens de componente**, con una página por componente. Los componentes ya los usan, con sus clases de Tailwind.
 
 ## Después de cambiar `tokens.json`
 

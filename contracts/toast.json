@@ -167,6 +167,45 @@
   "usage": {
     "scope": "general"
   },
+  "guidelines": {
+    "do": [
+      "Para confirmar algo que acaba de pasar: «Cita guardada».",
+      "error si algo ha fallado: no se cierra solo, para que dé tiempo a leerlo.",
+      "Con onClose, para que se pueda cerrar y para quitarlo de la pantalla.",
+      "Uno cada vez: si llega otro, el nuevo sustituye al anterior."
+    ],
+    "dont": [
+      "No lo uses para algo que necesita una decisión: usa Dialog.",
+      "No pongas en él la única forma de hacer algo: desaparece.",
+      "No uses success, warning o error si no es eso lo que ha pasado: neutral o info para el resto."
+    ],
+    "combinesWith": [
+      {
+        "component": "Dialog",
+        "how": "Después de confirmar en un diálogo, un Toast dice que se ha hecho."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El texto dice lo que ha pasado, en pocas palabras: «Cita guardada».",
+      "Si algo ha fallado, dice qué hacer: «No se pudo guardar. Inténtalo de nuevo».",
+      "Sin exclamaciones ni palabras como «¡Éxito!»: el tono es tranquilo.",
+      "El heading es opcional; si lo hay, el texto no lo repite."
+    ],
+    "examples": [
+      {
+        "correct": "Cita guardada",
+        "incorrect": "¡Éxito!",
+        "why": "Dice qué ha pasado, con un tono tranquilo."
+      },
+      {
+        "correct": "No se pudo guardar la nota. Inténtalo de nuevo.",
+        "incorrect": "Error 500",
+        "why": "Dice qué ha pasado y qué hacer, sin códigos."
+      }
+    ]
+  },
   "governance": {
     "mayExtendLocally": [
       "Dónde sale en la pantalla, con className.",

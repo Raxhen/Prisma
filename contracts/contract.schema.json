@@ -17,6 +17,8 @@
     "tokens",
     "a11y",
     "usage",
+    "guidelines",
+    "content",
     "governance"
   ],
   "properties": {
@@ -175,10 +177,10 @@
       "items": { "$ref": "#/$defs/exception" }
     },
     "guidelines": {
-      "description": "Opcional. Cómo se usa bien el componente y cómo se combina con otros.",
+      "description": "Reglas de uso: cómo se usa bien el componente, qué se evita y cómo se combina con otros. Son las reglas que un script no puede comprobar del todo.",
       "type": "object",
       "additionalProperties": false,
-      "minProperties": 1,
+      "required": ["do", "dont"],
       "properties": {
         "do": {
           "description": "Buenas prácticas: cómo se usa bien.",
@@ -203,7 +205,7 @@
       }
     },
     "content": {
-      "description": "Opcional. Cómo se escribe el texto del componente: tono, largo, mayúsculas…",
+      "description": "Cómo se escribe el texto del componente: tono, largo, mayúsculas…",
       "type": "object",
       "additionalProperties": false,
       "required": ["rules"],
@@ -243,7 +245,7 @@
       "required": ["name", "type", "default", "required", "description", "inherited"],
       "properties": {
         "name": {
-          "description": "Nombre de la prop, igual que en el código. Para elegir el aspecto, el tamaño o el icono se usan las palabras de la tabla de P5 del ADR-001 (variant, size, icon, iconPosition, error).",
+          "description": "Nombre de la prop, igual que en el código. Sale de docs/prop-map.md (ADR-002).",
           "type": "string",
           "pattern": "^[a-z][A-Za-z0-9]*$|^aria-[a-z]+$|^data-[a-z-]+$"
         },

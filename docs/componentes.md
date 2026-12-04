@@ -29,6 +29,6 @@ Los tamaños de los iconos también salen de tokens (`icon-size`). Las únicas c
 
 Además, el panel **Accessibility** de Storybook no marca fallos en ninguna de sus historias, ni en modo claro ni en modo oscuro.
 
-**Contrato** quiere decir que el componente tiene su contrato en `contracts/`, que cumple `contracts/contract.schema.json` y que todos sus tokens existen en `tokens/tokens.json`. El contrato dice para qué sirve el componente y cuándo no se usa, sus props, estados, partes y tokens, cómo se usa con teclado y lector de pantalla, y qué se puede cambiar sin pasar por Prisma.
+**Contrato** quiere decir que el componente tiene su contrato en `contracts/`, que cumple `contracts/contract.schema.json` y que todos sus tokens existen en `tokens/tokens.json`. El contrato dice para qué sirve el componente y cuándo no se usa, sus props, estados, partes y tokens, cómo se usa con teclado y lector de pantalla, sus reglas de uso (`guidelines`), cómo se escribe su texto (`content`) y qué se puede cambiar sin pasar por Prisma.
 
 **Tests** quiere decir que el componente tiene su test de lógica al lado, con su mismo nombre (`Button.test.tsx`…), y que pasa con `npm test`. Prueba lo que hace cada prop y cada estado de su contrato (por ejemplo, que `disabled` impide pulsar el botón o que `errorMessage` une el mensaje de error al campo). No repite lo que ya prueba Storybook: el teclado, el anillo de foco y el panel de accesibilidad.

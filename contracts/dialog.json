@@ -180,6 +180,49 @@
   "usage": {
     "scope": "general"
   },
+  "guidelines": {
+    "do": [
+      "Para pedir una decisión que no puede esperar, como confirmar antes de borrar algo.",
+      "Un botón para cancelar y otro para la acción, en el footer, con la acción la última.",
+      "Si la acción borra algo, su botón es Button variant=\"error\".",
+      "Al cerrarse, pon open en false desde onClose."
+    ],
+    "dont": [
+      "No abras un diálogo encima de otro.",
+      "No lo uses para avisar de algo que ya ha pasado: usa Toast.",
+      "No metas en él un formulario largo ni una pantalla entera.",
+      "No lo abras sin que la persona haya hecho algo, como al cargar la pantalla."
+    ],
+    "combinesWith": [
+      {
+        "component": "Button",
+        "how": "En el footer: «Cancelar» en secondary y la acción en primary, o en error si borra algo."
+      },
+      {
+        "component": "Toast",
+        "how": "Al confirmar, el diálogo se cierra y un Toast dice que se ha hecho: «Nota borrada»."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El heading es la pregunta de la decisión: «¿Borrar la nota?».",
+      "La description dice qué pasará, sobre todo si no se puede deshacer.",
+      "Los botones repiten el verbo del heading: «Borrar», no «Sí»."
+    ],
+    "examples": [
+      {
+        "correct": "¿Borrar la nota?",
+        "incorrect": "¿Estás seguro?",
+        "why": "Dice qué se va a hacer sin tener que leer nada más."
+      },
+      {
+        "correct": "Borrar",
+        "incorrect": "Sí",
+        "why": "El botón se entiende solo, también con el lector de pantalla."
+      }
+    ]
+  },
   "governance": {
     "mayExtendLocally": [
       "El contenido y los botones del pie.",
