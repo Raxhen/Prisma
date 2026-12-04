@@ -4,26 +4,27 @@ Manual de trabajo para este repositorio. Léelo antes de cada tarea.
 
 ## Qué es
 
-**Prisma** es el design system de **FullHealth**, una app de salud. En su portal, cada persona ve sus recetas y su medicación, sus análisis y chequeos, y sus citas. También puede grabar sus consultas y tomar notas, hablar con un agente de IA sobre cómo se siente, y marcarse objetivos de revisiones al año, que sigue en un panel de datos y métricas.
-
-Prisma reúne los fundamentos visuales (colores, tipografía, espaciados, iconos), los componentes y los patrones con los que se construye FullHealth. Más contexto en el [README](README.md).
+**Prisma** es el design system de **FullHealth**, una app de salud: los fundamentos visuales, los componentes y los patrones con los que se construye. Qué es FullHealth y qué cubre Prisma está en el [README](README.md) y en el [ADR-001](docs/adr/001-alcance.md).
 
 ## Tecnología
 
 - **React con TypeScript**, sobre **Vite**.
-- **Tailwind CSS** para los estilos.
+- **Tailwind CSS v4** para los estilos.
 - **Tabler Icons** para los iconos. No uses otras librerías de iconos.
+- **Storybook** para ver y probar los componentes, y **Vitest** para sus tests de lógica.
 - **Imports de componentes:** siempre desde `src/components/index.ts` con el alias `@/components` (`import { Button } from '@/components'`), también dentro de `src/components/`. Nunca con rutas relativas como `'./Button'` o `'../components'`. Cada componente nuevo se exporta en `index.ts` junto con sus tipos.
-- **Ninguna librería de componentes** (nada de MUI, Chakra, shadcn/ui, Radix, Headless UI ni similares). Todos los componentes se crean desde cero en este repositorio.
+- **Ninguna librería de componentes ni de gráficos** (nada de MUI, Chakra, shadcn/ui, Radix, Headless UI ni similares). Todos los componentes, también los gráficos, se crean desde cero en este repositorio.
 
 ## Cómo trabajamos
 
 - **Idioma:** todo en español: las respuestas, los mensajes de commit, las PR y la documentación.
 - **Ramas y PR:** cada cambio va en su propia rama y se propone con una pull request. No subas nada directamente a `main`.
 - **Explicaciones sin jerga:** explica qué has cambiado y por qué con palabras sencillas, como si lo contaras a alguien que no programa. Si un término técnico es imprescindible, explícalo en una frase.
+- **Comandos:** están en los `scripts` de `package.json`. Antes de abrir una PR, comprueba que pasan `npm run lint`, `npm test`, `npm run build` y `npm run build-storybook`.
 - **Dependencias:** si cambias `package.json`, actualiza también `package-lock.json` (con `npm install`) e incluye los dos archivos en la misma PR.
-- **Tests:** cada componente tiene su test de lógica al lado, con su mismo nombre (`Button.test.tsx`), que prueba cada prop y cada estado de su contrato. Si añades o cambias un componente, añade o cambia su test en la misma PR y comprueba que `npm test` pasa. El teclado y la accesibilidad se prueban en sus historias de Storybook, no aquí.
-- **Tokens:** si cambias `tokens/tokens.json`, ejecuta `npm run tokens` e incluye en la misma PR los archivos que genera (`src/styles/tokens.css`, `src/styles/theme.css` y `docs/tokens.md`). No edites esos tres archivos a mano. Ejecuta también `npm run contrast` y revisa en `docs/contraste.md` que no haya parejas que no pasen; si añades un fondo, ponlo en su grupo de `tokens/contrast-pairs.json`. En los componentes, usa las clases de sus tokens (están en `docs/tokens.md`), nunca colores de la paleta ni escalas de Tailwind.
+- **Componentes:** un componente se hace en este orden: primero su contrato en `contracts/`, que cumple `contracts/contract.schema.json`; después sus tokens de componente en `tokens/tokens.json`; y al final el código, su historia de Storybook y su test. Los nombres de sus props salen de `docs/prop-map.md`, y tiene que cumplir las reglas de `docs/accesibilidad.md`. En la misma PR, pon al día su fila de `docs/componentes.md`, que explica qué pide cada columna.
+- **Tests:** cada componente tiene su test de lógica al lado, con su mismo nombre (`Button.test.tsx`), que prueba cada prop y cada estado de su contrato. Si añades o cambias un componente, añade o cambia su test en la misma PR. El teclado y la accesibilidad se prueban en sus historias de Storybook, no aquí.
+- **Tokens:** cómo se crea y se nombra un token está en `tokens/README.md`. Si cambias `tokens/tokens.json`, sigue los pasos de su apartado «Después de cambiar `tokens.json`» e incluye en la misma PR los archivos que generan, que no se editan a mano. En `docs/contraste.md` no puede quedar ninguna pareja que no pase. En los componentes, usa solo las clases de sus tokens (están en `docs/tokens.md`), nunca colores de la paleta ni escalas de Tailwind.
 
 ## Decisiones
 
@@ -35,5 +36,5 @@ Las decisiones del design system se escriben como ADR, documentos cortos que exp
 
 | ADR | Qué decide |
 |---|---|
-| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué productos cubre Prisma, que el color principal es `emerald` y los cinco principios que debe cumplir todo: tokens, componentes en vez de copias, accesibilidad (AA, y 7:1 en la información médica), modo claro y oscuro, y un nombre para cada significado. |
-| [ADR-002 · Nombres de props y variantes](docs/adr/002-api.md) | Cómo se llaman las props y los valores de `variant`: siempre el nombre que un agente usaría por defecto, sin sinónimos, según `docs/prop-map.md` (la única fuente). Los atributos de HTML no se renombran ni se usan para otra cosa, y un nombre nuevo se añade al mapa en la misma PR que lo usa y lo aprueba Raxhen. Sustituye a la tabla de vocabulario de P5 del ADR-001. |
+| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué productos cubre Prisma, su color de marca y los cinco principios que debe cumplir todo lo que entre en él. |
+| [ADR-002 · Nombres de props y variantes](docs/adr/002-api.md) | Cómo se eligen los nombres de las props y de los valores de `variant`, y quién aprueba uno nuevo. Los nombres están en `docs/prop-map.md`. |
