@@ -8,19 +8,19 @@ Manual de trabajo para este repositorio. Léelo antes de cada tarea.
 
 ## Tecnología
 
-- **React con TypeScript**, sobre **Vite**. **Tailwind CSS v4** para los estilos.
+- **React con TypeScript**, sobre **Vite**. **Tailwind CSS v4** para los estilos. **Storybook** para ver y probar los componentes, y **Vitest** para sus tests de lógica.
 - **Tabler Icons** para los iconos. No uses otras librerías de iconos.
-- **Storybook** para ver y probar los componentes, y **Vitest** para sus tests de lógica.
 - **Imports de componentes:** siempre con el alias `@/components` (`import { Button } from '@/components'`), también dentro de `src/components/`. Nunca con rutas relativas como `'./Button'` o `'../components'`.
 - **Ninguna librería de componentes ni de gráficos** (nada de MUI, Chakra, shadcn/ui, Radix, Headless UI ni similares). Todo se crea desde cero en este repositorio.
 
 ## Antes de escribir código
 
-1. **Lee el contrato** (`contracts/`) de cada componente que vayas a usar o cambiar.
-2. **Usa los nombres de `docs/prop-map.md`** para las props y los valores de `variant`.
-3. **Pasa la lista de revisión** de cada regla de `docs/accesibilidad.md`.
-4. **Antes de crear un componente, busca uno parecido** en `docs/componentes.md`. Si hace la misma función, añade una variante o una prop al que existe; si hace otra, aunque se parezca, crea uno nuevo (un acordeón no es un desplegable).
-5. **Un componente nuevo va en este orden:** primero su contrato y sus tokens de componente, y después el código, su historia de Storybook y su test. Se exporta en `src/components/index.ts` con sus tipos.
+1. **Usa las skills que existan** (`.claude/skills/`) para la tarea, en vez de hacerla a mano.
+2. **Lee el contrato** (`contracts/`) de cada componente que vayas a usar o cambiar.
+3. **Usa los nombres de `docs/prop-map.md`** para las props y los valores de `variant`.
+4. **Pasa la lista de revisión** de cada regla de `docs/accesibilidad.md`.
+5. **Antes de crear un componente, busca uno parecido** en `docs/componentes.md`. Si hace la misma función, añade una variante o una prop al que existe; si hace otra, aunque se parezca, crea uno nuevo (un acordeón no es un desplegable).
+6. **Un componente nuevo va en este orden:** primero su contrato y sus tokens de componente, y después el código, su historia de Storybook y su test. Se exporta en `src/components/index.ts` con sus tipos.
 
 ## Reglas críticas
 
@@ -28,6 +28,7 @@ Manual de trabajo para este repositorio. Léelo antes de cada tarea.
 2. **Solo nombres del prop map.** Cada prop y cada valor de `variant` está en `docs/prop-map.md`, y ninguno es de sus prohibidos.
 3. **Cada componente tiene contrato** en `contracts/`, que cumple `contracts/contract.schema.json`, y todos sus tokens existen en `tokens/tokens.json`.
 4. **Accesibilidad según `docs/accesibilidad.md`:** `npm run contrast` sin parejas que fallen, su historia **Teclado** de Storybook pasa y el panel **Accessibility** no marca fallos, en modo claro y oscuro.
+5. **Tokens y Figma sin diferencias** (ADR-003). `figma/variables.json` tiene una variable por cada token de `tokens/tokens.json` (menos breakpoints y sombras), con el mismo nombre, y su `commit` es el último que cambió `tokens.json`; lo que Figma no puede guardar está en `limitations`. Si no coinciden, se pasa la skill `tokens-to-figma`: nunca se cambian los tokens para que encajen con Figma.
 
 ## Reglas de uso
 
@@ -38,7 +39,7 @@ Las de cada componente están en `guidelines` y `content` de su contrato (`contr
 Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes de darlo por terminado:
 
 - Usa **solo componentes de Prisma**: nada copiado ni inventado en la pantalla.
-- Usa **solo tokens y nombres del prop map** (las cuatro reglas críticas).
+- Usa **solo tokens y nombres del prop map** (las reglas críticas).
 - Cumple las **cuatro reglas** de `docs/accesibilidad.md`.
 - Pasan `npm run tokens -- --check`, `npm run build` y `npm test`, y también `npm run lint` y `npm run build-storybook`.
 
@@ -81,12 +82,10 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 ## Comandos
 
 - `npm run dev`: arranca la app en http://localhost:3000.
-- `npm run build`: comprueba los tipos y compila la app.
-- `npm run preview`: abre la app compilada.
+- `npm run build`: comprueba los tipos y compila la app; `npm run preview` abre la app compilada.
 - `npm run lint`: revisa el código con ESLint.
 - `npm test`: ejecuta los tests de lógica.
-- `npm run storybook`: arranca Storybook en http://localhost:6006.
-- `npm run build-storybook`: compila Storybook.
+- `npm run storybook`: arranca Storybook en http://localhost:6006; `npm run build-storybook` lo compila.
 - `npm run tokens`: genera el CSS y `docs/tokens.md` desde `tokens.json`. Con `-- --check`, solo comprueba que están al día.
 - `npm run contrast`: comprueba el contraste y escribe `docs/contraste.md`.
 
@@ -117,3 +116,4 @@ Las decisiones del design system se escriben como ADR, documentos cortos que exp
 |---|---|
 | [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué productos cubre Prisma, su color de marca y los cinco principios que debe cumplir todo lo que entre en él. |
 | [ADR-002 · Nombres de props y variantes](docs/adr/002-api.md) | Cómo se eligen los nombres de las props y de los valores de `variant`, y quién aprueba uno nuevo. Los nombres están en `docs/prop-map.md`. |
+| [ADR-003 · Fuente de verdad](docs/adr/003-fuente-de-verdad.md) | Que los tokens y los contratos mandan, que Figma y Storybook son reflejos, y que si no coinciden se actualiza el reflejo, no los tokens. |

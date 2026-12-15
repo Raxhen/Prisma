@@ -9,6 +9,7 @@ description: Pasa los tokens de Prisma a Figma, o los pone al día, con el conec
 
 - Pasa a Figma los **tokens** de Prisma: variables, estilos de texto, estilos de sombra y la página **Fundamentos**.
 - Los **iconos** los pasa la skill `icons-to-figma`, y los **componentes**, la skill `components-to-figma`.
+- **Figma es un reflejo de los tokens** (ADR-003): si no coinciden, se actualiza Figma, nunca los tokens.
 - **Solo lee el repositorio:** no cambia ningún token. Si falta un token o hay uno mal, para y avisa: un token nuevo lo decide una persona (AGENTS.md, Permisos).
 
 **Conector.** Usa el que esté conectado:
@@ -33,7 +34,7 @@ Si ninguno puede crear variables en el archivo abierto, para y dilo. Hace falta 
    | Colección | Tokens | Modos |
    |---|---|---|
    | `Primitives` | `primitive.*` | Uno: `Value` |
-   | `Semantic` | `semantic.*` | `Light` y `Dark` |
+   | `Semantic` | `semantic.*` | `Light` y `Dark` (si el plan de Figma solo permite un modo, solo `Light`, y se apunta en `limitations`) |
    | `Component` | `component.*` | Uno: `Value` (sus colores cambian de modo a través de Semantic) |
 
 3. **Crea una variable por token**, con el mismo nombre que en el código y en carpetas: se quita el nivel y cada punto pasa a ser una barra.
@@ -95,7 +96,7 @@ Si ninguno puede crear variables en el archivo abierto, para y dilo. Hace falta 
 8. **Crea los estilos de sombra**, uno por cada sombra semántica (`shadow/elevation/sm`, `md` y `lg`). El color, el desplazamiento, el desenfoque y la extensión se enlazan a sus variables de Primitives con `setBoundVariableForEffect`.
 
 9. **Crea la página Fundamentos** (o vacíala y vuelve a crearla si ya existe). Enseña los tokens de forma visual, usando las propias variables y estilos, y no valores copiados:
-   - **Color:** una muestra por cada variable de Semantic, agrupada por carpeta (`background`, `text`, `icon`, `border` y `focus`), con su nombre y su sintaxis de código. Va dos veces: en un marco con el modo `Light` y en otro con el modo `Dark`.
+   - **Color:** una muestra por cada variable de Semantic, agrupada por carpeta (`background`, `text`, `icon`, `border` y `focus`), con su nombre y su sintaxis de código. Va dos veces: en un marco con el modo `Light` y en otro con el modo `Dark`, si existe.
    - **Tipografía:** una línea de ejemplo por estilo de texto, con su tamaño, su peso y su altura de línea.
    - **Espaciado, tamaños de icono, radios y grosores de borde:** una muestra por cada variable de Semantic.
    - **Sombras:** una tarjeta por cada estilo de sombra.
@@ -125,11 +126,14 @@ Si ninguno puede crear variables en el archivo abierto, para y dilo. Hace falta 
         }
       ],
       "textStyles": ["display", "heading", "title", "body", "label", "caption"],
-      "effectStyles": ["shadow/elevation/sm", "shadow/elevation/md", "shadow/elevation/lg"]
+      "effectStyles": ["shadow/elevation/sm", "shadow/elevation/md", "shadow/elevation/lg"],
+      "limitations": [
+        "Semantic solo tiene el modo Light: el plan de Figma de este archivo solo permite un modo por colección."
+      ]
     }
     ```
 
-    `syncedAt` es la fecha y la hora en que termina la sincronización, en formato ISO 8601 y en UTC.
+    `syncedAt` es la fecha y la hora en que termina la sincronización, en formato ISO 8601 y en UTC. `limitations` lista lo que Figma no ha podido guardar y por qué (ADR-003, sección 5); si no falta nada, va vacía (`[]`).
 
 11. **Si ya había variables en Figma:**
     - Las que siguen en el código se actualizan.
@@ -141,26 +145,26 @@ Si ninguno puede crear variables en el archivo abierto, para y dilo. Hace falta 
 ## Resultado
 
 - En Figma:
-  - las colecciones **Primitives**, **Semantic** (con `Light` y `Dark`) y **Component**, con una variable por token, menos los breakpoints y las sombras;
+  - las colecciones **Primitives**, **Semantic** (con `Light` y `Dark`, si el plan de Figma lo permite) y **Component**, con una variable por token, menos los breakpoints y las sombras;
   - los **6 estilos de texto** y los **3 estilos de sombra**;
   - la página **Fundamentos**.
-- En el repositorio, `figma/variables.json`, con la fecha en `syncedAt`.
+- En el repositorio, `figma/variables.json`, con la fecha en `syncedAt` y lo que falte en `limitations`.
 
 ## Checklist
 
 Antes de terminar, comprueba:
 
-- [ ] Hay tres colecciones, `Primitives`, `Semantic` y `Component`, sin duplicados, y `Semantic` tiene los modos `Light` y `Dark`.
+- [ ] Hay tres colecciones, `Primitives`, `Semantic` y `Component`, sin duplicados, y `Semantic` tiene los modos `Light` y `Dark`, o solo `Light` con la razón en `limitations`.
 - [ ] Cada colección tiene tantas variables como tokens tiene su nivel en `tokens.json`, sin contar los breakpoints ni las sombras.
 - [ ] No hay ninguna variable de breakpoint.
 - [ ] Los nombres son los del código, en carpetas, sin el nivel delante.
 - [ ] Todas las variables de Semantic son alias de Primitives, y todas las de Component, alias de Semantic. Ninguna tiene un valor escrito a mano.
-- [ ] En `Dark`, cada variable de Semantic apunta a lo que dice su `$extensions`. Revisa al menos `color/text/neutral/default/rest`, `color/background/neutral/default/rest` y `color/focus/primary/default/rest`.
+- [ ] Si hay modo `Dark`, cada variable de Semantic apunta en él a lo que dice su `$extensions`. Revisa al menos `color/text/neutral/default/rest`, `color/background/neutral/default/rest` y `color/focus/primary/default/rest`.
 - [ ] Los `font-size` y `line-height` están en píxeles. Por ejemplo, `font-size/heading` da 30 y `line-height/heading` da 36.
 - [ ] `font-weight` es un número (400, 500, 600 o 700), y `font-family`, el texto `Atkinson Hyperlegible Next` en `font-family/sans`.
 - [ ] Las variables de Primitives no se ofrecen en ningún sitio. Las de `icon` solo en el trazo. Cada una de las demás, solo en los sitios de su fila del paso 5.
 - [ ] Cada variable tiene su sintaxis de código, `var(--…)`, y ese nombre existe en `src/styles/tokens.css`.
 - [ ] Los 6 estilos de texto tienen sus cuatro campos enlazados a variables, y los 3 estilos de sombra, su color y sus medidas.
-- [ ] La página Fundamentos usa las variables y los estilos, sin valores copiados, y se ve bien en `Light` y en `Dark`.
-- [ ] `figma/variables.json` existe, tiene `syncedAt` con la fecha de hoy y sus números coinciden con los de Figma.
+- [ ] La página Fundamentos usa las variables y los estilos, sin valores copiados, y se ve bien en `Light` y, si existe, en `Dark`.
+- [ ] `figma/variables.json` existe, tiene `syncedAt` con la fecha de hoy, su `commit` es el último que cambió `tokens/tokens.json`, sus números coinciden con los de Figma y `limitations` dice todo lo que falta.
 - [ ] No se ha cambiado nada en `tokens/` ni en `src/styles/`.
