@@ -2,7 +2,9 @@
   "syncedAt": "2026-12-15T16:02:56Z",
   "figmaFile": "Untitled",
   "commit": "dcba5ac047e2bedcc5d311a983a3fa6260acdc61",
-  "notes": "Semantic solo tiene el modo Light: el plan de Figma del archivo solo permite un modo por colección, así que los valores de Dark no se han pasado.",
+  "limitations": [
+    "Semantic solo tiene el modo Light: el plan de Figma del archivo solo permite un modo por colección, así que los valores de Dark no se han pasado."
+  ],
   "collections": {
     "Primitives": {
       "modes": [

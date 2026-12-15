@@ -73,8 +73,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `docs/prop-map.md`: los nombres de las props y de los valores de `variant`.
 - `docs/accesibilidad.md`: las cuatro reglas de accesibilidad.
 - `docs/componentes.md`: el estado de cada componente.
-- `docs/tokens.md`: cada token con su variable CSS y su clase (generado).
-- `docs/contraste.md`: el contraste de cada pareja (generado).
+- `docs/tokens.md` y `docs/contraste.md`: cada token con su variable CSS y su clase, y el contraste de cada pareja (generados).
 - `docs/audit.md`: la auditoría de antes de las reglas, de donde salen los errores típicos.
 - `.github/workflows/`: publica Storybook en GitHub Pages al fusionar en `main`.
 - `vite.config.ts`: la configuración de Vite, del alias `@` y de los tests.
