@@ -58,8 +58,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 
 ## Dónde está cada cosa
 
-- `src/components/`: los componentes, con su historia (`.stories.tsx`) y su test (`.test.tsx`).
-- `src/components/index.ts`: lo que se importa con `@/components`.
+- `src/components/`: los componentes, con su historia (`.stories.tsx`) y su test (`.test.tsx`); `index.ts` es lo que se importa con `@/components`.
 - `src/screens/`: pantallas de prueba; cada archivo sale en el menú de la app.
 - `src/stories/`: las páginas de Storybook de fundamentos y tokens, y la ayuda de las pruebas de teclado.
 - `src/styles/`: el CSS de los tokens (generado).
@@ -77,6 +76,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `docs/audit.md`: la auditoría de antes de las reglas, de donde salen los errores típicos.
 - `.github/workflows/`: publica Storybook en GitHub Pages al fusionar en `main`.
 - `vite.config.ts`: la configuración de Vite, del alias `@` y de los tests.
+- `.claude/skills/`: las skills, instrucciones paso a paso para tareas que se repiten (como `tokens-to-figma`, que pasa los tokens a Figma).
 
 ## Comandos
 
