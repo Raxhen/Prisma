@@ -17,7 +17,7 @@ description: Pasa un componente de Prisma del código a Figma, o lo pone al día
 - **Requisitos:**
   - `tokens-to-figma` e `icons-to-figma` ya ejecutadas;
   - en Figma, los componentes que lleva dentro (`composedOf` del contrato).
-- **No cubre crear el contrato,** que es cosa de la skill `ds-component-creator` cuando exista, ni crear tokens o iconos. Si falta un token, para y avisa: un token nuevo lo decide una persona (AGENTS.md, Permisos).
+- **No cubre crear el contrato,** que es cosa de la skill `ds-component-creator`, ni crear tokens o iconos. Si falta un token, para y avisa: un token nuevo lo decide una persona (AGENTS.md, Permisos).
 - **Conector:** usa el que esté conectado, como en `tokens-to-figma`:
   - **figma-cli:** `figma-cli eval --file <script.js>`, después de comprobar la conexión con `figma-cli daemon status`;
   - **el MCP de Figma**, si puede ejecutar código en el archivo.
