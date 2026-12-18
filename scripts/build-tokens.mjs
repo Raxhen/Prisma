@@ -251,6 +251,13 @@ function buildThemeCss() {
   const section = (title) => lines.push('', `  /* ${title} */`)
   const value = (m) => `var(${varName(m.path)})`
 
+  // Las familias de letra no tienen nivel semántico: se toman de los primitivos y sustituyen
+  // las de Tailwind. Tailwind usa --font-sans para la letra de toda la página (en <html>), así
+  // que los componentes, la app y Storybook heredan la de la marca sin escribir ninguna clase.
+  section('Familias de letra → font-sans, font-mono (sustituyen las de Tailwind: es la letra de toda la página)')
+  all
+    .filter(({ path }) => path[0] === 'primitive' && path[1] === 'font-family')
+    .forEach(({ path }) => lines.push(`  --font-${path[2]}: var(${varName(path)});`))
   section('Colores semánticos → bg-*, text-*, border-*, outline-*')
   mapped.filter((m) => m.path[0] === 'semantic' && m.type === 'color').forEach((m) => lines.push(`  ${m.theme}: ${value(m)};`))
   section('Estilos de texto semánticos → text-display, text-heading, text-body…')
@@ -296,7 +303,9 @@ function buildThemeCss() {
  * Convierte los tokens semánticos y de componente en clases de Tailwind.
  * Cada clase apunta a la variable de su token (src/styles/tokens.css), así que
  * cambia sola con el modo oscuro. Las escalas que trae Tailwind no se tocan, y
- * ninguna clase nueva se llama igual que una de Tailwind.
+ * ninguna clase nueva se llama igual que una de Tailwind. La única excepción son
+ * las familias de letra (font-sans, font-mono), que sustituyen las de Tailwind
+ * para que toda la página use la letra de la marca.
  * La lista completa de token → clase está en docs/tokens.md.
  */
 

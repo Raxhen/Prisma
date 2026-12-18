@@ -79,7 +79,8 @@ description: Pasa un componente de Prisma del código a Figma, o lo pone al día
 8. **Los textos usan el estilo de texto de su token.**
    - Mira a qué semántico apunta el `font-size` de su token de componente. Por ejemplo, `component.button.font-size.sm` → `semantic.font-size.label` → el estilo `label`.
    - Usa ese estilo si sus cuatro campos (familia, tamaño, peso y altura de línea) coinciden con los tokens del componente.
-   - Si no hay estilo o no coinciden, enlaza las variables sueltas (`font-size`, `font-weight` y `line-height`) y **dilo en la respuesta**: falta un estilo de texto, y la persona decide si se crea o se deja así.
+   - **Si no coinciden,** usa su estilo de texto de componente, que crea `tokens-to-figma` (paso 7). Por ejemplo, Button `md` → `button/md`.
+   - Si ese estilo todavía no existe en Figma, **para** y pasa antes `tokens-to-figma`. Nunca se crea un estilo a mano, ni se dejan variables sueltas.
 
 9. **Ningún valor suelto.**
    - Los colores, los espacios, los radios, las sombras y los grosores de borde se enlazan a sus variables, o al estilo de sombra.
@@ -202,7 +203,7 @@ Antes de terminar, comprueba:
 - [ ] Cada propiedad es igual que en el mapa (nombre, tipo, valores y orden), con el valor por defecto de la historia principal.
 - [ ] Ningún texto ni contenido es inventado: todo sale de una historia.
 - [ ] Los componentes de dentro son instancias, y los iconos, instancias de la página Icons.
-- [ ] Los textos tienen su estilo de texto, o sus variables enlazadas y el aviso de que falta el estilo.
+- [ ] Los textos tienen su estilo de texto: el semántico si coincide, o el de componente (`button/md`) si no.
 - [ ] No hay ningún valor suelto: colores, espacios, radios, sombras y bordes enlazados a variables.
 - [ ] Las capas tienen los nombres de `anatomy`, en inglés y en camelCase.
 - [ ] La cuadrícula está dentro de un marco, con el título y la línea y sin descripción.
