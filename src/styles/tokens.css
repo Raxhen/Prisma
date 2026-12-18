@@ -497,6 +497,35 @@
   --component-toast-radius-default: var(--semantic-radius-lg);
   --component-toast-border-width-default: var(--semantic-border-width-default);
   --component-toast-shadow-default: var(--semantic-shadow-elevation-md);
+  --component-switch-track-background-neutral-default-rest: var(--semantic-color-background-neutral-subtle-rest);
+  --component-switch-track-background-neutral-default-hover: var(--semantic-color-background-neutral-strong-rest);
+  --component-switch-track-background-neutral-default-disabled: var(--semantic-color-background-neutral-default-disabled);
+  --component-switch-track-background-primary-default-rest: var(--semantic-color-background-primary-default-rest);
+  --component-switch-track-background-primary-default-hover: var(--semantic-color-background-primary-default-hover);
+  --component-switch-track-border-neutral-default-rest: var(--semantic-color-border-neutral-strong-rest);
+  --component-switch-track-border-neutral-default-disabled: var(--semantic-color-border-neutral-default-rest);
+  --component-switch-track-border-primary-default-rest: var(--semantic-color-border-primary-default-rest);
+  --component-switch-track-spacing-width: var(--semantic-spacing-3xl);
+  --component-switch-track-spacing-height: var(--semantic-spacing-xl);
+  --component-switch-track-radius-default: var(--semantic-radius-full);
+  --component-switch-track-border-width-default: var(--semantic-border-width-strong);
+  --component-switch-thumb-background-neutral-default-rest: var(--semantic-color-background-neutral-inverse-rest);
+  --component-switch-thumb-background-neutral-default-disabled: var(--semantic-color-background-neutral-strong-rest);
+  --component-switch-thumb-background-primary-default-rest: var(--semantic-color-background-neutral-default-rest);
+  --component-switch-thumb-spacing-size: var(--semantic-spacing-lg);
+  --component-switch-thumb-spacing-inset: var(--semantic-spacing-xs);
+  --component-switch-thumb-spacing-travel: var(--semantic-spacing-xl);
+  --component-switch-thumb-radius-default: var(--semantic-radius-full);
+  --component-switch-label-text-neutral-default-rest: var(--semantic-color-text-neutral-default-rest);
+  --component-switch-label-text-neutral-default-disabled: var(--semantic-color-text-neutral-default-disabled);
+  --component-switch-label-font-size-default: var(--semantic-font-size-body);
+  --component-switch-label-line-height-default: var(--semantic-line-height-body);
+  --component-switch-label-font-weight-default: var(--semantic-font-weight-body);
+  --component-switch-focus-primary-default-rest: var(--semantic-color-focus-primary-default-rest);
+  --component-switch-focus-neutral-default-rest: var(--semantic-color-focus-neutral-default-rest);
+  --component-switch-spacing-gap: var(--semantic-spacing-md);
+  --component-switch-spacing-padding-y: var(--semantic-spacing-md);
+  --component-switch-border-width-focus: var(--semantic-border-width-focus);
 }
 
 [data-theme='dark'] {

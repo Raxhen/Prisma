@@ -9,6 +9,7 @@ Una fila por componente de `src/components/`. Cuando añadas o cambies un compon
 | Card | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/card.json) | [✅](../src/components/Card.test.tsx) | — |
 | Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/dialog.json) | [✅](../src/components/Dialog.test.tsx) | — |
 | Input | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/input.json) | [✅](../src/components/Input.test.tsx) | — |
+| Switch | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/switch.json) | [✅](../src/components/Switch.test.tsx) | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=6-881) |
 | Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/textarea.json) | [✅](../src/components/Textarea.test.tsx) | — |
 | Toast | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/toast.json) | [✅](../src/components/Toast.test.tsx) | — |
 
@@ -16,7 +17,7 @@ Una fila por componente de `src/components/`. Cuando añadas o cambies un compon
 
 **Solo tokens** quiere decir que el componente no usa colores de la paleta de Tailwind (`bg-blue-600`…) ni sus escalas de texto, espaciado, radio, borde o sombra (`text-sm`, `p-4`, `rounded-lg`…). Todo eso sale de sus tokens de componente. Las clases de cada token están en `docs/tokens.md`.
 
-Los tamaños de los iconos también salen de tokens (`icon-size`). Las únicas clases de Tailwind que quedan en los componentes son de **colocación**, que no tiene tokens: `flex`, `w-full`, `w-lg` (el ancho del diálogo), `max-w-sm` (el ancho máximo del aviso), `resize-y` (el área de texto solo crece hacia abajo), `min-w-0`, `basis-24` (el ancho mínimo del encabezado de CardHeader antes de que su etiqueta baje de línea) y `h-lh` (la caja del icono de un botón sin texto, que mide una línea de texto).
+Los tamaños de los iconos también salen de tokens (`icon-size`). Las únicas clases de Tailwind que quedan en los componentes son de **colocación**, que no tiene tokens: `flex`, `w-full`, `w-lg` (el ancho del diálogo), `max-w-sm` (el ancho máximo del aviso), `resize-y` (el área de texto solo crece hacia abajo), `min-w-0`, `basis-24` (el ancho mínimo del encabezado de CardHeader antes de que su etiqueta baje de línea) `h-lh` (la caja del icono de un botón sin texto, que mide una línea de texto), y en Switch `appearance-none` (quita el aspecto de casilla del navegador), `relative` y `absolute` (el círculo va encima del interruptor) y `group` y `peer` (el interruptor cambia de color al pasar por el texto, y el círculo sigue al interruptor).
 
 **Teclado** quiere decir que el componente cumple la regla 2 de `docs/accesibilidad.md` y que su historia **Teclado** de Storybook pasa: recorre con Tab sus partes interactivas, en orden, y comprueba que se ve el anillo de foco doble. Si el componente no es interactivo, como Card o Badge, comprueba que Tab no se para en él.
 

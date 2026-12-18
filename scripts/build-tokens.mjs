@@ -118,7 +118,7 @@ const TAILWIND_KEYS = new Set(tailwindTheme.match(/--[a-z0-9-]+(?=:)/g))
 
 const ELEMENTS = new Set(['background', 'text', 'icon', 'border', 'focus'])
 const COLOR_UTILITY = { background: 'bg', text: 'text', icon: 'text', border: 'border', focus: 'outline' }
-const SPACING_UTILITY = { 'padding-x': 'px', 'padding-y': 'py', padding: 'p', gap: 'gap', 'icon-gap': 'gap', 'margin-top': 'mt', 'margin-left': 'ml' }
+const SPACING_UTILITY = { 'padding-x': 'px', 'padding-y': 'py', padding: 'p', gap: 'gap', 'icon-gap': 'gap', 'margin-top': 'mt', 'margin-left': 'ml', width: 'w', height: 'h', size: 'size', inset: 'inset', travel: 'translate-x' }
 const drop = (parts) => parts.filter((p) => p !== 'default' && p !== 'rest')
 
 /**

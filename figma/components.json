@@ -22,6 +22,21 @@
         { "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
         { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus", "pressed"], "default": "default" }
       ]
+    },
+    {
+      "name": "Switch",
+      "file": "src/components/Switch.tsx",
+      "contract": "contracts/switch.json",
+      "page": "Switch",
+      "key": "888dfdc37540c0567499c8df5b3d21e0ceefaae8",
+      "syncedAt": "2026-12-18T17:39:06Z",
+      "commit": "d520b9a91ca96a586fed3f5a1979079f443c4885",
+      "properties": [
+        { "name": "label", "type": "TEXT", "default": "Recordatorios de la medicación" },
+        { "name": "checked", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus"], "default": "default" }
+      ]
     }
   ]
 }

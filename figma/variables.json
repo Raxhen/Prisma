@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-12-18T17:03:50Z",
+  "syncedAt": "2026-12-18T17:35:59Z",
   "figmaFile": "Prisma",
-  "commit": "dcba5ac047e2bedcc5d311a983a3fa6260acdc61",
+  "commit": "e570365dd140b0538dd1a7c09ace0155692db9c5",
   "limitations": [
     "Semantic solo tiene el modo Light: el plan de Figma del archivo solo permite un modo por colección, así que los valores de Dark no se han pasado."
   ],
@@ -22,7 +22,7 @@
       "modes": [
         "Value"
       ],
-      "variables": 240
+      "variables": 269
     }
   },
   "variables": [
@@ -5041,6 +5041,335 @@
       ],
       "codeSyntax": "var(--component-toast-border-width-default)",
       "id": "VariableID:1:478"
+    },
+    {
+      "token": "component.switch.track.background.neutral.default.rest",
+      "collection": "Component",
+      "name": "switch/track/background/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "codeSyntax": "var(--component-switch-track-background-neutral-default-rest)",
+      "id": "VariableID:6:852"
+    },
+    {
+      "token": "component.switch.track.background.neutral.default.hover",
+      "collection": "Component",
+      "name": "switch/track/background/neutral/default/hover",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "codeSyntax": "var(--component-switch-track-background-neutral-default-hover)",
+      "id": "VariableID:6:853"
+    },
+    {
+      "token": "component.switch.track.background.neutral.default.disabled",
+      "collection": "Component",
+      "name": "switch/track/background/neutral/default/disabled",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "codeSyntax": "var(--component-switch-track-background-neutral-default-disabled)",
+      "id": "VariableID:6:854"
+    },
+    {
+      "token": "component.switch.track.background.primary.default.rest",
+      "collection": "Component",
+      "name": "switch/track/background/primary/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "codeSyntax": "var(--component-switch-track-background-primary-default-rest)",
+      "id": "VariableID:6:855"
+    },
+    {
+      "token": "component.switch.track.background.primary.default.hover",
+      "collection": "Component",
+      "name": "switch/track/background/primary/default/hover",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "codeSyntax": "var(--component-switch-track-background-primary-default-hover)",
+      "id": "VariableID:6:856"
+    },
+    {
+      "token": "component.switch.track.border.neutral.default.rest",
+      "collection": "Component",
+      "name": "switch/track/border/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": "var(--component-switch-track-border-neutral-default-rest)",
+      "id": "VariableID:6:857"
+    },
+    {
+      "token": "component.switch.track.border.neutral.default.disabled",
+      "collection": "Component",
+      "name": "switch/track/border/neutral/default/disabled",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": "var(--component-switch-track-border-neutral-default-disabled)",
+      "id": "VariableID:6:858"
+    },
+    {
+      "token": "component.switch.track.border.primary.default.rest",
+      "collection": "Component",
+      "name": "switch/track/border/primary/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": "var(--component-switch-track-border-primary-default-rest)",
+      "id": "VariableID:6:859"
+    },
+    {
+      "token": "component.switch.track.spacing.width",
+      "collection": "Component",
+      "name": "switch/track/spacing/width",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-switch-track-spacing-width)",
+      "id": "VariableID:6:860"
+    },
+    {
+      "token": "component.switch.track.spacing.height",
+      "collection": "Component",
+      "name": "switch/track/spacing/height",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-switch-track-spacing-height)",
+      "id": "VariableID:6:861"
+    },
+    {
+      "token": "component.switch.track.radius.default",
+      "collection": "Component",
+      "name": "switch/track/radius/default",
+      "type": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": "var(--component-switch-track-radius-default)",
+      "id": "VariableID:6:862"
+    },
+    {
+      "token": "component.switch.track.border-width.default",
+      "collection": "Component",
+      "name": "switch/track/border-width/default",
+      "type": "FLOAT",
+      "scopes": [
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": "var(--component-switch-track-border-width-default)",
+      "id": "VariableID:6:863"
+    },
+    {
+      "token": "component.switch.thumb.background.neutral.default.rest",
+      "collection": "Component",
+      "name": "switch/thumb/background/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "codeSyntax": "var(--component-switch-thumb-background-neutral-default-rest)",
+      "id": "VariableID:6:864"
+    },
+    {
+      "token": "component.switch.thumb.background.neutral.default.disabled",
+      "collection": "Component",
+      "name": "switch/thumb/background/neutral/default/disabled",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "codeSyntax": "var(--component-switch-thumb-background-neutral-default-disabled)",
+      "id": "VariableID:6:865"
+    },
+    {
+      "token": "component.switch.thumb.background.primary.default.rest",
+      "collection": "Component",
+      "name": "switch/thumb/background/primary/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "codeSyntax": "var(--component-switch-thumb-background-primary-default-rest)",
+      "id": "VariableID:6:866"
+    },
+    {
+      "token": "component.switch.thumb.spacing.size",
+      "collection": "Component",
+      "name": "switch/thumb/spacing/size",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-switch-thumb-spacing-size)",
+      "id": "VariableID:6:867"
+    },
+    {
+      "token": "component.switch.thumb.spacing.inset",
+      "collection": "Component",
+      "name": "switch/thumb/spacing/inset",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-switch-thumb-spacing-inset)",
+      "id": "VariableID:6:868"
+    },
+    {
+      "token": "component.switch.thumb.spacing.travel",
+      "collection": "Component",
+      "name": "switch/thumb/spacing/travel",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-switch-thumb-spacing-travel)",
+      "id": "VariableID:6:869"
+    },
+    {
+      "token": "component.switch.thumb.radius.default",
+      "collection": "Component",
+      "name": "switch/thumb/radius/default",
+      "type": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": "var(--component-switch-thumb-radius-default)",
+      "id": "VariableID:6:870"
+    },
+    {
+      "token": "component.switch.label.text.neutral.default.rest",
+      "collection": "Component",
+      "name": "switch/label/text/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "codeSyntax": "var(--component-switch-label-text-neutral-default-rest)",
+      "id": "VariableID:6:871"
+    },
+    {
+      "token": "component.switch.label.text.neutral.default.disabled",
+      "collection": "Component",
+      "name": "switch/label/text/neutral/default/disabled",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "codeSyntax": "var(--component-switch-label-text-neutral-default-disabled)",
+      "id": "VariableID:6:872"
+    },
+    {
+      "token": "component.switch.label.font-size.default",
+      "collection": "Component",
+      "name": "switch/label/font-size/default",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": "var(--component-switch-label-font-size-default)",
+      "id": "VariableID:6:873"
+    },
+    {
+      "token": "component.switch.label.line-height.default",
+      "collection": "Component",
+      "name": "switch/label/line-height/default",
+      "type": "FLOAT",
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": "var(--component-switch-label-line-height-default)",
+      "id": "VariableID:6:874"
+    },
+    {
+      "token": "component.switch.label.font-weight.default",
+      "collection": "Component",
+      "name": "switch/label/font-weight/default",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": "var(--component-switch-label-font-weight-default)",
+      "id": "VariableID:6:875"
+    },
+    {
+      "token": "component.switch.focus.primary.default.rest",
+      "collection": "Component",
+      "name": "switch/focus/primary/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": "var(--component-switch-focus-primary-default-rest)",
+      "id": "VariableID:6:876"
+    },
+    {
+      "token": "component.switch.focus.neutral.default.rest",
+      "collection": "Component",
+      "name": "switch/focus/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": "var(--component-switch-focus-neutral-default-rest)",
+      "id": "VariableID:6:877"
+    },
+    {
+      "token": "component.switch.spacing.gap",
+      "collection": "Component",
+      "name": "switch/spacing/gap",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-switch-spacing-gap)",
+      "id": "VariableID:6:878"
+    },
+    {
+      "token": "component.switch.spacing.padding-y",
+      "collection": "Component",
+      "name": "switch/spacing/padding-y",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-switch-spacing-padding-y)",
+      "id": "VariableID:6:879"
+    },
+    {
+      "token": "component.switch.border-width.focus",
+      "collection": "Component",
+      "name": "switch/border-width/focus",
+      "type": "FLOAT",
+      "scopes": [
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": "var(--component-switch-border-width-focus)",
+      "id": "VariableID:6:880"
     }
   ],
   "textStyles": [
