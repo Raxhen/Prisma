@@ -9,7 +9,7 @@ Una fila por componente de `src/components/`. Cuando añadas o cambies un compon
 | Card | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/card.json) | [✅](../src/components/Card.test.tsx) | — |
 | Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/dialog.json) | [✅](../src/components/Dialog.test.tsx) | — |
 | Input | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/input.json) | [✅](../src/components/Input.test.tsx) | — |
-| Switch | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/switch.json) | [✅](../src/components/Switch.test.tsx) | — |
+| Switch | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/switch.json) | [✅](../src/components/Switch.test.tsx) | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=6-881) |
 | Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/textarea.json) | [✅](../src/components/Textarea.test.tsx) | — |
 | Toast | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/toast.json) | [✅](../src/components/Toast.test.tsx) | — |
 
