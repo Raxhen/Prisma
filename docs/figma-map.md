@@ -2,7 +2,7 @@
 
 > **Archivo generado** por `scripts/figma-map.mjs` a partir de `contracts/` y `figma/reglas.json`. No lo edites a mano: cambia los contratos o las reglas y ejecuta `npm run figma-map`.
 
-Qué propiedad de Figma le toca a cada prop del código, qué regla lo decide y por qué, y cómo se llaman las capas de cada componente. Todo lo que acaba en Figma (los nombres, los tipos y los valores de las propiedades, y los nombres de las capas) va en inglés, igual que en el código.
+Qué propiedad de Figma le toca a cada prop del código, qué regla lo decide y por qué, y cómo se llaman las capas de cada componente (las partes de anatomy del contrato, en camelCase como las props: `icon-start` → `iconStart`). Todo lo que acaba en Figma (los nombres, los tipos y los valores de las propiedades, y los nombres de las capas) va en inglés, igual que en el código.
 
 - **Reglas:** están en `figma/reglas.json`. Cada prop se queda con la primera regla que encaja. En la tabla de reglas, `{prop}` es el nombre de la prop.
 - **Excepciones:** lo que no encaja en ninguna regla está en `figmaExceptions` del contrato del componente, y lo aprueba una persona.
@@ -37,7 +37,7 @@ Contrato: `contracts/badge.json`.
 | `iconStart` | `iconStart`<br>`iconStart.` | `INSTANCE_SWAP`<br>`BOOLEAN` | —<br>— | `icon` | Es un icono opcional: se elige entre los componentes de la página Icons, y la booleana con punto lo enseña u oculta. |
 | `className` | — | — | — | `excluded` | Solo coloca el componente en la pantalla. |
 
-**Capas:** `container`, `icon-start`, `label`.
+**Capas:** `container`, `iconStart`, `label`.
 
 ## Button
 
@@ -58,7 +58,7 @@ Contrato: `contracts/button.json`.
 | `className` | — | — | — | `excluded` | Solo coloca el componente en la pantalla. |
 | — (solo Figma) | `state` | `VARIANT` | `default`, `hover`, `focus`, `pressed` | `state` | Dibuja los estados que pone el navegador (`hover`, `active`, `focus-visible`). Solo lleva default y los que tiene el componente. |
 
-**Capas:** `container`, `icon-start`, `label`, `icon-end`.
+**Capas:** `container`, `iconStart`, `label`, `iconEnd`.
 
 ## Card
 
@@ -76,7 +76,7 @@ Contrato: `contracts/card.json`.
 | `action` (CardHeader) | `action` | `BOOLEAN` | — | `slot` | Es un hueco donde va otra cosa, que se pone a mano. |
 | `headingLevel` (CardHeader) | — | — | — | `exception` | Cambia el nivel del encabezado para el lector de pantalla (h2, h3…), no cómo se ve. Como variante haría cinco copias iguales de CardHeader, así que no pasa a Figma. |
 
-**Capas:** `container`, `header`, `header-icon`, `heading`, `description`, `action`, `content`, `footer`.
+**Capas:** `container`, `header`, `headerIcon`, `heading`, `description`, `action`, `content`, `footer`.
 
 ## Dialog
 
@@ -117,7 +117,7 @@ Contrato: `contracts/input.json`.
 | `className` | — | — | — | `excluded` | Solo coloca el componente en la pantalla. |
 | — (solo Figma) | `state` | `VARIANT` | `default`, `focus` | `state` | Dibuja los estados que pone el navegador (`focus-within`). Solo lleva default y los que tiene el componente. |
 
-**Capas:** `root`, `label`, `required`, `box`, `icon-start`, `field`, `error`, `hint`.
+**Capas:** `root`, `label`, `required`, `box`, `iconStart`, `field`, `error`, `hint`.
 
 ## Textarea
 
