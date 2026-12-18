@@ -1,0 +1,27 @@
+{
+  "figmaFile": "Prisma",
+  "components": [
+    {
+      "name": "Button",
+      "file": "src/components/Button.tsx",
+      "contract": "contracts/button.json",
+      "page": "Button",
+      "key": "db2b8edef88b985d589f5be1a78c2dd81ad11ab8",
+      "syncedAt": "2026-12-18T17:04:29Z",
+      "commit": "3610853444c3a5016ba5d88a06bf8b9311c9b55d",
+      "properties": [
+        { "name": "variant", "type": "VARIANT", "values": ["primary", "secondary", "ghost", "error"], "default": "primary" },
+        { "name": "size", "type": "VARIANT", "values": ["sm", "md", "lg"], "default": "md" },
+        { "name": "children.", "type": "BOOLEAN", "default": true },
+        { "name": "children", "type": "TEXT", "default": "Confirmar cita" },
+        { "name": "iconStart", "type": "INSTANCE_SWAP", "default": "Plus" },
+        { "name": "iconStart.", "type": "BOOLEAN", "default": false },
+        { "name": "iconEnd", "type": "INSTANCE_SWAP", "default": "Check" },
+        { "name": "iconEnd.", "type": "BOOLEAN", "default": false },
+        { "name": "fullWidth", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus", "pressed"], "default": "default" }
+      ]
+    }
+  ]
+}
