@@ -180,6 +180,13 @@
   "usage": {
     "scope": "general"
   },
+  "figmaExceptions": [
+    {
+      "prop": "open",
+      "figma": [],
+      "reason": "Con open en false el diálogo no se ve, así que no hay nada que dibujar. En Figma el diálogo se dibuja siempre abierto, en vez de una variante open con false y true."
+    }
+  ],
   "guidelines": {
     "do": [
       "Para pedir una decisión que no puede esperar, como confirmar antes de borrar algo.",
