@@ -67,7 +67,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `tokens/tokens.json`: todos los tokens.
 - `tokens/README.md`: cómo se crea, se nombra y se usa un token.
 - `tokens/contrast-pairs.json`: qué parejas de color y fondo se comprueban.
-- `figma/variables.json`: lo que la skill `tokens-to-figma` ha pasado a Figma, con la fecha y el commit (generado); `figma/reglas.json`: cómo pasa cada prop a una propiedad de Figma.
+- `figma/variables.json`: lo que la skill `tokens-to-figma` ha pasado a Figma, con la fecha y el commit (generado); `figma/reglas.json`: cómo pasa cada prop a una propiedad de Figma; `figma/components.json`: los componentes que la skill `components-to-figma` ha pasado a Figma (generado).
 - `scripts/`: lo que ejecutan `npm run tokens`, `npm run contrast` y `npm run figma-map`.
 - `docs/adr/`: las decisiones (ADR).
 - `docs/prop-map.md`: los nombres de las props y de los valores de `variant`.

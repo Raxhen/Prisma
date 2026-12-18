@@ -175,6 +175,8 @@ function mapComponent(c) {
 // ---------------------------------------------------------------- docs/figma-map.md
 
 const code = (s) => `\`${s}\``
+// Las capas de Figma se llaman como las partes de anatomy, en camelCase como las props: icon-start → iconStart.
+const camel = (s) => s.replace(/-([a-z0-9])/g, (_, ch) => ch.toUpperCase())
 const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ')
 
 function propLabel(c, p) {
@@ -205,7 +207,7 @@ let md = `# Mapa de Figma
 
 > **Archivo generado** por \`scripts/figma-map.mjs\` a partir de \`contracts/\` y \`${RULES_FILE}\`. No lo edites a mano: cambia los contratos o las reglas y ejecuta \`npm run figma-map\`.
 
-Qué propiedad de Figma le toca a cada prop del código, qué regla lo decide y por qué, y cómo se llaman las capas de cada componente. Todo lo que acaba en Figma (los nombres, los tipos y los valores de las propiedades, y los nombres de las capas) va en inglés, igual que en el código.
+Qué propiedad de Figma le toca a cada prop del código, qué regla lo decide y por qué, y cómo se llaman las capas de cada componente (las partes de anatomy del contrato, en camelCase como las props: \`icon-start\` → \`iconStart\`). Todo lo que acaba en Figma (los nombres, los tipos y los valores de las propiedades, y los nombres de las capas) va en inglés, igual que en el código.
 
 - **Reglas:** están en \`${RULES_FILE}\`. Cada prop se queda con la primera regla que encaja. En la tabla de reglas, \`{prop}\` es el nombre de la prop.
 - **Excepciones:** lo que no encaja en ninguna regla está en \`figmaExceptions\` del contrato del componente, y lo aprueba una persona.
@@ -239,7 +241,7 @@ Contrato: \`${c.contractFile}\`.
 
 ${renderRows(c, rows)}
 
-**Capas:** ${c.anatomy.map((a) => code(a.part)).join(', ')}.
+**Capas:** ${c.anatomy.map((a) => code(camel(a.part))).join(', ')}.
 `
 }
 
