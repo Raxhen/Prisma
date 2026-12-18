@@ -5,11 +5,17 @@
  * Convierte los tokens semánticos y de componente en clases de Tailwind.
  * Cada clase apunta a la variable de su token (src/styles/tokens.css), así que
  * cambia sola con el modo oscuro. Las escalas que trae Tailwind no se tocan, y
- * ninguna clase nueva se llama igual que una de Tailwind.
+ * ninguna clase nueva se llama igual que una de Tailwind. La única excepción son
+ * las familias de letra (font-sans, font-mono), que sustituyen las de Tailwind
+ * para que toda la página use la letra de la marca.
  * La lista completa de token → clase está en docs/tokens.md.
  */
 
 @theme inline {
+  /* Familias de letra → font-sans, font-mono (sustituyen las de Tailwind: es la letra de toda la página) */
+  --font-sans: var(--primitive-font-family-sans);
+  --font-mono: var(--primitive-font-family-mono);
+
   /* Colores semánticos → bg-*, text-*, border-*, outline-* */
   --color-background-neutral: var(--semantic-color-background-neutral-default-rest);
   --color-background-neutral-hover: var(--semantic-color-background-neutral-default-hover);
