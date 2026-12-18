@@ -5,7 +5,7 @@ Una fila por componente de `src/components/`. Cuando añadas o cambies un compon
 | Componente | Storybook | Solo tokens | Teclado | Nombre accesible | Accesibilidad | Contrato | Tests | Figma |
 |---|---|---|---|---|---|---|---|---|
 | Badge | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/badge.json) | [✅](../src/components/Badge.test.tsx) | — |
-| Button | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/button.json) | [✅](../src/components/Button.test.tsx) | — |
+| Button | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/button.json) | [✅](../src/components/Button.test.tsx) | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=4-2) |
 | Card | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/card.json) | [✅](../src/components/Card.test.tsx) | — |
 | Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/dialog.json) | [✅](../src/components/Dialog.test.tsx) | — |
 | Input | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](../contracts/input.json) | [✅](../src/components/Input.test.tsx) | — |
