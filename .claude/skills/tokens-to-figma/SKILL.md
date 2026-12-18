@@ -1,6 +1,6 @@
 ---
 name: tokens-to-figma
-description: Pasa los tokens de Prisma a Figma, o los pone al día, con el conector de Figma que esté conectado (el MCP de Figma o figma-cli). Crea las colecciones de variables Primitives, Semantic y Component, los estilos de texto, los estilos de sombra y la página Fundamentos, y escribe figma/variables.json. Úsala cuando haya que llevar los tokens a un archivo de Figma por primera vez, o después de cambiar tokens/tokens.json. No sirve para los iconos ni para los componentes.
+description: Pasa los tokens de Prisma a Figma, o los pone al día, con el conector de Figma que esté conectado (el MCP de Figma o figma-cli). Crea las colecciones de variables Primitives, Semantic y Component, los estilos de texto (los semánticos y los de componente que hagan falta), los estilos de sombra y la página Fundamentos, y escribe figma/variables.json. Úsala cuando haya que llevar los tokens a un archivo de Figma por primera vez, o después de cambiar tokens/tokens.json. No sirve para los iconos ni para los componentes.
 ---
 
 # tokens-to-figma
@@ -93,6 +93,16 @@ Si ninguno puede crear variables en el archivo abierto, para y dilo. Hace falta 
 
    Antes de enlazarlos, carga la fuente con el estilo que toca a su peso: 400 `Regular`, 500 `Medium`, 600 `SemiBold` y 700 `Bold`. Si la fuente no está en Figma, para y avisa.
 
+   **Estilos de texto de componente.** Algunos componentes mezclan el tamaño de un estilo con el peso de otro. Por ejemplo, Button `md` tiene el tamaño y la altura de línea de `body` y el peso de `label`. Para que en Figma también tengan estilo:
+   - **Qué grupos se miran:** cada grupo de tipografía de un componente, el mismo que en el código crea una clase `text-<componente>-…` (docs/tokens.md). Es su token `font-size`, con su `line-height` y su `font-weight`, que pueden ser de la misma talla, de la pieza (`default`) o del componente entero.
+   - **Si coincide con un estilo semántico,** con el mismo tamaño, la misma altura de línea y el mismo peso, no se crea nada: el componente usa ese estilo. Si el grupo no tiene peso, cuenta como 400, el normal, como en el código.
+   - **Si no coincide con ninguno,** se crea un estilo de texto de componente:
+     - **nombre:** la ruta de su `font-size` sin el nivel ni `font-size`, con barras y sin un `default` al final. Por ejemplo, `component.button.font-size.md` → `button/md` y `component.input.hint.font-size.default` → `input/hint`;
+     - **campos:** los cuatro enlazados a variables de Component (`button/font-size/md`, `button/line-height/md`, `button/font-weight/default`), y la familia, a `font-family/sans` de Primitives;
+     - **si no tiene peso,** se usa `font-weight/body` de Semantic, que vale 400.
+   - **Ningún estilo es inventado:** cada uno sale de tokens que ya existen. Nunca se crea un token para un estilo.
+   - Hoy son 14: `button/md`, `button/lg`, `input/hint`, `input/error`, `input/sm`, `input/lg`, `card/description`, `badge/sm`, `textarea/hint`, `textarea/error`, `textarea/sm`, `textarea/lg`, `toast/heading` y `toast/message`.
+
 8. **Crea los estilos de sombra**, uno por cada sombra semántica (`shadow/elevation/sm`, `md` y `lg`). El color, el desplazamiento, el desenfoque y la extensión se enlazan a sus variables de Primitives con `setBoundVariableForEffect`.
 
 9. **Crea la página Fundamentos** (o vacíala y vuelve a crearla si ya existe). Enseña los tokens de forma visual, usando las propias variables y estilos, y no valores copiados:
@@ -125,7 +135,7 @@ Si ninguno puede crear variables en el archivo abierto, para y dilo. Hace falta 
           "id": "VariableID:…"
         }
       ],
-      "textStyles": ["display", "heading", "title", "body", "label", "caption"],
+      "textStyles": ["display", "heading", "title", "body", "label", "caption", "button/md", "button/lg"],
       "effectStyles": ["shadow/elevation/sm", "shadow/elevation/md", "shadow/elevation/lg"],
       "limitations": [
         "Semantic solo tiene el modo Light: el plan de Figma de este archivo solo permite un modo por colección."
@@ -146,7 +156,7 @@ Si ninguno puede crear variables en el archivo abierto, para y dilo. Hace falta 
 
 - En Figma:
   - las colecciones **Primitives**, **Semantic** (con `Light` y `Dark`, si el plan de Figma lo permite) y **Component**, con una variable por token, menos los breakpoints y las sombras;
-  - los **6 estilos de texto** y los **3 estilos de sombra**;
+  - los **6 estilos de texto** semánticos, los **estilos de texto de componente** que hagan falta y los **3 estilos de sombra**;
   - la página **Fundamentos**.
 - En el repositorio, `figma/variables.json`, con la fecha en `syncedAt` y lo que falte en `limitations`.
 
@@ -165,6 +175,7 @@ Antes de terminar, comprueba:
 - [ ] Las variables de Primitives no se ofrecen en ningún sitio. Las de `icon` solo en el trazo. Cada una de las demás, solo en los sitios de su fila del paso 5.
 - [ ] Cada variable tiene su sintaxis de código, `var(--…)`, y ese nombre existe en `src/styles/tokens.css`.
 - [ ] Los 6 estilos de texto tienen sus cuatro campos enlazados a variables, y los 3 estilos de sombra, su color y sus medidas.
+- [ ] Hay un estilo de texto de componente por cada grupo de tipografía que no coincide con ningún estilo semántico, ni uno más, con sus campos enlazados a variables de Component, y todos están en `textStyles` de `figma/variables.json`.
 - [ ] La página Fundamentos usa las variables y los estilos, sin valores copiados, y se ve bien en `Light` y, si existe, en `Dark`.
 - [ ] `figma/variables.json` existe, tiene `syncedAt` con la fecha de hoy, su `commit` es el último que cambió `tokens/tokens.json`, sus números coinciden con los de Figma y `limitations` dice todo lo que falta.
 - [ ] No se ha cambiado nada en `tokens/` ni en `src/styles/`.
