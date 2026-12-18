@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026-12-15T16:02:56Z",
-  "figmaFile": "Untitled",
+  "syncedAt": "2026-12-18T17:03:50Z",
+  "figmaFile": "Prisma",
   "commit": "dcba5ac047e2bedcc5d311a983a3fa6260acdc61",
   "limitations": [
     "Semantic solo tiene el modo Light: el plan de Figma del archivo solo permite un modo por colección, así que los valores de Dark no se han pasado."
@@ -5049,7 +5049,21 @@
     "title",
     "body",
     "label",
-    "caption"
+    "caption",
+    "button/md",
+    "button/lg",
+    "input/hint",
+    "input/error",
+    "input/sm",
+    "input/lg",
+    "card/description",
+    "badge/sm",
+    "textarea/hint",
+    "textarea/error",
+    "textarea/sm",
+    "textarea/lg",
+    "toast/heading",
+    "toast/message"
   ],
   "effectStyles": [
     "shadow/elevation/sm",
