@@ -380,6 +380,35 @@
   --spacing-toast-icon-size: var(--component-toast-icon-size-default);
   --radius-toast-radius: var(--component-toast-radius-default);
   --shadow-toast: var(--component-toast-shadow-default);
+
+  /* Componente: switch */
+  --color-switch-track-background-neutral: var(--component-switch-track-background-neutral-default-rest);
+  --color-switch-track-background-neutral-hover: var(--component-switch-track-background-neutral-default-hover);
+  --color-switch-track-background-neutral-disabled: var(--component-switch-track-background-neutral-default-disabled);
+  --color-switch-track-background-primary: var(--component-switch-track-background-primary-default-rest);
+  --color-switch-track-background-primary-hover: var(--component-switch-track-background-primary-default-hover);
+  --color-switch-track-border-neutral: var(--component-switch-track-border-neutral-default-rest);
+  --color-switch-track-border-neutral-disabled: var(--component-switch-track-border-neutral-default-disabled);
+  --color-switch-track-border-primary: var(--component-switch-track-border-primary-default-rest);
+  --color-switch-thumb-background-neutral: var(--component-switch-thumb-background-neutral-default-rest);
+  --color-switch-thumb-background-neutral-disabled: var(--component-switch-thumb-background-neutral-default-disabled);
+  --color-switch-thumb-background-primary: var(--component-switch-thumb-background-primary-default-rest);
+  --color-switch-label-text-neutral: var(--component-switch-label-text-neutral-default-rest);
+  --color-switch-label-text-neutral-disabled: var(--component-switch-label-text-neutral-default-disabled);
+  --color-switch-focus-primary: var(--component-switch-focus-primary-default-rest);
+  --color-switch-focus-neutral: var(--component-switch-focus-neutral-default-rest);
+  --text-switch-label: var(--component-switch-label-font-size-default);
+  --text-switch-label--line-height: var(--component-switch-label-line-height-default);
+  --text-switch-label--font-weight: var(--component-switch-label-font-weight-default);
+  --spacing-switch-track-width: var(--component-switch-track-spacing-width);
+  --spacing-switch-track-height: var(--component-switch-track-spacing-height);
+  --radius-switch-track-radius: var(--component-switch-track-radius-default);
+  --spacing-switch-thumb-size: var(--component-switch-thumb-spacing-size);
+  --spacing-switch-thumb-inset: var(--component-switch-thumb-spacing-inset);
+  --spacing-switch-thumb-travel: var(--component-switch-thumb-spacing-travel);
+  --radius-switch-thumb-radius: var(--component-switch-thumb-radius-default);
+  --spacing-switch-gap: var(--component-switch-spacing-gap);
+  --spacing-switch-padding-y: var(--component-switch-spacing-padding-y);
 }
 
 /* Anillos de foco doble y grosores de borde: Tailwind no tiene variables de tema para ellos, así que son utilidades propias. */
@@ -417,6 +446,12 @@
   outline: var(--component-textarea-border-width-focus) solid var(--component-textarea-focus-danger-default-rest);
   outline-offset: var(--component-textarea-border-width-focus);
   box-shadow: 0 0 0 var(--component-textarea-border-width-focus) var(--component-textarea-focus-neutral-default-rest);
+}
+
+@utility focus-ring-switch-primary {
+  outline: var(--component-switch-border-width-focus) solid var(--component-switch-focus-primary-default-rest);
+  outline-offset: var(--component-switch-border-width-focus);
+  box-shadow: 0 0 0 var(--component-switch-border-width-focus) var(--component-switch-focus-neutral-default-rest);
 }
 
 @utility border-width-default {
@@ -525,4 +560,22 @@
 @utility outline-width-toast {
   outline-style: solid;
   outline-width: var(--component-toast-border-width-default);
+}
+
+@utility border-width-switch-track {
+  border-width: var(--component-switch-track-border-width-default);
+}
+
+@utility outline-width-switch-track {
+  outline-style: solid;
+  outline-width: var(--component-switch-track-border-width-default);
+}
+
+@utility border-width-switch-focus {
+  border-width: var(--component-switch-border-width-focus);
+}
+
+@utility outline-width-switch-focus {
+  outline-style: solid;
+  outline-width: var(--component-switch-border-width-focus);
 }

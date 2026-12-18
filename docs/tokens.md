@@ -449,3 +449,37 @@ Ninguna clase se llama igual que una de las que ya trae Tailwind, y las escalas 
 | `component.toast.radius.default` | `--component-toast-radius-default` | `rounded-toast-radius` |
 | `component.toast.border-width.default` | `--component-toast-border-width-default` | `border-width-toast` |
 | `component.toast.shadow.default` | `--component-toast-shadow-default` | `shadow-toast` |
+
+### Switch
+
+| Token | Variable CSS | Clase de Tailwind |
+|---|---|---|
+| `component.switch.track.background.neutral.default.rest` | `--component-switch-track-background-neutral-default-rest` | `bg-switch-track-background-neutral` |
+| `component.switch.track.background.neutral.default.hover` | `--component-switch-track-background-neutral-default-hover` | `bg-switch-track-background-neutral-hover` |
+| `component.switch.track.background.neutral.default.disabled` | `--component-switch-track-background-neutral-default-disabled` | `bg-switch-track-background-neutral-disabled` |
+| `component.switch.track.background.primary.default.rest` | `--component-switch-track-background-primary-default-rest` | `bg-switch-track-background-primary` |
+| `component.switch.track.background.primary.default.hover` | `--component-switch-track-background-primary-default-hover` | `bg-switch-track-background-primary-hover` |
+| `component.switch.track.border.neutral.default.rest` | `--component-switch-track-border-neutral-default-rest` | `border-switch-track-border-neutral` |
+| `component.switch.track.border.neutral.default.disabled` | `--component-switch-track-border-neutral-default-disabled` | `border-switch-track-border-neutral-disabled` |
+| `component.switch.track.border.primary.default.rest` | `--component-switch-track-border-primary-default-rest` | `border-switch-track-border-primary` |
+| `component.switch.track.spacing.width` | `--component-switch-track-spacing-width` | `w-switch-track-width` |
+| `component.switch.track.spacing.height` | `--component-switch-track-spacing-height` | `h-switch-track-height` |
+| `component.switch.track.radius.default` | `--component-switch-track-radius-default` | `rounded-switch-track-radius` |
+| `component.switch.track.border-width.default` | `--component-switch-track-border-width-default` | `border-width-switch-track` |
+| `component.switch.thumb.background.neutral.default.rest` | `--component-switch-thumb-background-neutral-default-rest` | `bg-switch-thumb-background-neutral` |
+| `component.switch.thumb.background.neutral.default.disabled` | `--component-switch-thumb-background-neutral-default-disabled` | `bg-switch-thumb-background-neutral-disabled` |
+| `component.switch.thumb.background.primary.default.rest` | `--component-switch-thumb-background-primary-default-rest` | `bg-switch-thumb-background-primary` |
+| `component.switch.thumb.spacing.size` | `--component-switch-thumb-spacing-size` | `size-switch-thumb-size` |
+| `component.switch.thumb.spacing.inset` | `--component-switch-thumb-spacing-inset` | `inset-switch-thumb-inset` |
+| `component.switch.thumb.spacing.travel` | `--component-switch-thumb-spacing-travel` | `translate-x-switch-thumb-travel` |
+| `component.switch.thumb.radius.default` | `--component-switch-thumb-radius-default` | `rounded-switch-thumb-radius` |
+| `component.switch.label.text.neutral.default.rest` | `--component-switch-label-text-neutral-default-rest` | `text-switch-label-text-neutral` |
+| `component.switch.label.text.neutral.default.disabled` | `--component-switch-label-text-neutral-default-disabled` | `text-switch-label-text-neutral-disabled` |
+| `component.switch.label.font-size.default` | `--component-switch-label-font-size-default` | `text-switch-label` |
+| `component.switch.label.line-height.default` | `--component-switch-label-line-height-default` | `text-switch-label` |
+| `component.switch.label.font-weight.default` | `--component-switch-label-font-weight-default` | `text-switch-label` |
+| `component.switch.focus.primary.default.rest` | `--component-switch-focus-primary-default-rest` | `focus-ring-switch-primary`, `outline-switch-focus-primary` |
+| `component.switch.focus.neutral.default.rest` | `--component-switch-focus-neutral-default-rest` | `outline-switch-focus-neutral` |
+| `component.switch.spacing.gap` | `--component-switch-spacing-gap` | `gap-switch-gap` |
+| `component.switch.spacing.padding-y` | `--component-switch-spacing-padding-y` | `py-switch-padding-y` |
+| `component.switch.border-width.focus` | `--component-switch-border-width-focus` | `border-width-switch-focus` |
