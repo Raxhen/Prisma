@@ -119,6 +119,22 @@ Contrato: `contracts/input.json`.
 
 **Capas:** `root`, `label`, `required`, `box`, `iconStart`, `field`, `error`, `hint`.
 
+## Switch
+
+Contrato: `contracts/switch.json`.
+
+| Prop | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
+|---|---|---|---|---|---|
+| `label` | `label` | `TEXT` | — | `text` | Es un texto obligatorio: siempre se ve. |
+| `checked` | `checked` | `VARIANT` | `false`, `true` | `boolean-look` | Es true/false y cambia cómo se ve el componente entero, sin enseñar u ocultar una sola capa. |
+| `onChange` | — | — | — | `excluded` | Es un evento: dice qué pasa, no cómo se ve. |
+| `disabled` | `disabled` | `VARIANT` | `false`, `true` | `boolean-look` | Es true/false y cambia cómo se ve el componente entero, sin enseñar u ocultar una sola capa. |
+| `id` | — | — | — | `excluded` | Solo conecta el componente con el resto del código. |
+| `className` | — | — | — | `excluded` | Solo coloca el componente en la pantalla. |
+| — (solo Figma) | `state` | `VARIANT` | `default`, `hover`, `focus` | `state` | Dibuja los estados que pone el navegador (`hover`, `focus-visible`). Solo lleva default y los que tiene el componente. |
+
+**Capas:** `root`, `track`, `thumb`, `label`.
+
 ## Textarea
 
 Contrato: `contracts/textarea.json`.

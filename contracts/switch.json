@@ -1,0 +1,214 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Switch",
+  "file": "src/components/Switch.tsx",
+  "import": "import { Switch } from '@/components'",
+  "purpose": "Interruptor para activar o desactivar una opción, que se aplica al momento, sin botón de guardar. Por ejemplo, los recordatorios de la medicación. Lleva su texto al lado, que dice qué opción cambia.",
+  "neverUseFor": [
+    "Para marcar algo en un formulario que se envía después con un botón: hace falta una casilla. Prisma todavía no la tiene.",
+    "Para elegir una opción entre varias: hacen falta botones de opción o un selector. Prisma todavía no los tiene.",
+    "Para hacer una acción, como enviar o borrar: usa Button.",
+    "Sin texto, solo con el interruptor: el texto es su nombre y dice qué se activa."
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Texto al lado del interruptor, que dice qué opción activa. Siempre visible: es su nombre para el lector de pantalla, y pulsarlo también cambia el interruptor.",
+      "inherited": false
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Si el interruptor está activado. Es el atributo checked de HTML. Si se pone, la pantalla lo controla y tiene que cambiarlo en onChange.",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "ChangeEventHandler<HTMLInputElement>",
+      "default": null,
+      "required": false,
+      "description": "Qué pasa al cambiarlo, con un clic o con Espacio. El nuevo valor está en event.target.checked.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Desactiva el interruptor: se ve gris, no se puede cambiar y Tab se lo salta.",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador del interruptor.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "''",
+      "required": false,
+      "description": "Clases extra para el interruptor con su texto, solo de colocación (márgenes).",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "hover",
+        "description": "Con el ratón encima del interruptor o de su texto, el fondo del interruptor se oscurece un poco."
+      },
+      {
+        "name": "focus-visible",
+        "description": "Al llegar con el teclado, el interruptor muestra el anillo de foco doble."
+      }
+    ],
+    "authored": [
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "Interruptor y texto grises, sin contraste mínimo; no se puede cambiar y Tab se lo salta."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "label",
+      "optional": false,
+      "description": "Caja que une el interruptor y su texto. Es la etiqueta de HTML: pulsar en cualquier parte cambia el interruptor. Mide al menos 44 px de alto."
+    },
+    {
+      "part": "track",
+      "element": "input",
+      "optional": false,
+      "description": "El interruptor: un input de tipo checkbox con el rol switch, con forma de píldora. Es lo que recibe el foco. Cambia de color al activarse."
+    },
+    {
+      "part": "thumb",
+      "element": "span",
+      "optional": false,
+      "description": "El círculo que se mueve dentro del interruptor: a la izquierda si está desactivado y a la derecha si está activado. Es decorativo: queda oculto al lector de pantalla."
+    },
+    {
+      "part": "label",
+      "element": "span",
+      "optional": false,
+      "description": "El texto de la opción, a la derecha del interruptor."
+    }
+  ],
+  "tokens": [
+    "component.switch.track.background.neutral.default.rest",
+    "component.switch.track.background.neutral.default.hover",
+    "component.switch.track.background.neutral.default.disabled",
+    "component.switch.track.background.primary.default.rest",
+    "component.switch.track.background.primary.default.hover",
+    "component.switch.track.border.neutral.default.rest",
+    "component.switch.track.border.neutral.default.disabled",
+    "component.switch.track.border.primary.default.rest",
+    "component.switch.thumb.background.neutral.default.rest",
+    "component.switch.thumb.background.neutral.default.disabled",
+    "component.switch.thumb.background.primary.default.rest",
+    "component.switch.label.text.neutral.default.rest",
+    "component.switch.label.text.neutral.default.disabled",
+    "component.switch.focus.primary.default.rest",
+    "component.switch.focus.neutral.default.rest",
+    "component.switch.track.spacing.width",
+    "component.switch.track.spacing.height",
+    "component.switch.thumb.spacing.size",
+    "component.switch.thumb.spacing.inset",
+    "component.switch.thumb.spacing.travel",
+    "component.switch.spacing.gap",
+    "component.switch.spacing.padding-y",
+    "component.switch.track.radius.default",
+    "component.switch.thumb.radius.default",
+    "component.switch.track.border-width.default",
+    "component.switch.border-width.focus",
+    "component.switch.label.font-size.default",
+    "component.switch.label.line-height.default",
+    "component.switch.label.font-weight.default"
+  ],
+  "a11y": {
+    "role": "switch",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Llega al interruptor y muestra el anillo de foco doble. Mayúsculas + Tab vuelve al elemento anterior."
+      },
+      {
+        "keys": "Espacio",
+        "action": "Activa o desactiva el interruptor."
+      }
+    ],
+    "notes": [
+      "Es un input de tipo checkbox con role=\"switch\": el lector de pantalla dice «interruptor» y si está activado o desactivado, y Espacio lo cambia sin código extra.",
+      "Su nombre es label, que va dentro de la etiqueta de HTML. TypeScript da error si falta.",
+      "El círculo es decorativo y queda oculto al lector de pantalla (aria-hidden).",
+      "Activado y desactivado no se distinguen solo por el color: el círculo cambia de lado.",
+      "El interruptor desactivado tiene borde de 3:1 sobre el fondo, para que se vea aunque no se distinga el color.",
+      "Toda la fila, interruptor y texto, se puede pulsar y mide al menos 44 px de alto."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "guidelines": {
+    "do": [
+      "Úsalo para opciones que se aplican al momento, como activar los recordatorios de la medicación.",
+      "Escribe el texto como la opción que se activa, para que se entienda igual activado y desactivado: «Recordatorios de la medicación».",
+      "Pon varios interruptores uno debajo de otro, alineados a la izquierda, cuando haya varias opciones."
+    ],
+    "dont": [
+      "No lo uses en un formulario que se envía con un botón: usa una casilla.",
+      "No cambies el texto al activarlo («Activado», «Desactivado»): el interruptor ya dice su estado.",
+      "No lo uses para una acción con consecuencias que no se pueden deshacer, como borrar datos: usa Button y pide confirmación."
+    ],
+    "combinesWith": [
+      {
+        "component": "Card",
+        "how": "Una lista de interruptores dentro de una Card con su encabezado, como «Avisos»."
+      },
+      {
+        "component": "Toast",
+        "how": "Un Toast que confirma el cambio, si la opción tiene efecto fuera de la pantalla, como «Recordatorios activados»."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El texto dice qué opción se activa, en positivo y sin verbo: «Recordatorios de la medicación», no «Desactivar recordatorios».",
+      "Corto, en una línea si cabe.",
+      "Mayúscula solo al principio y sin punto final."
+    ],
+    "examples": [
+      {
+        "correct": "Recordatorios de la medicación",
+        "incorrect": "Activar los recordatorios",
+        "why": "Con verbo no se entiende qué pasa al desactivarlo: ¿«activar» desactivado?"
+      },
+      {
+        "correct": "Avisos de citas por correo",
+        "incorrect": "No enviar avisos de citas.",
+        "why": "En negativo, activarlo quiere decir no hacer algo, y confunde. Además, sin punto final."
+      }
+    ]
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Su colocación en la pantalla, con className (márgenes)."
+    ],
+    "mustEscalateToDS": [
+      "Otro tamaño o un texto de ayuda debajo.",
+      "Otro color al activarse.",
+      "Un icono dentro del círculo."
+    ]
+  }
+}
