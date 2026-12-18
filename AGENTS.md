@@ -41,7 +41,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - Usa **solo componentes de Prisma**: nada copiado ni inventado en la pantalla.
 - Usa **solo tokens y nombres del prop map** (las reglas críticas).
 - Cumple las **cuatro reglas** de `docs/accesibilidad.md`.
-- Pasan `npm run tokens -- --check`, `npm run build` y `npm test`, y también `npm run lint` y `npm run build-storybook`.
+- Pasan `npm run tokens -- --check`, `npm run figma-map -- --check`, `npm run build` y `npm test`, y también `npm run lint` y `npm run build-storybook`.
 
 ## Permisos
 
@@ -67,13 +67,13 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `tokens/tokens.json`: todos los tokens.
 - `tokens/README.md`: cómo se crea, se nombra y se usa un token.
 - `tokens/contrast-pairs.json`: qué parejas de color y fondo se comprueban.
-- `figma/variables.json`: lo que la skill `tokens-to-figma` ha pasado a Figma, con la fecha y el commit (generado).
-- `scripts/`: lo que ejecutan `npm run tokens` y `npm run contrast`.
+- `figma/variables.json`: lo que la skill `tokens-to-figma` ha pasado a Figma, con la fecha y el commit (generado); `figma/reglas.json`: cómo pasa cada prop a una propiedad de Figma.
+- `scripts/`: lo que ejecutan `npm run tokens`, `npm run contrast` y `npm run figma-map`.
 - `docs/adr/`: las decisiones (ADR).
 - `docs/prop-map.md`: los nombres de las props y de los valores de `variant`.
 - `docs/accesibilidad.md`: las cuatro reglas de accesibilidad.
 - `docs/componentes.md`: el estado de cada componente.
-- `docs/tokens.md` y `docs/contraste.md`: cada token con su variable CSS y su clase, y el contraste de cada pareja (generados).
+- `docs/tokens.md`, `docs/contraste.md` y `docs/figma-map.md`: cada token con su variable CSS y su clase, el contraste de cada pareja y la propiedad de Figma de cada prop (generados).
 - `docs/audit.md`: la auditoría de antes de las reglas, de donde salen los errores típicos.
 - `.github/workflows/`: publica Storybook en GitHub Pages al fusionar en `main`.
 - `vite.config.ts`: la configuración de Vite, del alias `@` y de los tests.
@@ -87,7 +87,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `npm test`: ejecuta los tests de lógica.
 - `npm run storybook`: arranca Storybook en http://localhost:6006; `npm run build-storybook` lo compila.
 - `npm run tokens`: genera el CSS y `docs/tokens.md` desde `tokens.json`. Con `-- --check`, solo comprueba que están al día.
-- `npm run contrast`: comprueba el contraste y escribe `docs/contraste.md`.
+- `npm run contrast`: comprueba el contraste y escribe `docs/contraste.md`. `npm run figma-map` escribe `docs/figma-map.md` (con `-- --check`, solo comprueba).
 
 ## Errores típicos
 

@@ -184,6 +184,13 @@
   "usage": {
     "scope": "general"
   },
+  "figmaExceptions": [
+    {
+      "prop": "headingLevel",
+      "figma": [],
+      "reason": "Cambia el nivel del encabezado para el lector de pantalla (h2, h3…), no cómo se ve. Como variante haría cinco copias iguales de CardHeader, así que no pasa a Figma."
+    }
+  ],
   "guidelines": {
     "do": [
       "outlined es la tarjeta por defecto, para listas de tarjetas del mismo tipo (citas, medicamentos, análisis).",

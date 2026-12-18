@@ -1,0 +1,94 @@
+{
+  "$comment": "Reglas para convertir cada prop del código en una propiedad de Figma. Las usa scripts/figma-map.mjs para generar docs/figma-map.md. Los nombres, los tipos y los valores que acaban en Figma van en inglés, como las props del código; las explicaciones, en español.",
+  "types": ["VARIANT", "BOOLEAN", "TEXT", "INSTANCE_SWAP"],
+  "booleanSuffix": ".",
+  "order": "Las propiedades van en el mismo orden que las props del contrato. La propiedad state, que solo existe en Figma, va la última.",
+  "precedence": "Cada prop se compara con las reglas en el orden de esta lista y se queda con la primera que encaja. Una excepción del contrato (figmaExceptions) gana a todas. Si una prop no encaja en ninguna regla ni tiene excepción, npm run figma-map da error.",
+  "rules": [
+    {
+      "id": "excluded",
+      "name": "Evento, atributo de HTML, id, ref, className o datos",
+      "when": "La prop es un evento (empieza por on y una mayúscula), se llama id, ref, key, className o style, empieza por aria- o data-, o es un atributo de HTML que no es true/false (inherited: true en el contrato).",
+      "figma": [],
+      "why": "No pasa a Figma: no cambia cómo se ve el componente, o solo lo coloca o lo conecta con el resto del código."
+    },
+    {
+      "id": "icon",
+      "name": "Icono",
+      "when": "La prop se llama como un icono de docs/prop-map.md.",
+      "names": ["iconStart", "iconEnd"],
+      "figma": [
+        { "name": "{prop}", "type": "INSTANCE_SWAP" },
+        { "name": "{prop}.", "type": "BOOLEAN", "onlyIfOptional": true }
+      ],
+      "why": "Es un icono: se elige con un cambio de instancia entre los componentes de la página Icons. Si es opcional, una booleana con el mismo nombre y un punto lo enseña u oculta (docs/prop-map.md, «Iconos en Figma»)."
+    },
+    {
+      "id": "boolean-part",
+      "name": "true/false que enseña u oculta una parte",
+      "when": "La prop es boolean y el contrato tiene una parte opcional en anatomy con el mismo nombre (required → la parte required).",
+      "figma": [{ "name": "{prop}", "type": "BOOLEAN" }],
+      "why": "Solo enseña u oculta una parte del componente: en Figma es una booleana."
+    },
+    {
+      "id": "boolean-look",
+      "name": "true/false que cambia cómo se ve",
+      "when": "La prop es boolean y no enseña u oculta una parte: cambia el color, el tamaño o el ancho (como disabled, invalid, isLoading o fullWidth).",
+      "figma": [{ "name": "{prop}", "type": "VARIANT", "values": ["false", "true"] }],
+      "why": "Cambia cómo se ve el componente entero: en Figma es una variante con los valores false y true."
+    },
+    {
+      "id": "list",
+      "name": "Lista de elementos",
+      "when": "La prop es una lista (su tipo termina en [] o es Array<…>), como options.",
+      "figma": [{ "name": "{prop}", "type": "VARIANT", "values": ["2", "3", "4", "5", "6", "7"] }],
+      "why": "Es una lista: en Figma es una variante con cuántos elementos se ven, de 2 a 7."
+    },
+    {
+      "id": "fixed-values",
+      "name": "Valores fijos",
+      "when": "El tipo de la prop es una lista cerrada de valores ('a' | 'b' o 2 | 3).",
+      "figma": [{ "name": "{prop}", "type": "VARIANT", "values": "{values}" }],
+      "why": "Tiene unos valores fijos: en Figma es una variante con el mismo nombre y los mismos valores."
+    },
+    {
+      "id": "slot",
+      "name": "Hueco para otro contenido",
+      "when": "La prop es ReactNode y es un hueco: se llama como uno de names, o es children y el contrato tiene la parte content en anatomy.",
+      "names": ["action", "footer"],
+      "figma": [{ "name": "{prop}", "type": "BOOLEAN" }],
+      "why": "Es un hueco donde va otro contenido: en Figma, una booleana enseña u oculta el hueco, y lo de dentro se pone a mano."
+    },
+    {
+      "id": "text",
+      "name": "Texto",
+      "when": "La prop es string o ReactNode, no es un hueco y es obligatoria.",
+      "figma": [{ "name": "{prop}", "type": "TEXT" }],
+      "why": "Es un texto que siempre se ve: en Figma es una propiedad de texto."
+    },
+    {
+      "id": "text-optional",
+      "name": "Texto opcional",
+      "when": "La prop es string o ReactNode, no es un hueco y es opcional.",
+      "figma": [
+        { "name": "{prop}.", "type": "BOOLEAN" },
+        { "name": "{prop}", "type": "TEXT" }
+      ],
+      "why": "Es un texto que puede no estar: una booleana con el mismo nombre y un punto lo enseña u oculta, y una propiedad de texto lo cambia."
+    }
+  ],
+  "figmaOnly": {
+    "id": "state",
+    "name": "Estados del navegador",
+    "when": "El componente tiene estados que pone el navegador (states.intrinsic del contrato). Es la única propiedad que solo existe en Figma.",
+    "property": { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus", "pressed"] },
+    "fromIntrinsic": {
+      "hover": "hover",
+      "active": "pressed",
+      "focus": "focus",
+      "focus-visible": "focus",
+      "focus-within": "focus"
+    },
+    "why": "En el código estos estados los pone el navegador, no una prop; en Figma hay que dibujarlos. Solo lleva default y los valores de los estados que tiene el componente."
+  }
+}

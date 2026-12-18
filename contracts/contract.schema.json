@@ -176,6 +176,12 @@
       "minItems": 1,
       "items": { "$ref": "#/$defs/exception" }
     },
+    "figmaExceptions": {
+      "description": "Opcional. Props que no siguen las reglas de figma/reglas.json al pasar a Figma, con lo que les toca en Figma y por qué. Las aprueba una persona. npm run figma-map las usa para docs/figma-map.md.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/figmaException" }
+    },
     "guidelines": {
       "description": "Reglas de uso: cómo se usa bien el componente, qué se evita y cómo se combina con otros. Son las reglas que un script no puede comprobar del todo.",
       "type": "object",
@@ -371,6 +377,52 @@
           "description": "ADR que permite la excepción. AGENTS.md pide un ADR para contradecir cualquier decisión.",
           "type": "string",
           "pattern": "^docs/adr/[0-9]{3}-[a-z0-9-]+\\.md$"
+        }
+      }
+    },
+    "figmaException": {
+      "description": "Una prop que no sigue las reglas de figma/reglas.json.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prop", "figma", "reason"],
+      "properties": {
+        "prop": {
+          "description": "Nombre de la prop. Tiene que estar en props.",
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*$|^aria-[a-z]+$|^data-[a-z-]+$"
+        },
+        "figma": {
+          "description": "Propiedades de Figma que le tocan, en inglés. Vacío si no pasa a Figma.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/figmaProperty" }
+        },
+        "reason": {
+          "description": "Por qué no sigue las reglas.",
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "figmaProperty": {
+      "description": "Una propiedad de un componente de Figma.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type"],
+      "properties": {
+        "name": {
+          "description": "Nombre de la propiedad en Figma, en inglés, como la prop del código. Una booleana que enseña u oculta algo lleva un punto al final.",
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*\\.?$"
+        },
+        "type": {
+          "description": "Tipo de propiedad de Figma.",
+          "enum": ["VARIANT", "BOOLEAN", "TEXT", "INSTANCE_SWAP"]
+        },
+        "values": {
+          "description": "Valores de una VARIANT, en inglés.",
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
         }
       }
     },

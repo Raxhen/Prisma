@@ -167,6 +167,13 @@
   "usage": {
     "scope": "general"
   },
+  "figmaExceptions": [
+    {
+      "prop": "duration",
+      "figma": [],
+      "reason": "Es un tiempo, en milisegundos, y no cambia cómo se ve el aviso: no encaja en ninguna regla. En Figma el aviso se dibuja abierto."
+    }
+  ],
   "guidelines": {
     "do": [
       "Para confirmar algo que acaba de pasar: «Cita guardada».",
