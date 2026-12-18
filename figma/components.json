@@ -7,7 +7,7 @@
       "contract": "contracts/button.json",
       "page": "Button",
       "key": "db2b8edef88b985d589f5be1a78c2dd81ad11ab8",
-      "syncedAt": "2026-12-18T16:54:43Z",
+      "syncedAt": "2026-12-18T17:04:29Z",
       "commit": "3610853444c3a5016ba5d88a06bf8b9311c9b55d",
       "properties": [
         { "name": "variant", "type": "VARIANT", "values": ["primary", "secondary", "ghost", "error"], "default": "primary" },
