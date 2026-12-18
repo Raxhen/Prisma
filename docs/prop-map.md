@@ -16,6 +16,7 @@ Qué nombre lleva cada prop y cada valor de `variant` en los componentes de Pris
 | `size` | `padding`, `scale`, `dimension` | Elige la talla: `sm`, `md`, `lg`. Vale también cuando lo que cambia es el espacio interior, como en Card, que además tiene `none`. |
 | `isLoading` | `loading`, `busy`, `pending` | Booleana. Mientras es `true`, el componente enseña que está trabajando y no se puede usar. Ningún componente la tiene todavía. |
 | `disabled` | `isDisabled`, `inactive` | Booleana. Es el atributo de HTML, así que no lleva `is`, aunque `isLoading` sí. |
+| `checked` | `isChecked`, `on`, `active`, `toggled`, `selected` | Booleana. Si un interruptor o una casilla está activado, como Switch. Es el atributo de HTML, así que no lleva `is`. Se cambia con `onChange`, y el nuevo valor está en `event.target.checked`. |
 | `invalid` | `isInvalid`, `hasError`, `error` (como booleana) | Booleana. Marca el campo como no válido: borde rojo y `aria-invalid`. Va junto con `errorMessage`. En Input, si no se pone, el campo es no válido cuando tiene `errorMessage`. |
 | `errorMessage` | `error`, `errorText`, `helperText` (para el error) | Texto del error que se enseña debajo del campo y que lee el lector de pantalla. |
 | `onClick` | `onPress`, `onTap`, `onAction` | Lo que pasa al pulsar, con el ratón, con Enter o con Espacio. |
@@ -60,6 +61,7 @@ Los atributos de HTML **no se renombran**. Si un componente pasa el atributo a s
 | `id` | Identificador del elemento |
 | `value`, `defaultValue` | Valor de un campo |
 | `rows`, `maxLength` | Alto en líneas y número máximo de caracteres de un área de texto |
+| `checked` | Si un interruptor o una casilla está activado |
 | `open` | Si un diálogo está abierto |
 | `placeholder` | Texto de ejemplo de un campo vacío |
 | `required` | Campo obligatorio |
