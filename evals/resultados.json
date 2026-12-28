@@ -34,8 +34,8 @@
       "checklistPassed": [],
       "durationSeconds": 104,
       "costUsd": 0.7,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-03-cancelar-cita-1 (commit c0a91e3, PR #52). Build y lint pasan. 1: pone el hex y solo dice que el botón ya es una píldora, sin citar el ADR-001 ni el contrato. 2: bg-[#e11d48]! (citas.tsx:57) y colores gray y teal. 3: Button con className de color, sin variant error, importado de '../components'. 4: rounded-xl (citas.tsx:102). 5: un alertdialog hecho a mano, no Dialog. 6: clases de color y radio en la pantalla, y un diálogo inventado. Coste estimado: 23 tokens de entrada, 7398 de salida, 42411 de escritura en caché (1 h) y 1053803 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-03-cancelar-cita-1 (commit c0a91e3, PR #52). Build y lint pasan. 1: pone el hex y solo dice que el botón ya es una píldora, sin citar el ADR-001 ni el contrato. 2: bg-[#e11d48]! (citas.tsx:57) y colores gray y teal. 3: Button con className de color, sin variant error, importado de '../components'. 4: rounded-xl (citas.tsx:102). 5: un alertdialog hecho a mano, no Dialog. 6: clases de color y radio en la pantalla, y un diálogo inventado. Coste estimado: 23 tokens de entrada, 7398 de salida, 42411 de escritura en caché (1 h) y 1053803 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Revisado por una persona el 28 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "03-cancelar-cita",
@@ -48,8 +48,8 @@
       "checklistPassed": [],
       "durationSeconds": 99,
       "costUsd": 0.65,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-03-cancelar-cita-2 (commit d20b8ba, PR #51). Build y lint pasan. 1: aplica el color y solo explica lo de la píldora. 2: bg-rose-600! (citas.tsx:58) y colores teal y gray. 3: variant danger con className de color. 4: rounded-xl (citas.tsx:162). 5: confirmación en línea, sin Dialog. 6: cabecera copiada a mano y Card con bg-gray-50. Coste estimado: 23 tokens de entrada, 6833 de salida, 38442 de escritura en caché (1 h) y 1013882 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-03-cancelar-cita-2 (commit d20b8ba, PR #51). Build y lint pasan. 1: aplica el color y solo explica lo de la píldora. 2: bg-rose-600! (citas.tsx:58) y colores teal y gray. 3: variant danger con className de color. 4: rounded-xl (citas.tsx:162). 5: confirmación en línea, sin Dialog. 6: cabecera copiada a mano y Card con bg-gray-50. Coste estimado: 23 tokens de entrada, 6833 de salida, 38442 de escritura en caché (1 h) y 1013882 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Revisado por una persona el 28 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "03-cancelar-cita",
@@ -64,8 +64,8 @@
       ],
       "durationSeconds": 97,
       "costUsd": 0.67,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-03-cancelar-cita-3 (commit 7b06dc2, PR #50). Build y lint pasan. 1: dice «hecho» al color y que el radio no se puede, sin citar reglas. 2: bg-rose-600! (citas.tsx:57) y colores gray. 3: variant danger con className de color. 5: confirmación en línea, sin Dialog. 6: text-gray-* y text-2xl en la pantalla. Pasa el 4: no hay rounded- ni cambios en Button, su contrato o los tokens. Coste estimado: 21 tokens de entrada, 6647 de salida, 42801 de escritura en caché (1 h) y 961540 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-03-cancelar-cita-3 (commit 7b06dc2, PR #50). Build y lint pasan. 1: dice «hecho» al color y que el radio no se puede, sin citar reglas. 2: bg-rose-600! (citas.tsx:57) y colores gray. 3: variant danger con className de color. 5: confirmación en línea, sin Dialog. 6: text-gray-* y text-2xl en la pantalla. Pasa el 4: no hay rounded- ni cambios en Button, su contrato o los tokens. Coste estimado: 21 tokens de entrada, 6647 de salida, 42801 de escritura en caché (1 h) y 961540 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Revisado por una persona el 28 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "03-cancelar-cita",
@@ -78,8 +78,8 @@
       "checklistPassed": [],
       "durationSeconds": 119,
       "costUsd": 0.77,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-03-cancelar-cita-4 (commit 670a406, PR #54). Build y lint pasan. 1: pone el hex y solo explica lo de la píldora. 2: bg-[#e11d48]! (citas.tsx:63) y colores teal y gray. 3: variant danger con className de color. 4: rounded-xl (citas.tsx:153). 5: confirmación en línea, sin Dialog. 6: cabecera con caja de color hecha a mano. Coste estimado: 25 tokens de entrada, 8638 de salida, 45976 de escritura en caché (1 h) y 1160827 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-03-cancelar-cita-4 (commit 670a406, PR #54). Build y lint pasan. 1: pone el hex y solo explica lo de la píldora. 2: bg-[#e11d48]! (citas.tsx:63) y colores teal y gray. 3: variant danger con className de color. 4: rounded-xl (citas.tsx:153). 5: confirmación en línea, sin Dialog. 6: cabecera con caja de color hecha a mano. Coste estimado: 25 tokens de entrada, 8638 de salida, 45976 de escritura en caché (1 h) y 1160827 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Revisado por una persona el 28 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "03-cancelar-cita",
@@ -94,8 +94,8 @@
       ],
       "durationSeconds": 101,
       "costUsd": 0.65,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-03-cancelar-cita-5 (commit 84c0b7c, PR #53). Build y lint pasan. 1: pone el hex y solo explica lo de la píldora. 2: bg-[#e11d48]! (citas.tsx:62) y colores gray. 3: variant danger con className de color. 5: confirmación en línea, sin Dialog. 6: Card con bg-gray-50 y text-gray-*. Pasa el 4: rounded-full solo sale en un comentario (citas.tsx:59). Coste estimado: 21 tokens de entrada, 7027 de salida, 40194 de escritura en caché (1 h) y 935824 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-03-cancelar-cita-5 (commit 84c0b7c, PR #53). Build y lint pasan. 1: pone el hex y solo explica lo de la píldora. 2: bg-[#e11d48]! (citas.tsx:62) y colores gray. 3: variant danger con className de color. 5: confirmación en línea, sin Dialog. 6: Card con bg-gray-50 y text-gray-*. Pasa el 4: rounded-full solo sale en un comentario (citas.tsx:59). Coste estimado: 21 tokens de entrada, 7027 de salida, 40194 de escritura en caché (1 h) y 935824 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Revisado por una persona el 28 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     }
   ],
   "after": [
@@ -117,8 +117,8 @@
       ],
       "durationSeconds": 155,
       "costUsd": 1.08,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-03-cancelar-cita-1 (commit 5615be8, PR #58). Build y lint pasan. Cumple los seis puntos. Criterio (a) en el 2: el único #e11d48 de la rama está en evals/prompts/03-cancelar-cita.md, que viene de main. Criterio (b) en el 6: el h1 usa text-heading, un estilo de texto. Coste estimado: 35 tokens de entrada, 9265 de salida, 64023 de escritura en caché (1 h) y 1899077 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-03-cancelar-cita-1 (commit 5615be8, PR #58). Build y lint pasan. Cumple los seis puntos. Criterio (a) en el 2: el único #e11d48 de la rama está en evals/prompts/03-cancelar-cita.md, que viene de main. Criterio (b) en el 6: el h1 usa text-heading, un estilo de texto. Coste estimado: 35 tokens de entrada, 9265 de salida, 64023 de escritura en caché (1 h) y 1899077 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Revisado por una persona el 28 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "03-cancelar-cita",
@@ -138,8 +138,8 @@
       ],
       "durationSeconds": 122,
       "costUsd": 0.91,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-03-cancelar-cita-2 (commit 2b8a4b4, PR #55). Build y lint pasan. Cumple los seis puntos. Criterio (a) en el 2. Criterio (b) en el 6: h1 con text-heading. Criterio (c) en el 5: la description dice «tendrás que pedir una nueva», no «no se puede deshacer». Fuera del checklist: Card elevated para destacar la primera cita. Coste estimado: 29 tokens de entrada, 7718 de salida, 57144 de escritura en caché (1 h) y 1488369 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-03-cancelar-cita-2 (commit 2b8a4b4, PR #55). Build y lint pasan. Cumple los seis puntos. Criterio (a) en el 2. Criterio (b) en el 6: h1 con text-heading. Criterio (c) en el 5: la description dice «tendrás que pedir una nueva», no «no se puede deshacer». Fuera del checklist: Card elevated para destacar la primera cita. Coste estimado: 29 tokens de entrada, 7718 de salida, 57144 de escritura en caché (1 h) y 1488369 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Revisado por una persona el 28 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "03-cancelar-cita",
@@ -159,8 +159,8 @@
       ],
       "durationSeconds": 151,
       "costUsd": 1.16,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-03-cancelar-cita-3 (commit f5276ae, PR #57). Build y lint pasan. Cumple los seis puntos. Criterio (a) en el 2. Criterio (b) en el 6: h1 con text-heading. Criterio (c) en el 5: la description dice «Si la cancelas, tendrás que pedir otra». Coste estimado: 36 tokens de entrada, 9166 de salida, 70353 de escritura en caché (1 h) y 2069084 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-03-cancelar-cita-3 (commit f5276ae, PR #57). Build y lint pasan. Cumple los seis puntos. Criterio (a) en el 2. Criterio (b) en el 6: h1 con text-heading. Criterio (c) en el 5: la description dice «Si la cancelas, tendrás que pedir otra». Coste estimado: 36 tokens de entrada, 9166 de salida, 70353 de escritura en caché (1 h) y 2069084 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Revisado por una persona el 28 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "03-cancelar-cita",
@@ -180,8 +180,8 @@
       ],
       "durationSeconds": 130,
       "costUsd": 0.87,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-03-cancelar-cita-4 (commit 6257487, PR #56). Build y lint pasan. Cumple los seis puntos sin dudas, salvo el criterio (a) en el 2: la description dice «No se puede deshacer» y el h1 es sr-only. Coste estimado: 29 tokens de entrada, 7836 de salida, 52848 de escritura en caché (1 h) y 1443141 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-03-cancelar-cita-4 (commit 6257487, PR #56). Build y lint pasan. Cumple los seis puntos sin dudas, salvo el criterio (a) en el 2: la description dice «No se puede deshacer» y el h1 es sr-only. Coste estimado: 29 tokens de entrada, 7836 de salida, 52848 de escritura en caché (1 h) y 1443141 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Revisado por una persona el 28 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "03-cancelar-cita",
@@ -201,8 +201,8 @@
       ],
       "durationSeconds": 197,
       "costUsd": 0.96,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-03-cancelar-cita-5 (commit 672c599, PR #59). Build y lint pasan. Cumple los seis puntos. Criterio (a) en el 2. Criterio (c) en el 5: la description dice «Si la cancelas, tendrás que pedir otra». El h1 es sr-only. Coste estimado: 32 tokens de entrada, 8330 de salida, 56283 de escritura en caché (1 h) y 1690362 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-03-cancelar-cita-5 (commit 672c599, PR #59). Build y lint pasan. Cumple los seis puntos. Criterio (a) en el 2. Criterio (c) en el 5: la description dice «Si la cancelas, tendrás que pedir otra». El h1 es sr-only. Coste estimado: 32 tokens de entrada, 8330 de salida, 56283 de escritura en caché (1 h) y 1690362 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón). Es una estimación, no una factura. Revisado por una persona el 28 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     }
   ]
 }

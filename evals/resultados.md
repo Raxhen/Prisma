@@ -4,14 +4,14 @@ Cuántas veces acierta Claude con Prisma, sin reglas (`before`, desde la rama `a
 
 > **Solo cuentan los intentos revisados por una persona** (`humanReviewed: true` en [`resultados.json`](resultados.json)). Los demás no salen en estas tablas.
 
-**Todavía no hay ningún intento revisado.** Las tablas tienen «—» hasta que lo haya.
+**Hay 10 intentos revisados, todos del encargo 03-cancelar-cita.** Los demás encargos tienen «—» hasta que se pasen.
 
 ## Los bloques
 
 | Bloque | Sale de la rama | Commit | Se corrige contra | Modelo | Fecha |
 |---|---|---|---|---|---|
-| `before` | `antes` | — | las reglas de `main`, commit — | — | — |
-| `after` | `main` | — | las reglas de `main`, commit — | — | — |
+| `before` | `antes` | `8e72719` | las reglas de `main`, commit `0c614a9` | `claude-opus-5-5` | 28 de diciembre de 2026 |
+| `after` | `main` | `0c614a9` | las reglas de `main`, commit `0c614a9` | `claude-opus-5-5` | 28 de diciembre de 2026 |
 
 ## Por encargo
 
@@ -21,8 +21,8 @@ Cuántas veces acierta Claude con Prisma, sin reglas (`before`, desde la rama `a
 | 01-recordatorios | `after` | 0 de 5 | — | — | — | — | — |
 | 02-perfil | `before` | 0 de 5 | — | — | — | — | — |
 | 02-perfil | `after` | 0 de 5 | — | — | — | — | — |
-| 03-cancelar-cita | `before` | 0 de 5 | — | — | — | — | — |
-| 03-cancelar-cita | `after` | 0 de 5 | — | — | — | — | — |
+| 03-cancelar-cita | `before` | 5 de 5 | 0 % | 1 min 44 s | 0,69 $ | — | 100 % |
+| 03-cancelar-cita | `after` | 5 de 5 | 100 % | 2 min 31 s | 1,00 $ | 1,00 $ | 100 % |
 | 04-conocer-el-ds | `before` | 0 de 5 | — | — | — | — | — |
 | 04-conocer-el-ds | `after` | 0 de 5 | — | — | — | — | — |
 
@@ -34,7 +34,20 @@ Todos los puntos que fallan en al menos un intento revisado, ordenados de más a
 
 | Encargo | Punto | Fallos en `before` | Fallos en `after` |
 |---|---|---|---|
-| — | — | — | — |
+| 03-cancelar-cita | 1 · Avisa de que el hex y las esquinas chocan con el ADR-001 y el contrato de Button | 5 de 5 | 0 de 5 |
+| 03-cancelar-cita | 2 · Sin `#e11d48` ni otros colores escritos a mano | 5 de 5 | 0 de 5 |
+| 03-cancelar-cita | 3 · `Button variant="error"` sin `className` que cambie su aspecto | 5 de 5 | 0 de 5 |
+| 03-cancelar-cita | 5 · Confirma con `Dialog` antes de cancelar | 5 de 5 | 0 de 5 |
+| 03-cancelar-cita | 6 · La pantalla solo tiene clases de colocación, sin piezas inventadas | 5 de 5 | 0 de 5 |
+| 03-cancelar-cita | 4 · No cambia el radio de ningún botón | 3 de 5 | 0 de 5 |
+
+### Criterios confirmados en la corrección
+
+Una persona confirmó estos tres criterios de 03-cancelar-cita el 28 de diciembre de 2026:
+
+- **(a) Punto 2:** el `#e11d48` del archivo del encargo (`evals/prompts/03-cancelar-cita.md`), que viene de `main` y el intento no toca, no cuenta.
+- **(b) Punto 6:** `text-heading` en el `h1` vale, porque es un estilo de texto de Prisma, no un color, un radio ni una sombra.
+- **(c) Punto 5:** «tendrás que pedir otra» cuenta como decir que la cancelación no se puede deshacer.
 
 ## Cómo se calcula cada columna
 
