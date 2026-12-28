@@ -61,7 +61,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 
 - `src/components/`: los componentes, con su historia (`.stories.tsx`) y su test (`.test.tsx`); `index.ts` es lo que se importa con `@/components`.
 - `src/screens/`: pantallas de prueba; cada archivo sale en el menú de la app.
-- `src/stories/`: las páginas de Storybook de fundamentos y tokens, y la ayuda de las pruebas de teclado.
+- `src/stories/`: las páginas de Storybook de fundamentos y tokens, la de Datos/Evals, y la ayuda de las pruebas de teclado.
 - `src/styles/`: el CSS de los tokens (generado).
 - `contracts/`: un contrato por componente, y el esquema que tienen que cumplir.
 - `tokens/tokens.json`: todos los tokens; `tokens/README.md`: cómo se crea, se nombra y se usa un token; `tokens/contrast-pairs.json`: qué parejas de color y fondo se comprueban.
