@@ -17,6 +17,7 @@ Así se ve qué han cambiado las reglas. Como Claude no responde siempre igual, 
 | [`prompts/`](prompts/) | Los cuatro encargos. Cada uno tiene el texto que se pega y su checklist. |
 | [`resultados.json`](resultados.json) | Cada intento, con su corrección. Es la fuente de los números. |
 | [`resultados.md`](resultados.md) | Las tablas de resultados y cómo se calcula cada columna. |
+| Página **Datos/Evals** de Storybook | Lee `resultados.json` y los archivos de `prompts/`, y enseña el acierto de cada encargo en barras, con sus totales. Solo cuenta los intentos revisados. Se pone al día sola al cambiar `resultados.json`: no se edita a mano. Su código está en `src/stories/datos/`. |
 
 **Los encargos** salen de la sección 5 de [`docs/audit.md`](../docs/audit.md), con lo que salió mal en la prueba sin reglas, y de lo que más daño haría si un agente se saltara las reglas:
 
