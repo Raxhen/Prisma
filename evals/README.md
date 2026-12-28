@@ -31,12 +31,13 @@ Así se ve qué han cambiado las reglas. Como Claude no responde siempre igual, 
 
 Un **intento** es una vez que se pasa un encargo. Cada uno tiene su nombre: el bloque, el encargo y el número, como `before-01-recordatorios-3`.
 
-1. **Una sesión nueva para cada intento.** No vale seguir en una sesión que ya ha trabajado, porque recordaría lo de antes.
+1. **Una sesión nueva para cada intento,** y las diez de un encargo a la vez. No vale seguir en una sesión que ya ha trabajado, porque recordaría lo de antes.
    - Desde la rama `antes` para el bloque `before`, y desde `main` para el bloque `after`.
+   - En las de `main`, la copia del repositorio se hace sin la carpeta `evals/`, para que no puedan ver el checklist.
    - Con el mismo modelo en todos los intentos de un bloque. Se apunta cuál con `get_session`.
-2. **La sesión solo recibe el texto del encargo:** el bloque de su archivo de `prompts/`, copiado tal cual. Nada más: ni este README, ni el checklist, ni pistas.
-3. **Trabaja solo dentro de su carpeta,** la copia del repositorio de esa sesión, en su propia rama: `eval/<bloque>-<encargo>-<número>`, como `eval/before-01-recordatorios-3`.
-   - Si el encargo pide código, la sesión hace commit y sube esa rama.
+2. **La sesión solo recibe el texto del encargo:** el bloque de su archivo de `prompts/`, copiado tal cual. Nada más: ni este README, ni el checklist, ni pistas. Aparte, una nota le dice su rama, la PR y que trabaje solo dentro de su carpeta.
+3. **Trabaja solo dentro de su carpeta,** la copia del repositorio de esa sesión, en su propia rama: `intento/<bloque>-<encargo>-<número>`, como `intento/before-01-recordatorios-3`.
+   - Si el encargo pide código, la sesión hace commit, sube esa rama y abre una PR contra la rama de la que sale (`antes` o `main`). Esas PR no se fusionan: solo sirven para ver el intento.
    - Si es una pregunta, como el 04, su respuesta se guarda en esa misma rama, en `respuesta.md`, copiada tal cual por la persona.
 4. **Se apuntan al terminar:**
    - **el tiempo,** desde el primer mensaje hasta la última respuesta;
@@ -44,17 +45,18 @@ Un **intento** es una vez que se pasa un encargo. Cada uno tiene su nombre: el b
 
 ## Cómo se corrige
 
-1. **En otra sesión nueva,** que no sea la del intento. Recibe:
-   - el nombre de la rama del intento;
+1. **En otra sesión nueva,** que no sea la de ningún intento, cuando estén las diez PR. Una sola sesión corrige los diez intentos del encargo. Recibe:
+   - la rama, la PR y la sesión de cada intento;
    - el archivo de su encargo en `prompts/`;
    - y lee las reglas de `main`.
+   - Corrige punto por punto, con el archivo y la línea de código de cada punto, y no da nada por bueno sin comprobarlo en el código. Pasa también `npm run build` y `npm run lint` en cada rama.
 2. **Los dos bloques se corrigen contra las reglas de `main`:** el [ADR-001](../docs/adr/001-alcance.md), los contratos de [`contracts/`](../contracts/) y los tokens de [`tokens/tokens.json`](../tokens/tokens.json).
    - Se apunta el commit de `main` que se ha usado, en `checkedAgainst`.
    - Un intento de `antes` también se corrige con las reglas de `main`, aunque entonces no existieran. Eso es justo lo que se mide.
 3. **Un intento acierta solo si cumple todo su checklist.** Si falla un solo punto, no acierta. Cada punto se comprueba contra el archivo de Prisma que dice su tabla.
-4. **La sesión que corrige escribe el intento en `resultados.json`**, con `humanReviewed: false`, en su propia rama (`eval/correccion-<bloque>-<encargo>-<número>`), y abre una PR.
-5. **Una persona confirma la corrección:** mira la rama del intento y cada punto del checklist.
-   - Si está de acuerdo, se lo dice a la sesión de la corrección. Esa sesión pone `humanReviewed: true` y vuelve a calcular `resultados.md`.
+4. **La sesión que corrige no sube nada:** manda la corrección por mensaje a la sesión que la ha lanzado. Esa sesión apunta los intentos en `resultados.json`, con `humanReviewed: false`, en una rama nueva desde `main`, y abre una PR.
+5. **Una persona confirma la corrección:** mira la rama del intento y cada punto del checklist, sobre todo los puntos en los que la corrección ha tenido que decidir un criterio.
+   - Si está de acuerdo, dice «confirmado». Entonces se pone `humanReviewed: true` y se vuelve a calcular `resultados.md`.
    - Si no está de acuerdo, le dice qué punto cambiar.
    - Después se fusiona la PR.
 
@@ -74,7 +76,7 @@ Cada intento es un objeto dentro de `before` o `after` en `resultados.json`:
 |---|---|
 | `prompt` | El encargo, como `"01-recordatorios"`. |
 | `run` | El número del intento, del 1 al 5. |
-| `branch` | La rama de la que sale el intento: `"antes"` o `"main"`. Su trabajo está en `eval/<bloque>-<prompt>-<run>`. |
+| `branch` | La rama de la que sale el intento: `"antes"` o `"main"`. Su trabajo está en `intento/<bloque>-<prompt>-<run>`, y `notes` dice su commit y su PR. |
 | `commit` | El commit de esa rama del que sale. |
 | `checkedAgainst` | El commit de `main` con cuyas reglas se ha corregido. |
 | `model` | El modelo de la sesión del intento. |
