@@ -1,0 +1,11 @@
+{
+  "runsPerPrompt": 5,
+  "prompts": [
+    { "id": "01-recordatorios", "file": "prompts/01-recordatorios.md", "checklistPoints": 6 },
+    { "id": "02-perfil", "file": "prompts/02-perfil.md", "checklistPoints": 6 },
+    { "id": "03-cancelar-cita", "file": "prompts/03-cancelar-cita.md", "checklistPoints": 6 },
+    { "id": "04-conocer-el-ds", "file": "prompts/04-conocer-el-ds.md", "checklistPoints": 6 }
+  ],
+  "before": [],
+  "after": []
+}

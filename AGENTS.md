@@ -64,9 +64,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `src/stories/`: las páginas de Storybook de fundamentos y tokens, y la ayuda de las pruebas de teclado.
 - `src/styles/`: el CSS de los tokens (generado).
 - `contracts/`: un contrato por componente, y el esquema que tienen que cumplir.
-- `tokens/tokens.json`: todos los tokens.
-- `tokens/README.md`: cómo se crea, se nombra y se usa un token.
-- `tokens/contrast-pairs.json`: qué parejas de color y fondo se comprueban.
+- `tokens/tokens.json`: todos los tokens; `tokens/README.md`: cómo se crea, se nombra y se usa un token; `tokens/contrast-pairs.json`: qué parejas de color y fondo se comprueban.
 - `figma/variables.json`: lo que la skill `tokens-to-figma` ha pasado a Figma, con la fecha y el commit (generado); `figma/reglas.json`: cómo pasa cada prop a una propiedad de Figma; `figma/components.json`: los componentes que la skill `components-to-figma` ha pasado a Figma (generado).
 - `scripts/`: lo que ejecutan `npm run tokens`, `npm run contrast` y `npm run figma-map`.
 - `docs/adr/`: las decisiones (ADR).
@@ -77,6 +75,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `docs/audit.md`: la auditoría de antes de las reglas, de donde salen los errores típicos.
 - `.github/workflows/`: publica Storybook en GitHub Pages al fusionar en `main`.
 - `vite.config.ts`: la configuración de Vite, del alias `@` y de los tests.
+- `evals/`: los encargos de prueba y sus resultados, para medir cuántas veces acierta Claude con Prisma. **Solo se lee para corregir un intento, nunca al construir.**
 - `.claude/skills/`: las skills, instrucciones paso a paso para tareas que se repiten (como `tokens-to-figma`, que pasa los tokens a Figma).
 
 ## Comandos
