@@ -34,6 +34,10 @@
       "why": "Un margen automático, para centrar un elemento o empujarlo a un lado."
     },
     {
+      "pattern": "^border-(x|y|t|b|l|r|s|e)-0$",
+      "why": "Quita el borde de un lado, para que una línea de separación solo se vea en uno, como la de debajo de PageHeader. El grosor y el color salen de los tokens."
+    },
+    {
       "pattern": "^(relative|absolute|fixed|sticky|static)$",
       "why": "Cómo se posiciona un elemento."
     },

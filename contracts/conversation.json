@@ -138,7 +138,7 @@
       "part": "list",
       "element": "ol",
       "optional": true,
-      "description": "Conversation: la lista de mensajes, uno debajo de otro."
+      "description": "Conversation: la lista de mensajes, uno debajo de otro. Sin mensajes no hay lista: lo de dentro, como un EmptyState, va centrado."
     },
     {
       "part": "message",
