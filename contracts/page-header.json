@@ -64,7 +64,7 @@
       "description": "La cabecera: reparte el icono, el texto y la acción, con su relleno y la línea de abajo."
     },
     {
-      "part": "icon",
+      "part": "icon-box",
       "element": "span",
       "optional": true,
       "description": "Caja de color con el icono, oculta al lector (aria-hidden)."
@@ -99,11 +99,11 @@
     "component.page-header.heading.font-weight.default",
     "component.page-header.heading.line-height.default",
     "component.page-header.heading.text.neutral.default.rest",
-    "component.page-header.icon.background.primary.default.rest",
-    "component.page-header.icon.icon-size.container",
-    "component.page-header.icon.icon-size.default",
-    "component.page-header.icon.icon.primary.default.rest",
-    "component.page-header.icon.radius.default",
+    "component.page-header.icon-box.background.primary.default.rest",
+    "component.page-header.icon-box.icon-size.container",
+    "component.page-header.icon-box.icon-size.default",
+    "component.page-header.icon-box.icon.primary.default.rest",
+    "component.page-header.icon-box.radius.default",
     "component.page-header.spacing.gap",
     "component.page-header.spacing.padding-x",
     "component.page-header.spacing.padding-y"

@@ -131,7 +131,7 @@ Contrato: `contracts/empty-state.json`.
 | `footer` | `footer` | `BOOLEAN` | — | — | `slot` | Es un hueco donde va otra cosa, que se pone a mano. |
 | `className` | — | — | — | — | `excluded` | Solo coloca el componente en la pantalla. |
 
-**Capas:** `container`, `icon`, `heading`, `description`, `footer`.
+**Capas:** `container`, `iconBox`, `heading`, `description`, `footer`.
 
 ## Input
 
@@ -170,7 +170,7 @@ Contrato: `contracts/page-header.json`.
 | `action` | `action` | `BOOLEAN` | — | — | `slot` | Es un hueco donde va otra cosa, que se pone a mano. |
 | `className` | — | — | — | — | `excluded` | Solo coloca el componente en la pantalla. |
 
-**Capas:** `container`, `icon`, `heading`, `description`, `action`.
+**Capas:** `container`, `iconBox`, `heading`, `description`, `action`.
 
 ## Switch
 

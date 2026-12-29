@@ -71,7 +71,7 @@
       "description": "El bloque, centrado, con su relleno."
     },
     {
-      "part": "icon",
+      "part": "icon-box",
       "element": "span",
       "optional": true,
       "description": "Caja de color con el icono, oculta al lector (aria-hidden)."
@@ -105,13 +105,13 @@
     "component.empty-state.heading.font-size.default",
     "component.empty-state.heading.font-weight.default",
     "component.empty-state.heading.line-height.default",
+    "component.empty-state.heading.spacing.margin-top",
     "component.empty-state.heading.text.neutral.default.rest",
-    "component.empty-state.icon.background.primary.default.rest",
-    "component.empty-state.icon.icon-size.container",
-    "component.empty-state.icon.icon-size.default",
-    "component.empty-state.icon.icon.primary.default.rest",
-    "component.empty-state.icon.radius.default",
-    "component.empty-state.max-width.default",
+    "component.empty-state.icon-box.background.primary.default.rest",
+    "component.empty-state.icon-box.icon-size.container",
+    "component.empty-state.icon-box.icon-size.default",
+    "component.empty-state.icon-box.icon.primary.default.rest",
+    "component.empty-state.icon-box.radius.default",
     "component.empty-state.spacing.gap",
     "component.empty-state.spacing.padding"
   ],

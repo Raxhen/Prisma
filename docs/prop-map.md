@@ -35,6 +35,8 @@ Qué nombre lleva cada prop y cada valor de `variant` en los componentes de Pris
 | `headingLevel` | `level`, `as`, `headingTag`, `titleLevel` | Nivel del encabezado (`2` a `6`), como el de CardHeader. Elige cómo se organiza el contenido, no el tamaño de la letra (`docs/accesibilidad.md`, regla 4). |
 | `action` | `trailing`, `extra`, `aside` | Hueco a la derecha de un encabezado para una sola pieza, como una etiqueta o un botón, en CardHeader. Para los botones del final de un componente se usa `footer`. |
 | `hint` | `help`, `helpText`, `note` | Texto de ayuda debajo de un campo, que dice qué escribir (Input, Textarea). Para el error se usa `errorMessage`. |
+| `author` | `sender`, `from`, `owner` | Quién escribe un mensaje, como en ConversationMessage (`user` o `assistant`). No se llama `role` porque `role` es un atributo de HTML con otro significado (sección 3). |
+| `timestamp` | `time`, `date`, `sentAt` | La hora de un mensaje, ya escrita, como «10:42» (ConversationMessage). |
 
 ---
 
