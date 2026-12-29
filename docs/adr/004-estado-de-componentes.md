@@ -2,7 +2,7 @@
 
 ## Estado
 
-**Propuesto** · 29 de diciembre de 2026 · Creado por **Raxhen**
+**Aceptado** · 29 de diciembre de 2026 · Creado por **Raxhen**
 
 Completa el [ADR-001](001-alcance.md), el [ADR-002](002-api.md) y el [ADR-003](003-fuente-de-verdad.md): no cambia nada de ellos.
 
