@@ -116,3 +116,4 @@ Las decisiones del design system se escriben como ADR, documentos cortos que exp
 | [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué productos cubre Prisma, su color de marca y los cinco principios que debe cumplir todo lo que entre en él. |
 | [ADR-002 · Nombres de props y variantes](docs/adr/002-api.md) | Cómo se eligen los nombres de las props y de los valores de `variant`, y quién aprueba uno nuevo. Los nombres están en `docs/prop-map.md`. |
 | [ADR-003 · Fuente de verdad](docs/adr/003-fuente-de-verdad.md) | Que los tokens y los contratos mandan, que Figma y Storybook son reflejos, y que si no coinciden se actualiza el reflejo, no los tokens. |
+| [ADR-004 · Estado de los componentes](docs/adr/004-estado-de-componentes.md) | Que el estado de cada componente (draft, beta o stable) se calcula con cinco criterios y Figma, nunca se edita a mano, y que deprecated es el único que se pone a mano. |
