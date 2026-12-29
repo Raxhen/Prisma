@@ -1,0 +1,34 @@
+# Pasa las comprobaciones de Prisma en cada PR: el lint, los tokens, los tests de lógica,
+# la compilación y los cinco checks de las reglas críticas de AGENTS.md (npm run checks).
+name: Checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # La historia entera de git: npm run checks mira qué commit cambió por última vez
+          # los tokens y cada componente, para compararlo con Figma.
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # El navegador sin ventana con el que npm run checks abre cada historia de Storybook.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run lint
+      - run: npm run tokens -- --check
+      - run: npm test
+      - run: npm run build
+      # Con --check no escribe nada: falla si docs/componentes.md o docs/relaciones.json no
+      # están al día con lo que hay en la PR.
+      - run: npm run checks -- --check

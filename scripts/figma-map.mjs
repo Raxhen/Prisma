@@ -115,6 +115,13 @@ function figmaProps(r, p) {
       const out = { name: f.name.replace('{prop}', p.name), type: f.type }
       if (f.values === '{values}') out.values = fixedValues(p.type)
       else if (f.values) out.values = f.values
+      // El valor por defecto solo se sabe cuando la propiedad es una variante: el del
+      // contrato, o el primero si no tiene. El de un texto o un icono sale de la historia
+      // principal (components-to-figma), no del contrato.
+      if (out.values) {
+        const own = p.default === null ? null : String(p.default).replace(/^'(.*)'$/, '$1')
+        out.default = own !== null && out.values.includes(own) ? own : out.values[0]
+      }
       return out
     })
 }
@@ -154,7 +161,7 @@ function mapComponent(c) {
     const from = c.states.intrinsic.filter((s) => only.fromIntrinsic[s.name]).map((s) => `\`${s.name}\``)
     rows.push({
       prop: null,
-      figma: [{ ...only.property, values }],
+      figma: [{ ...only.property, values, default: 'default' }],
       rule: only.id,
       why: `Dibuja los estados que pone el navegador (${from.join(', ')}). Solo lleva default y los que tiene el componente.`,
     })
@@ -188,8 +195,8 @@ function propLabel(c, p) {
 
 function renderRows(c, rows) {
   const lines = [
-    '| Prop | Propiedad de Figma | Tipo | Valores | Regla | Por qué |',
-    '|---|---|---|---|---|---|',
+    '| Prop | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |',
+    '|---|---|---|---|---|---|---|',
   ]
   for (const row of rows) {
     const prop = row.prop ? propLabel(c, row.prop) : '— (solo Figma)'
@@ -198,7 +205,8 @@ function renderRows(c, rows) {
     const values = row.figma.length
       ? row.figma.map((f) => (f.values ? f.values.map(code).join(', ') : '—')).join('<br>')
       : '—'
-    lines.push(`| ${prop} | ${names} | ${types} | ${values} | ${code(row.rule)} | ${cell(row.why)} |`)
+    const defaults = row.figma.length ? row.figma.map((f) => (f.default !== undefined ? code(f.default) : '—')).join('<br>') : '—'
+    lines.push(`| ${prop} | ${names} | ${types} | ${values} | ${defaults} | ${code(row.rule)} | ${cell(row.why)} |`)
   }
   return lines.join('\n')
 }
@@ -213,6 +221,8 @@ Qué propiedad de Figma le toca a cada prop del código, qué regla lo decide y 
 - **Excepciones:** lo que no encaja en ninguna regla está en \`figmaExceptions\` del contrato del componente, y lo aprueba una persona.
 - **Puntos al final:** una booleana que enseña u oculta un texto o un icono se llama como su prop con un punto al final (\`hint.\`, \`iconStart.\`), porque Figma no deja dos propiedades con el mismo nombre (docs/prop-map.md, «Iconos en Figma»).
 - **\`state\`:** es la única propiedad que solo existe en Figma. Dibuja los estados que en el código pone el navegador.
+- **Por defecto:** el valor de cada variante cuando no se elige ninguno: el del contrato, o el primero si no tiene. El de un texto o un icono sale de la historia principal de Storybook, así que aquí sale «—».
+- **Orden:** las propiedades van en el orden de esta tabla, que es el de las props del contrato, y \`state\` al final. \`npm run checks\` comprueba que \`figma/components.json\` tiene las mismas, en el mismo orden.
 
 ## Reglas
 

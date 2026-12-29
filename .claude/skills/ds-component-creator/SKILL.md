@@ -12,7 +12,7 @@ description: Crea un componente nuevo de Prisma de principio a fin. Primero el c
   - el código, las historias de Storybook y el test;
   - la revisión de accesibilidad;
   - Figma;
-  - `docs/componentes.md`.
+  - `docs/componentes.md`, que se genera con `npm run checks`.
 - **Sigue el orden de AGENTS.md** («Antes de escribir código», paso 6): primero el contrato y los tokens de componente, y después el código, la historia y el test.
 - **Tres paradas** en las que espera el visto bueno de una persona (AGENTS.md, Permisos):
   1. el contrato;
@@ -113,7 +113,7 @@ description: Crea un componente nuevo de Prisma de principio a fin. Primero el c
   - un tipo `<Componente>Props` exportado;
   - las props del contrato, con sus valores por defecto;
   - las partes de `anatomy`.
-- **Solo con las clases de sus tokens de componente** (`docs/tokens.md`) y las clases de colocación de `docs/componentes.md`:
+- **Solo con las clases de sus tokens de componente** (`docs/tokens.md`) y las clases de colocación de `scripts/checks/colocacion.json` (las enseña `docs/componentes.md`):
   - ni colores de la paleta de Tailwind, ni hex, ni valores entre corchetes;
   - el foco, con las utilidades `focus-ring-*`.
 - **Solo con nombres del prop map,** igual que en el contrato.
@@ -139,22 +139,22 @@ Añade el componente y sus tipos a `src/components/index.ts`.
 
 ### 9. Llévalo a Figma
 
-- Usa la skill `components-to-figma` con el componente. Escribe `figma/components.json` y la columna Figma de `docs/componentes.md`.
+- Usa la skill `components-to-figma` con el componente. Escribe `figma/components.json`, con el enlace a su página en `url`.
 - **Si en esta sesión no hay ningún conector de Figma,** por ejemplo en una sesión en la nube:
-  - deja la columna Figma en «—» y dilo en la PR;
+  - dilo en la PR: `npm run checks` lo dará en ❌ en la columna Figma hasta que se pase;
   - da el mensaje para pasarlo después desde un ordenador con figma-cli.
 
-### 10. Pon al día docs/componentes.md
+### 10. Pasa npm run checks
 
-- Añade la fila del componente, con todas sus columnas: Storybook, Solo tokens, Teclado, Nombre accesible, Accesibilidad, Contrato, Tests y Figma, con los enlaces.
-- Si el componente añade una clase de colocación nueva, apúntala en la lista de las clases de colocación.
+- Ejecuta `npm run checks`. Pasa los cinco checks de las reglas críticas, calcula el estado del componente (draft, beta o stable, según el ADR-004) y escribe `docs/componentes.md`, `docs/relaciones.json` y `metrics/metrics.json`. Ninguno se edita a mano: si el estado no es el que esperabas, arregla el componente.
+- Si el componente usa una clase de colocación nueva, añádela a `scripts/checks/colocacion.json` con su motivo, y dilo en la PR para que la revise una persona.
 
 ### Antes de terminar
 
 - Pasa todo lo de «Antes de terminar» de AGENTS.md:
   - `npm run tokens -- --check` y `npm run figma-map -- --check`;
   - `npm run build`, `npm test` y `npm run lint`;
-  - `npm run build-storybook`.
+  - `npm run build-storybook` y `npm run checks`.
 - Pon al día la PR con lo que se ha hecho desde la vista previa.
 
 ## Resultado
@@ -164,7 +164,7 @@ Añade el componente y sus tipos a `src/components/index.ts`.
 - los tokens nuevos aprobados, si los hay, con `src/styles/` y `docs/tokens.md` regenerados y `docs/contraste.md` al día;
 - `src/components/<Componente>.tsx`, `.stories.tsx` y `.test.tsx`;
 - su exportación en `src/components/index.ts`;
-- `docs/figma-map.md`, `figma/components.json` y `docs/componentes.md` al día;
+- `docs/figma-map.md` y `figma/components.json` al día, y `docs/componentes.md`, `docs/relaciones.json` y `metrics/metrics.json` generados con `npm run checks`;
 - en la descripción:
   - la captura de la vista previa;
   - el informe de `ds-a11y-checker`;
@@ -184,5 +184,5 @@ Antes de terminar, comprueba:
 - [ ] Está exportado, con sus tipos, en `src/components/index.ts`, y se importa siempre con `@/components`.
 - [ ] `ds-a11y-checker` pasa sin fallos, y su informe está en la PR.
 - [ ] Está en Figma con `components-to-figma`, o la PR dice que falta y cómo hacerlo.
-- [ ] `docs/componentes.md` tiene su fila completa.
+- [ ] `npm run checks` pasa, y `docs/componentes.md` tiene la fila del componente con su estado.
 - [ ] Pasan las comprobaciones de «Antes de terminar» de AGENTS.md.
