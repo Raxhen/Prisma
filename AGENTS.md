@@ -41,7 +41,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - Usa **solo componentes de Prisma**: nada copiado ni inventado en la pantalla.
 - Usa **solo tokens y nombres del prop map** (las reglas críticas).
 - Cumple las **cuatro reglas** de `docs/accesibilidad.md`.
-- Pasan `npm run tokens -- --check`, `npm run figma-map -- --check`, `npm run build` y `npm test`, y también `npm run lint` y `npm run build-storybook`.
+- Pasan `npm run tokens -- --check`, `npm run figma-map -- --check`, `npm run build` y `npm test`, y también `npm run lint`, `npm run build-storybook` y `npm run checks`, que comprueba las cinco reglas críticas.
 
 ## Permisos
 
@@ -66,14 +66,14 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `contracts/`: un contrato por componente, y el esquema que tienen que cumplir.
 - `tokens/tokens.json`: todos los tokens; `tokens/README.md`: cómo se crea, se nombra y se usa un token; `tokens/contrast-pairs.json`: qué parejas de color y fondo se comprueban.
 - `figma/variables.json`: lo que la skill `tokens-to-figma` ha pasado a Figma, con la fecha y el commit (generado); `figma/reglas.json`: cómo pasa cada prop a una propiedad de Figma; `figma/components.json`: los componentes que la skill `components-to-figma` ha pasado a Figma (generado).
-- `scripts/`: lo que ejecutan `npm run tokens`, `npm run contrast` y `npm run figma-map`.
+- `scripts/`: lo que ejecutan `npm run tokens`, `npm run contrast`, `npm run figma-map` y `npm run checks`; sus cinco checks están en `scripts/checks/`, con las clases de colocación permitidas en `colocacion.json`.
 - `docs/adr/`: las decisiones (ADR).
 - `docs/prop-map.md`: los nombres de las props y de los valores de `variant`.
 - `docs/accesibilidad.md`: las cuatro reglas de accesibilidad.
-- `docs/componentes.md`: el estado de cada componente.
-- `docs/tokens.md`, `docs/contraste.md` y `docs/figma-map.md`: cada token con su variable CSS y su clase, el contraste de cada pareja y la propiedad de Figma de cada prop (generados).
+- `docs/componentes.md`: el estado de cada componente, y `metrics/metrics.json`, su histórico por fecha (generados por `npm run checks`).
+- `docs/tokens.md`, `docs/contraste.md`, `docs/figma-map.md` y `docs/relaciones.json`: cada token con su variable CSS y su clase, el contraste de cada pareja, la propiedad de Figma de cada prop, y qué componentes usa cada uno, quién lo usa y qué tokens usa (generados).
 - `docs/audit.md`: la auditoría de antes de las reglas, de donde salen los errores típicos.
-- `.github/workflows/`: publica Storybook en GitHub Pages al fusionar en `main`.
+- `.github/workflows/`: publica Storybook en GitHub Pages al fusionar en `main` (`storybook.yml`) y pasa las comprobaciones en cada PR (`checks.yml`).
 - `vite.config.ts`: la configuración de Vite, del alias `@` y de los tests.
 - `evals/`: los encargos de prueba y sus resultados, para medir cuántas veces acierta Claude con Prisma. **Solo se lee para corregir un intento, nunca al construir.**
 - `.claude/skills/`: las skills, instrucciones paso a paso para tareas que se repiten (como `tokens-to-figma`, que pasa los tokens a Figma).
@@ -86,7 +86,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `npm test`: ejecuta los tests de lógica.
 - `npm run storybook`: arranca Storybook en http://localhost:6006; `npm run build-storybook` lo compila.
 - `npm run tokens`: genera el CSS y `docs/tokens.md` desde `tokens.json`. Con `-- --check`, solo comprueba que están al día.
-- `npm run contrast`: comprueba el contraste y escribe `docs/contraste.md`. `npm run figma-map` escribe `docs/figma-map.md` (con `-- --check`, solo comprueba).
+- `npm run contrast`: comprueba el contraste y escribe `docs/contraste.md`. `npm run figma-map` escribe `docs/figma-map.md` (con `-- --check`, solo comprueba). `npm run checks` pasa los cinco checks de las reglas críticas, calcula el estado de cada componente (ADR-004) y escribe `docs/componentes.md`, `docs/relaciones.json` y `metrics/metrics.json`. Con `-- --check`, no escribe y falla si no están al día.
 
 ## Errores típicos
 
@@ -101,7 +101,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 
 ## Mantenimiento
 
-- Cuando crees o cambies algo, actualiza en la misma PR su propio archivo: el contrato, los tokens, `docs/componentes.md`, la skill o el ADR.
+- Cuando crees o cambies algo, actualiza en la misma PR su propio archivo: el contrato, los tokens, la skill o el ADR. `docs/componentes.md` no se edita a mano: se pone al día con `npm run checks`.
 - En AGENTS.md solo se añade una línea en «Dónde está cada cosa» si hay un archivo nuevo, y una fila en «Decisiones» si hay un ADR nuevo. Nunca se copia aquí lo que ya está en otro archivo.
 
 ## Decisiones

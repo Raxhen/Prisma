@@ -178,7 +178,7 @@ La misma forma sirve para cualquier componente.
 
    `properties` va en el orden del mapa y dice cómo han quedado en Figma: nombre, tipo, valores y valor por defecto.
 4. **Si has tenido que pasar `tokens-to-figma`,** incluye `figma/variables.json` actualizado.
-5. **Pon la columna Figma de `docs/componentes.md`** en ✅, con un enlace a su página de Figma.
+5. **Guarda el enlace a su página de Figma** en `url`, en su entrada de `figma/components.json`, y ejecuta `npm run checks`. Ese comando escribe la columna Figma de `docs/componentes.md`, con el enlace: ✅ si sus propiedades son las de `docs/figma-map.md` y su `commit` es el último que cambió su código, su contrato o su historia (ADR-004). `docs/componentes.md` no se edita a mano.
 6. **Propón el resultado en una rama y una PR,** como cualquier cambio (AGENTS.md).
 
 ### Si algo no está resuelto
@@ -192,7 +192,7 @@ La misma forma sirve para cualquier componente.
 - **En el repositorio:**
   - `figma/components.json`, con la clave del componente, su archivo de código y sus propiedades tal como han quedado en Figma (nombre, tipo, valores, valor por defecto y orden);
   - `figma/variables.json`, si ha cambiado;
-  - la columna Figma de `docs/componentes.md`.
+  - `docs/componentes.md` y `metrics/metrics.json`, puestos al día con `npm run checks`.
 
 ## Checklist
 
@@ -210,4 +210,4 @@ Antes de terminar, comprueba:
 - [ ] Las filas y las columnas están agrupadas por niveles, y cada grupo tiene su corchete y su etiqueta lila.
 - [ ] No hay ningún nombre de propiedad suelto: las etiquetas llevan solo el valor, salvo las de `false` y `true`, que llevan «nombre: valor».
 - [ ] Hay una línea discontinua lila entre cada casilla.
-- [ ] `figma/components.json` tiene el componente con su clave y sus propiedades, y `docs/componentes.md`, su columna Figma.
+- [ ] `figma/components.json` tiene el componente con su clave, su `url` y sus propiedades, y `npm run checks` lo da en ✅ en la columna Figma de `docs/componentes.md`.

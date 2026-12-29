@@ -1,0 +1,333 @@
+{
+  "$description": "Histórico de npm run checks (scripts/checks.mjs), una entrada por fecha: si pasa cada check, el estado de cada componente y lo que cumple de cada criterio del ADR-004. Si se ejecuta varias veces el mismo día, se queda la última. No se edita a mano.",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "commit": "74d5054ac615ad8fb1f703cb94ccea5d5ed91ef1",
+      "checks": {
+        "raw-values": {
+          "ok": false,
+          "errors": 11
+        },
+        "prop-map": {
+          "ok": true,
+          "errors": 0
+        },
+        "contracts": {
+          "ok": true,
+          "errors": 0
+        },
+        "accesibilidad": {
+          "ok": false,
+          "errors": 1
+        },
+        "drift": {
+          "ok": true,
+          "errors": 0
+        }
+      },
+      "states": {
+        "draft": 6,
+        "beta": 2,
+        "stable": 0,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": {
+          "state": "beta",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": true,
+              "counts": false,
+              "missing": []
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma: falta pasar la skill components-to-figma."
+            ],
+            "url": null
+          }
+        },
+        "Button": {
+          "state": "draft",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "El eval 02-perfil lo usa y tiene 0 de 5 intentos de main revisados."
+              ],
+              "counts": true,
+              "evals": [
+                "02-perfil",
+                "03-cancelar-cita"
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": [],
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=4-2"
+          }
+        },
+        "Card": {
+          "state": "draft",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "El eval 01-recordatorios lo usa y tiene 0 de 5 intentos de main revisados.",
+                "El eval 02-perfil lo usa y tiene 0 de 5 intentos de main revisados."
+              ],
+              "counts": true,
+              "evals": [
+                "01-recordatorios",
+                "02-perfil"
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma: falta pasar la skill components-to-figma."
+            ],
+            "url": null
+          }
+        },
+        "Dialog": {
+          "state": "draft",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "El eval 04-conocer-el-ds lo usa y tiene 0 de 5 intentos de main revisados."
+              ],
+              "counts": true,
+              "evals": [
+                "03-cancelar-cita",
+                "04-conocer-el-ds"
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma: falta pasar la skill components-to-figma."
+            ],
+            "url": null
+          }
+        },
+        "Input": {
+          "state": "draft",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "El eval 02-perfil lo usa y tiene 0 de 5 intentos de main revisados."
+              ],
+              "counts": true,
+              "evals": [
+                "02-perfil"
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma: falta pasar la skill components-to-figma."
+            ],
+            "url": null
+          }
+        },
+        "Switch": {
+          "state": "draft",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "El eval 01-recordatorios lo usa y tiene 0 de 5 intentos de main revisados."
+              ],
+              "counts": true,
+              "evals": [
+                "01-recordatorios"
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": [],
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=6-881"
+          }
+        },
+        "Textarea": {
+          "state": "beta",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": true,
+              "counts": false,
+              "missing": []
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma: falta pasar la skill components-to-figma."
+            ],
+            "url": null
+          }
+        },
+        "Toast": {
+          "state": "draft",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "El eval 04-conocer-el-ds lo usa y tiene 0 de 5 intentos de main revisados."
+              ],
+              "counts": true,
+              "evals": [
+                "04-conocer-el-ds"
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma: falta pasar la skill components-to-figma."
+            ],
+            "url": null
+          }
+        }
+      }
+    }
+  ]
+}

@@ -135,7 +135,7 @@ Revisado: historia Teclado (claro y oscuro), orden de Tab, Esc cierra, 44 × 44 
 - **Cada arreglo lleva su prueba:**
   - si es de teclado o de foco, en la historia **Teclado**;
   - si es de lógica, como que una prop ponga un `aria-label`, en el test del componente (`<Componente>.test.tsx`).
-- **Pon al día los archivos del componente:** `docs/componentes.md` y, si hace falta, el estado de `docs/accesibilidad.md`.
+- **Pon al día los archivos del componente:** ejecuta `npm run checks`, que comprueba la accesibilidad de cada historia y escribe `docs/componentes.md` (no se edita a mano), y, si hace falta, pon al día el estado de `docs/accesibilidad.md`.
 - **Lo que necesita a una persona** (un token, un contrato o un nombre nuevo del prop map) no se arregla: se propone en el informe con **⚠**, y se pregunta antes de seguir.
 
 ### 5. Vuelve a comprobar

@@ -1,0 +1,127 @@
+{
+  "$description": "Clases de Tailwind que no salen de un token y que se pueden usar igualmente, porque no ponen ningún valor visual: solo colocan las cosas (flex, ancho, posición) o cambian un comportamiento (cursor, transición, que no se pueda seleccionar). Las usan los componentes de src/components/ y, en las pantallas, el className de un componente de Prisma. Lo lee scripts/checks/raw-values.mjs, y docs/componentes.md (generado) enseña la lista. Una clase nueva se añade aquí en la misma PR que la usa, con su motivo, y la revisa una persona.",
+  "patterns": [
+    {
+      "pattern": "^(flex|inline-flex|grid|inline-grid|block|inline-block|inline|hidden|contents)$",
+      "why": "Cómo se reparte el contenido."
+    },
+    {
+      "pattern": "^flex-(1|auto|none|initial|col|row|col-reverse|row-reverse|wrap|nowrap)$",
+      "why": "Cómo crece y en qué dirección va un contenedor flex."
+    },
+    {
+      "pattern": "^(items|justify|self|content|place-items|place-content|place-self)-(start|end|center|stretch|baseline|between|around|evenly|normal)$",
+      "why": "Cómo se alinea el contenido."
+    },
+    {
+      "pattern": "^(shrink|grow)(-0)?$",
+      "why": "Si un elemento se encoge o crece dentro de un contenedor flex."
+    },
+    {
+      "pattern": "^(w|h|min-w|min-h|max-w|max-h)-(full|auto|fit|min|max|screen|dvh|0)$",
+      "why": "Anchos y altos relativos al contenedor o a la pantalla, sin un valor fijo."
+    },
+    {
+      "pattern": "^(w|min-w|max-w)-(3xs|2xs|xs|sm|md|lg|xl|2xl|3xl|4xl|5xl|6xl|7xl|prose)$",
+      "why": "Anchos de la escala de contenedores de Tailwind, como el ancho del diálogo (w-lg) o el máximo del aviso (max-w-sm). Prisma no tiene tokens de ancho."
+    },
+    {
+      "pattern": "^(relative|absolute|fixed|sticky|static)$",
+      "why": "Cómo se posiciona un elemento."
+    },
+    {
+      "pattern": "^inset-0$",
+      "why": "Un elemento posicionado que ocupa todo su contenedor."
+    },
+    {
+      "pattern": "^(order-first|order-last|order-none)$",
+      "why": "El orden de un elemento dentro de su contenedor."
+    },
+    {
+      "pattern": "^(overflow|overflow-x|overflow-y)-(auto|hidden|visible|clip)$",
+      "why": "Qué pasa con el contenido que no cabe."
+    },
+    {
+      "pattern": "^sr-only$",
+      "why": "Texto que solo lee el lector de pantalla."
+    }
+  ],
+  "classes": [
+    {
+      "class": "basis-24",
+      "why": "El ancho mínimo del encabezado de CardHeader antes de que su etiqueta baje de línea."
+    },
+    {
+      "class": "h-lh",
+      "why": "La caja del icono de un botón sin texto, que mide una línea de texto."
+    },
+    {
+      "class": "aspect-square",
+      "why": "Un botón sin texto es tan ancho como alto."
+    },
+    {
+      "class": "resize-y",
+      "why": "El área de texto solo crece hacia abajo."
+    },
+    {
+      "class": "appearance-none",
+      "why": "Quita el aspecto de casilla del navegador (Switch)."
+    },
+    {
+      "class": "group",
+      "why": "El interruptor cambia al pasar por el texto (Switch)."
+    },
+    {
+      "class": "peer",
+      "why": "El círculo sigue al interruptor (Switch)."
+    },
+    {
+      "class": "pointer-events-none",
+      "why": "Un icono o un círculo que no recibe el clic: el clic va al campo o al interruptor."
+    },
+    {
+      "class": "cursor-not-allowed",
+      "why": "El cursor de un elemento desactivado."
+    },
+    {
+      "class": "transition-colors",
+      "why": "El color cambia con una transición, sin un valor propio."
+    },
+    {
+      "class": "transition-transform",
+      "why": "El círculo del interruptor se mueve con una transición."
+    },
+    {
+      "class": "outline-none",
+      "why": "Quita el contorno del navegador en un campo que pinta su propio anillo de foco en el contenedor."
+    },
+    {
+      "class": "bg-transparent",
+      "why": "Sin fondo: el fondo lo pone el contenedor."
+    },
+    {
+      "class": "border-transparent",
+      "why": "Un borde invisible que mantiene el mismo alto en todas las variantes de Button."
+    },
+    {
+      "class": "text-center",
+      "why": "El texto de un botón va centrado."
+    },
+    {
+      "class": "whitespace-nowrap",
+      "why": "Una etiqueta no parte su texto en líneas (Badge)."
+    },
+    {
+      "class": "wrap-anywhere",
+      "why": "Una palabra muy larga se parte para no salirse de la tarjeta (Card)."
+    },
+    {
+      "class": "hyphens-auto",
+      "why": "Las palabras largas se parten con guion (Card)."
+    },
+    {
+      "class": "min-w-0",
+      "why": "Deja que un elemento flex se encoja y su texto se parta."
+    }
+  ]
+}
