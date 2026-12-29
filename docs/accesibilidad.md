@@ -92,7 +92,7 @@ En el código, el anillo doble se pone con una sola clase, `focus-ring-*`, que s
 - [ ] Enter y Espacio pulsan botones; Esc cierra lo que se haya abierto.
 - [ ] En cada elemento con foco se ve el anillo doble (`focus-ring-*`), en modo claro y oscuro.
 - [ ] El componente tiene una historia **Teclado** en Storybook, y pasa.
-- [ ] Nada que se pulse mide menos de 44 × 44 px.
+- [ ] Nada que se pulse mide menos de 44 × 44 px, contando su etiqueta si al pulsarla también se activa. El check `accesibilidad` de `npm run checks` lo mide en cada historia.
 - [ ] Para pulsar se usan `<button>`, `<a>` o los componentes de Prisma, nunca un `<div>` con `onClick`.
 
 > **Estado en Prisma:** Button e Input tienen el anillo doble. Cada componente tiene en Storybook una historia **Teclado** que lo recorre con Tab y comprueba que se ve el foco.

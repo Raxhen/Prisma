@@ -9,6 +9,10 @@
 //   cada atributo (<Button kind="…">) y cada valor de variant (<Button variant="danger">).
 // type, name y title no cuentan: son atributos de HTML (docs/prop-map.md, sección 3).
 //
+// Además (ADR-001, P5, y ADR-002): cada prop de cada contrato está en el mapa, en la columna
+// «Correcto» del vocabulario (sección 1) o en sus atributos de HTML (sección 3, con aria-* y
+// data-*). Un nombre nuevo se añade al mapa en la misma PR que lo usa, y lo aprueba una persona.
+//
 // Uso: node scripts/checks/prop-map.mjs
 
 import {
@@ -17,6 +21,18 @@ import {
 } from './lib.mjs'
 
 const HTML_ATTRIBUTES = new Set(['type', 'name', 'title'])
+
+/** Los nombres que el mapa permite: la columna «Correcto» del vocabulario y los atributos de HTML. */
+function allowed(md) {
+  const section = (heading) => md.split(/^## /m).find((s) => s.startsWith(heading)) ?? ''
+  const out = new Set()
+  for (const row of section('1. Vocabulario').matchAll(/^\| `([^`]+)` \|/gm)) out.add(row[1])
+  for (const row of section('3. Excepciones').matchAll(/^\| ([^|]+) \|/gm)) {
+    for (const m of row[1].matchAll(/`([^`]+)`/g)) out.add(m[1])
+  }
+  return out
+}
+const isWildcardAttribute = (name) => /^(aria|data)-/.test(name)
 
 /** Las tablas «Correcto | Prohibido» de una sección de docs/prop-map.md: prohibido → correcto. */
 function forbidden(md, heading) {
@@ -36,11 +52,13 @@ export async function run() {
   const variants = forbidden(md, '2. Valores de `variant`')
   const errors = []
   const byFile = new Map(contracts().map((c) => [c.file, c]))
+  const known = allowed(md)
 
   // 1. Contratos.
   for (const c of contracts()) {
     for (const p of c.props) {
       if (props.has(p.name)) errors.push(fallo(c.contractFile, null, `La prop «${p.name}» está prohibida: se llama «${props.get(p.name)}».`, c.name))
+      else if (!known.has(p.name) && !isWildcardAttribute(p.name)) errors.push(fallo(c.contractFile, null, `La prop «${p.name}» no está en docs/prop-map.md. Un nombre nuevo se añade al mapa en la misma PR, y lo aprueba una persona (ADR-002).`, c.name))
       if (p.name === 'variant') {
         for (const v of literalValues(p.type) ?? []) {
           if (variants.has(v)) errors.push(fallo(c.contractFile, null, `El valor de variant «${v}» está prohibido: se llama «${variants.get(v)}».`, c.name))
@@ -79,7 +97,7 @@ export async function run() {
     id: 'prop-map',
     ok: errors.length === 0,
     errors,
-    summary: `${props.size} nombres de prop y ${variants.size} valores de variant prohibidos, buscados en contratos, componentes y pantallas.`,
+    summary: `${props.size} nombres de prop y ${variants.size} valores de variant prohibidos, buscados en contratos, componentes y pantallas; ${known.size} nombres permitidos, comprobados en los contratos.`,
   }
 }
 

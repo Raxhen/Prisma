@@ -64,8 +64,8 @@ Están en el [ADR-004](adr/004-estado-de-componentes.md). Así los comprueba `np
 
 1. **Contrato:** el check `contracts` no tiene fallos del componente. Su contrato cumple `contracts/contract.schema.json`, sus props propias están en el código y al revés, con los mismos valores fijos y por defecto, sus tokens existen, está exportado en `src/components/index.ts` y tiene su test.
 2. **Historias y test:** cada valor de `variant` y `size` del contrato y cada estado de `states` sale en su archivo de historias, y tiene su historia **Teclado**, que enseña el foco. Los estados `hover`, `active`, `placeholder-shown` y `visited` los pone el navegador al usar el componente y no se pueden fijar en una historia, así que no se comprueban. Su test de lógica existe y pasa con Vitest.
-3. **Solo tokens:** el check `raw-values` no tiene fallos del componente: cada clase sale de un token de componente o es de colocación (la lista de abajo).
-4. **Accesibilidad:** `npm run contrast` no tiene parejas que fallen, y el check `accesibilidad` no tiene fallos del componente: todas sus historias pasan su prueba y el complemento de accesibilidad, en modo claro y oscuro, y tiene su historia **Teclado**.
+3. **Solo tokens:** el check `raw-values` no tiene fallos del componente: cada clase sale de un token de componente o es de colocación (la lista de abajo), y ninguna empieza por `dark:`.
+4. **Accesibilidad:** `npm run contrast` no tiene parejas que fallen, y el check `accesibilidad` no tiene fallos del componente: todas sus historias pasan su prueba y el complemento de accesibilidad, en modo claro y oscuro, cada botón, campo, enlace e interruptor de sus historias mide al menos 44 × 44 px, contando su etiqueta, y tiene su historia **Teclado**.
 5. **Evals:** cada eval que enlaza a su contrato tiene revisados los 5 intentos de `main` (`runsPerPrompt`), y aciertan todos. Un eval que todavía no se ha pasado no acierta.
 - **Figma:** está en `figma/components.json`, el check `drift` no tiene fallos del componente (sus propiedades son las de `docs/figma-map.md`), y su `commit` es el último que cambió su código, su contrato o su historia.
 
@@ -73,15 +73,15 @@ Están en el [ADR-004](adr/004-estado-de-componentes.md). Así los comprueba `np
 
 | Check | Resultado |
 |---|---|
-| `raw-values` | ✅ pasa |
-| `prop-map` | ✅ pasa |
+| `raw-values` | ❌ 39 fallo(s) |
+| `prop-map` | ❌ 5 fallo(s) |
 | `contracts` | ✅ pasa |
 | `accesibilidad` | ✅ pasa |
 | `drift` | ✅ pasa |
 
 ## Clases de colocación
 
-Las clases de Tailwind que no salen de un token y que se pueden usar igualmente, porque no ponen ningún valor visual. Están en `scripts/checks/colocacion.json`: una clase nueva se añade allí, con su motivo, en la misma PR que la usa.
+Las clases de Tailwind que no salen de un token y que se pueden usar igualmente, porque no ponen ningún valor visual. Las usan los componentes y, en las pantallas, cualquier elemento: una pantalla solo puede llevar estas clases y las de espaciado de los tokens. Están en `scripts/checks/colocacion.json`: una clase nueva se añade allí, con su motivo, en la misma PR que la usa.
 
 | Clases | Para qué |
 |---|---|
@@ -91,6 +91,8 @@ Las clases de Tailwind que no salen de un token y que se pueden usar igualmente,
 | `^(shrink\|grow)(-0)?$` | Si un elemento se encoge o crece dentro de un contenedor flex. |
 | `^(w\|h\|min-w\|min-h\|max-w\|max-h)-(full\|auto\|fit\|min\|max\|screen\|dvh\|0)$` | Anchos y altos relativos al contenedor o a la pantalla, sin un valor fijo. |
 | `^(w\|min-w\|max-w)-(3xs\|2xs\|xs\|sm\|md\|lg\|xl\|2xl\|3xl\|4xl\|5xl\|6xl\|7xl\|prose)$` | Anchos de la escala de contenedores de Tailwind, como el ancho del diálogo (w-lg) o el máximo del aviso (max-w-sm). Prisma no tiene tokens de ancho. |
+| `^(w\|h\|min-w\|max-w\|basis)-\d+/\d+$` | Una fracción del contenedor, como max-w-4/5 para que una burbuja no ocupe todo el ancho. No es un valor fijo. |
+| `^(m\|mx\|my\|ms\|me\|mt\|mb\|ml\|mr)-auto$` | Un margen automático, para centrar un elemento o empujarlo a un lado. |
 | `^(relative\|absolute\|fixed\|sticky\|static)$` | Cómo se posiciona un elemento. |
 | `^inset-0$` | Un elemento posicionado que ocupa todo su contenedor. |
 | `^(order-first\|order-last\|order-none)$` | El orden de un elemento dentro de su contenedor. |
@@ -115,3 +117,4 @@ Las clases de Tailwind que no salen de un token y que se pueden usar igualmente,
 | `wrap-anywhere` | Una palabra muy larga se parte para no salirse de la tarjeta (Card). |
 | `hyphens-auto` | Las palabras largas se parten con guion (Card). |
 | `min-w-0` | Deja que un elemento flex se encoja y su texto se parta. |
+| `whitespace-pre-wrap` | Respeta los saltos de línea de un texto que escribe la persona, como un mensaje. |

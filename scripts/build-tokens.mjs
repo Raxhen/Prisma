@@ -8,6 +8,9 @@
 //   npm run tokens               escribe los tres archivos.
 //   npm run tokens -- --check    solo comprueba que están al día; no escribe nada.
 //
+// Falla si dos tokens crean la misma clase o si un token semántico de color no tiene valor
+// del modo oscuro (ADR-001, P4).
+//
 // No edites a mano los archivos generados: cambia tokens/tokens.json y vuelve a ejecutar
 // este script.
 
@@ -243,6 +246,17 @@ function checkCollisions() {
   }
 }
 checkCollisions()
+
+// ADR-001, P4: cada token semántico de color tiene su valor del modo oscuro. Los de
+// componente apuntan a un semántico, y los primitivos no cambian con el modo.
+function checkDarkModes() {
+  const missing = all
+    .filter(({ path, type, token }) => path[0] === 'semantic' && type === 'color' && !token.$extensions?.['prisma.modes']?.dark)
+    .map(({ path }) => path.join('.'))
+  if (missing.length)
+    throw new Error(`Estos tokens de color no tienen valor del modo oscuro ($extensions["prisma.modes"].dark), y todo tiene que funcionar en los dos modos (ADR-001, P4):\n  ${missing.join('\n  ')}`)
+}
+checkDarkModes()
 
 // ---------------------------------------------------------------- theme.css
 
