@@ -73,10 +73,10 @@ Están en el [ADR-004](adr/004-estado-de-componentes.md). Así los comprueba `np
 
 | Check | Resultado |
 |---|---|
-| `raw-values` | ❌ 11 fallo(s) |
+| `raw-values` | ✅ pasa |
 | `prop-map` | ✅ pasa |
 | `contracts` | ✅ pasa |
-| `accesibilidad` | ❌ 1 fallo(s) |
+| `accesibilidad` | ❌ 4 fallo(s) |
 | `drift` | ✅ pasa |
 
 ## Clases de colocación
