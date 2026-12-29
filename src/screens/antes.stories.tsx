@@ -3,8 +3,8 @@ import { expect, userEvent, within } from 'storybook/test'
 import { expectFocusRing } from '../stories/teclado'
 import Antes from './antes'
 
-// La pantalla del asistente, tal como se hizo antes de las reglas (docs/audit.md, sección 5).
-// Sus historias dejan que npm run checks pruebe su teclado y su accesibilidad, como las de
+// La pantalla del asistente, que se hizo antes de las reglas (docs/audit.md, sección 5, la
+// revisa tal como estaba en el commit 7807f1e). Sus historias dejan que npm run checks pruebe su teclado y su accesibilidad, como las de
 // los componentes.
 const meta = {
   title: 'Pantallas/Asistente (antes)',
@@ -36,7 +36,8 @@ export const Teclado: Story = {
     for (const parada of paradas) {
       await userEvent.tab()
       await expect(parada).toHaveFocus()
-      await expectFocusRing(parada)
+      // En el campo del mensaje, el anillo se pinta en la caja que lo envuelve (como en Input).
+      await expectFocusRing(parada.tagName === 'INPUT' ? parada.parentElement! : parada)
     }
     await expect(canvas.getByRole('button', { name: 'Enviar' })).toBeDisabled()
   },

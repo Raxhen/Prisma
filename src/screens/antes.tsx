@@ -37,18 +37,18 @@ function now() {
 
 function EmptyState({ onPick }: { onPick: (text: string) => void }) {
   return (
-    <div className="flex flex-1 items-center justify-center p-6">
+    <div className="flex flex-1 items-center justify-center p-space-xl">
       <Card variant="filled" className="w-full max-w-md text-center">
-        <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-white text-teal-800">
-          <IconSparkles className="size-7" aria-hidden="true" />
+        <span className="mx-auto flex size-icon-size-container items-center justify-center rounded-radius-xl bg-background-neutral text-text-primary">
+          <IconSparkles className="size-icon-size-lg" aria-hidden="true" />
         </span>
-        <h2 className="mt-4 text-xl font-semibold text-gray-900">
+        <h2 className="mt-space-lg text-title text-text-neutral-strong">
           ¿En qué te ayudo hoy?
         </h2>
-        <p className="mt-1 text-sm text-gray-600">
+        <p className="mt-space-xs text-body text-text-neutral-subtle">
           Cuéntame cómo te sientes o pregúntame por tus citas y tu medicación.
         </p>
-        <div className="mt-6 flex flex-col gap-2">
+        <div className="mt-space-xl flex flex-col gap-space-sm">
           {suggestions.map((s) => (
             <Button key={s} variant="secondary" onClick={() => onPick(s)}>
               {s}
@@ -65,16 +65,16 @@ function MessageBubble({ message }: { message: Message }) {
   return (
     <li className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
       <div
-        className={`max-w-[80%] rounded-2xl px-4 py-3 ${
+        className={`max-w-4/5 rounded-radius-xl px-space-lg py-space-md ${
           mine
-            ? 'rounded-br-sm bg-emerald-700 text-white'
-            : 'rounded-bl-sm border border-gray-200 bg-white text-gray-900'
+            ? 'rounded-br-radius-sm bg-background-primary text-text-primary-inverse'
+            : 'rounded-bl-radius-sm border border-border-neutral bg-background-neutral text-text-neutral-strong'
         }`}
       >
         <p className="sr-only">{mine ? 'Tú dijiste:' : 'El asistente dijo:'}</p>
         <p className="wrap-anywhere whitespace-pre-wrap">{message.text}</p>
         <p
-          className={`mt-1 text-xs ${mine ? 'text-emerald-50' : 'text-gray-500'}`}
+          className={`mt-space-xs text-caption ${mine ? 'text-text-primary-inverse' : 'text-text-neutral-subtle'}`}
         >
           {message.time}
         </p>
@@ -127,13 +127,13 @@ export default function Antes() {
   return (
     <div className="mx-auto flex h-full max-w-3xl flex-col">
       {/* Cabecera escrita a mano: CardHeader siempre usa un h3 y la pantalla necesita un h1. */}
-      <header className="flex shrink-0 flex-wrap items-center gap-3 border-b border-gray-200 px-4 py-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-800">
-          <IconMessageChatbot className="size-5" aria-hidden="true" />
+      <header className="flex shrink-0 flex-wrap items-center gap-space-md border-b border-border-neutral px-space-lg py-space-md">
+        <span className="flex size-icon-size-container shrink-0 items-center justify-center rounded-radius-lg bg-background-primary-subtle text-text-primary">
+          <IconMessageChatbot className="size-icon-size-md" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1 basis-32">
-          <h1 className="text-lg font-semibold text-gray-900">Asistente</h1>
-          <p className="text-sm text-gray-600">Habla sobre cómo te sientes</p>
+          <h1 className="text-heading text-text-neutral-strong">Asistente</h1>
+          <p className="text-body text-text-neutral-subtle">Habla sobre cómo te sientes</p>
         </div>
         {messages.length > 0 ? (
           <Button
@@ -157,18 +157,18 @@ export default function Antes() {
         aria-live="polite"
         aria-label="Historial de mensajes"
         tabIndex={0}
-        className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-600"
+        className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-background-neutral-subtle focus-visible:focus-ring-primary"
       >
         {messages.length === 0 ? (
           <EmptyState onPick={send} />
         ) : (
-          <ol className="flex flex-col gap-3 p-4">
+          <ol className="flex flex-col gap-space-md p-space-lg">
             {messages.map((m) => (
               <MessageBubble key={m.id} message={m} />
             ))}
             {thinking && (
               <li className="flex justify-start">
-                <p className="rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-500">
+                <p className="rounded-radius-xl border border-border-neutral bg-background-neutral px-space-lg py-space-md text-body text-text-neutral-subtle">
                   El asistente está escribiendo…
                 </p>
               </li>
@@ -180,7 +180,7 @@ export default function Antes() {
 
       <form
         onSubmit={handleSubmit}
-        className="flex shrink-0 items-end gap-2 border-t border-gray-200 bg-white p-4"
+        className="flex shrink-0 items-end gap-space-sm border-t border-border-neutral bg-background-neutral p-space-lg"
       >
         <Input
           label="Mensaje"

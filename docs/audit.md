@@ -231,6 +231,8 @@ Son nombres o comportamientos que alguien (una persona o un agente de IA) usarí
 
 Revisado: `src/screens/antes.tsx` en `main`, en el commit `7807f1e`.
 
+> Después se le quitaron los colores, tamaños y márgenes escritos a mano, y el anillo de foco hecho a mano, para que pase `npm run checks`. Para ver la pantalla tal como se revisó aquí: `git show 7807f1e:src/screens/antes.tsx`.
+
 Esta pantalla (la del asistente, `#/antes`) se hizo con los componentes de Prisma y **sin reglas de diseño** que dijeran cómo usarlos. Esta sección recoge lo que ha salido mal, para compararlo cuando haya reglas.
 
 **Resumen:**

@@ -76,7 +76,7 @@ Están en el [ADR-004](adr/004-estado-de-componentes.md). Así los comprueba `np
 | `raw-values` | ✅ pasa |
 | `prop-map` | ✅ pasa |
 | `contracts` | ✅ pasa |
-| `accesibilidad` | ❌ 4 fallo(s) |
+| `accesibilidad` | ✅ pasa |
 | `drift` | ✅ pasa |
 
 ## Clases de colocación

@@ -3,7 +3,7 @@
   "history": [
     {
       "date": "2026-12-29",
-      "commit": "d28cc7343ba17aee95f0e91a1774c7053c8d25fe",
+      "commit": "ec7fc8a284fdcae20b63df9796780db9ad1b2114",
       "checks": {
         "raw-values": {
           "ok": true,
@@ -18,8 +18,8 @@
           "errors": 0
         },
         "accesibilidad": {
-          "ok": false,
-          "errors": 4
+          "ok": true,
+          "errors": 0
         },
         "drift": {
           "ok": true,
