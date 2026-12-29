@@ -3,11 +3,11 @@
   "history": [
     {
       "date": "2026-12-29",
-      "commit": "74d5054ac615ad8fb1f703cb94ccea5d5ed91ef1",
+      "commit": "ec7fc8a284fdcae20b63df9796780db9ad1b2114",
       "checks": {
         "raw-values": {
-          "ok": false,
-          "errors": 11
+          "ok": true,
+          "errors": 0
         },
         "prop-map": {
           "ok": true,
@@ -18,8 +18,8 @@
           "errors": 0
         },
         "accesibilidad": {
-          "ok": false,
-          "errors": 1
+          "ok": true,
+          "errors": 0
         },
         "drift": {
           "ok": true,
