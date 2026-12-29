@@ -31,6 +31,10 @@ Qué nombre lleva cada prop y cada valor de `variant` en los componentes de Pris
 | `children` | `content`, `text`, `body` | Lo que va dentro del componente, como el texto de un botón o de una etiqueta. |
 | `iconStart` | `iconPosition`, `leftIcon`, `startIcon`, `iconLeft` | Icono **delante** del texto. Se dice *start* y no *left* porque en los idiomas que se escriben de derecha a izquierda va a la derecha. Un componente con un solo icono, como Input, Badge o CardHeader, también lo llama `iconStart`, para que sea el mismo nombre en todos. |
 | `iconEnd` | `iconPosition`, `rightIcon`, `endIcon`, `iconRight` | Icono **detrás** del texto. |
+| `fullWidth` | `block`, `fluid`, `wide`, `stretch` | Booleana. El componente ocupa todo el ancho de su contenedor, como un Button en una pantalla estrecha. |
+| `headingLevel` | `level`, `as`, `headingTag`, `titleLevel` | Nivel del encabezado (`2` a `6`), como el de CardHeader. Elige cómo se organiza el contenido, no el tamaño de la letra (`docs/accesibilidad.md`, regla 4). |
+| `action` | `trailing`, `extra`, `aside` | Hueco a la derecha de un encabezado para una sola pieza, como una etiqueta o un botón, en CardHeader. Para los botones del final de un componente se usa `footer`. |
+| `hint` | `help`, `helpText`, `note` | Texto de ayuda debajo de un campo, que dice qué escribir (Input, Textarea). Para el error se usa `errorMessage`. |
 
 ---
 

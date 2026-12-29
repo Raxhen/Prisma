@@ -74,7 +74,7 @@ Están en el [ADR-004](adr/004-estado-de-componentes.md). Así los comprueba `np
 | Check | Resultado |
 |---|---|
 | `raw-values` | ❌ 39 fallo(s) |
-| `prop-map` | ❌ 5 fallo(s) |
+| `prop-map` | ✅ pasa |
 | `contracts` | ✅ pasa |
 | `accesibilidad` | ✅ pasa |
 | `drift` | ✅ pasa |
