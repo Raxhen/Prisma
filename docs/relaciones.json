@@ -63,6 +63,11 @@
       "uses": [],
       "usedBy": [
         {
+          "file": "src/components/Conversation.tsx",
+          "kind": "componente",
+          "count": 1
+        },
+        {
           "file": "src/components/Dialog.tsx",
           "kind": "componente",
           "count": 1
@@ -75,7 +80,7 @@
         {
           "file": "src/screens/antes.tsx",
           "kind": "pantalla",
-          "count": 3
+          "count": 2
         }
       ],
       "appearances": 5,
@@ -145,14 +150,8 @@
         "CardFooter"
       ],
       "uses": [],
-      "usedBy": [
-        {
-          "file": "src/screens/antes.tsx",
-          "kind": "pantalla",
-          "count": 1
-        }
-      ],
-      "appearances": 1,
+      "usedBy": [],
+      "appearances": 0,
       "tokens": [
         "component.card.background.elevated.default.rest",
         "component.card.background.filled.default.rest",
@@ -182,6 +181,58 @@
         "component.card.spacing.padding.md",
         "component.card.spacing.padding.none",
         "component.card.spacing.padding.sm"
+      ]
+    },
+    "Conversation": {
+      "file": "src/components/Conversation.tsx",
+      "contract": "contracts/conversation.json",
+      "pieces": [
+        "Conversation",
+        "ConversationMessage",
+        "ConversationComposer"
+      ],
+      "uses": [
+        "Button",
+        "Input"
+      ],
+      "usedBy": [
+        {
+          "file": "src/screens/antes.tsx",
+          "kind": "pantalla",
+          "count": 4
+        }
+      ],
+      "appearances": 4,
+      "tokens": [
+        "component.conversation.background.neutral.subtle.rest",
+        "component.conversation.border-width.focus",
+        "component.conversation.composer.background.neutral.default.rest",
+        "component.conversation.composer.border-width.default",
+        "component.conversation.composer.border.neutral.default.rest",
+        "component.conversation.composer.spacing.gap",
+        "component.conversation.composer.spacing.padding",
+        "component.conversation.content.font-size.default",
+        "component.conversation.content.font-weight.default",
+        "component.conversation.content.line-height.default",
+        "component.conversation.focus.neutral.default.rest",
+        "component.conversation.focus.primary.default.rest",
+        "component.conversation.message.background.neutral.default.rest",
+        "component.conversation.message.background.primary.default.rest",
+        "component.conversation.message.border-width.default",
+        "component.conversation.message.border.neutral.default.rest",
+        "component.conversation.message.radius.corner",
+        "component.conversation.message.radius.default",
+        "component.conversation.message.spacing.padding-x",
+        "component.conversation.message.spacing.padding-y",
+        "component.conversation.message.text.neutral.default.rest",
+        "component.conversation.message.text.neutral.subtle.rest",
+        "component.conversation.message.text.primary.inverse.rest",
+        "component.conversation.spacing.gap",
+        "component.conversation.spacing.padding",
+        "component.conversation.timestamp.font-size.default",
+        "component.conversation.timestamp.font-weight.default",
+        "component.conversation.timestamp.line-height.default",
+        "component.conversation.timestamp.spacing.margin-top"
       ]
     },
     "Dialog": {
@@ -216,6 +267,42 @@
         "component.dialog.text.neutral.default.rest"
       ]
     },
+    "EmptyState": {
+      "file": "src/components/EmptyState.tsx",
+      "contract": "contracts/empty-state.json",
+      "pieces": [
+        "EmptyState"
+      ],
+      "uses": [],
+      "usedBy": [
+        {
+          "file": "src/screens/antes.tsx",
+          "kind": "pantalla",
+          "count": 1
+        }
+      ],
+      "appearances": 1,
+      "tokens": [
+        "component.empty-state.description.font-size.default",
+        "component.empty-state.description.font-weight.default",
+        "component.empty-state.description.line-height.default",
+        "component.empty-state.description.text.neutral.default.rest",
+        "component.empty-state.footer.spacing.gap",
+        "component.empty-state.footer.spacing.margin-top",
+        "component.empty-state.heading.font-size.default",
+        "component.empty-state.heading.font-weight.default",
+        "component.empty-state.heading.line-height.default",
+        "component.empty-state.heading.spacing.margin-top",
+        "component.empty-state.heading.text.neutral.default.rest",
+        "component.empty-state.icon-box.background.primary.default.rest",
+        "component.empty-state.icon-box.icon-size.container",
+        "component.empty-state.icon-box.icon-size.default",
+        "component.empty-state.icon-box.icon.primary.default.rest",
+        "component.empty-state.icon-box.radius.default",
+        "component.empty-state.spacing.gap",
+        "component.empty-state.spacing.padding"
+      ]
+    },
     "Input": {
       "file": "src/components/Input.tsx",
       "contract": "contracts/input.json",
@@ -225,8 +312,8 @@
       "uses": [],
       "usedBy": [
         {
-          "file": "src/screens/antes.tsx",
-          "kind": "pantalla",
+          "file": "src/components/Conversation.tsx",
+          "kind": "componente",
           "count": 1
         }
       ],
@@ -273,6 +360,42 @@
         "component.input.spacing.padding-y.sm",
         "component.input.text.neutral.default.disabled",
         "component.input.text.neutral.default.rest"
+      ]
+    },
+    "PageHeader": {
+      "file": "src/components/PageHeader.tsx",
+      "contract": "contracts/page-header.json",
+      "pieces": [
+        "PageHeader"
+      ],
+      "uses": [],
+      "usedBy": [
+        {
+          "file": "src/screens/antes.tsx",
+          "kind": "pantalla",
+          "count": 1
+        }
+      ],
+      "appearances": 1,
+      "tokens": [
+        "component.page-header.border-width.default",
+        "component.page-header.border.neutral.default.rest",
+        "component.page-header.description.font-size.default",
+        "component.page-header.description.font-weight.default",
+        "component.page-header.description.line-height.default",
+        "component.page-header.description.text.neutral.default.rest",
+        "component.page-header.heading.font-size.default",
+        "component.page-header.heading.font-weight.default",
+        "component.page-header.heading.line-height.default",
+        "component.page-header.heading.text.neutral.default.rest",
+        "component.page-header.icon-box.background.primary.default.rest",
+        "component.page-header.icon-box.icon-size.container",
+        "component.page-header.icon-box.icon-size.default",
+        "component.page-header.icon-box.icon.primary.default.rest",
+        "component.page-header.icon-box.radius.default",
+        "component.page-header.spacing.gap",
+        "component.page-header.spacing.padding-x",
+        "component.page-header.spacing.padding-y"
       ]
     },
     "Switch": {

@@ -2,15 +2,18 @@
 
 > **Archivo generado** por `scripts/checks.mjs` (`npm run checks`). No lo edites a mano: el estado de cada componente se calcula con los criterios del [ADR-004](adr/004-estado-de-componentes.md). Si un estado no es el que esperabas, arregla el componente y vuelve a ejecutar `npm run checks`.
 
-8 componentes: 0 stable, 2 beta, 6 draft y 0 deprecated.
+11 componentes: 0 stable, 5 beta, 6 draft y 0 deprecated.
 
 | Componente | Estado | 1 · Contrato | 2 · Historias y test | 3 · Solo tokens | 4 · Accesibilidad | 5 · Evals | Figma |
 |---|---|---|---|---|---|---|---|
 | [Badge](../src/components/Badge.tsx) | **beta** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | ❌ |
 | [Button](../src/components/Button.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=4-2) |
 | [Card](../src/components/Card.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| [Conversation](../src/components/Conversation.tsx) | **beta** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | ❌ |
 | [Dialog](../src/components/Dialog.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| [EmptyState](../src/components/EmptyState.tsx) | **beta** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | ❌ |
 | [Input](../src/components/Input.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| [PageHeader](../src/components/PageHeader.tsx) | **beta** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | ❌ |
 | [Switch](../src/components/Switch.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=6-881) |
 | [Textarea](../src/components/Textarea.tsx) | **beta** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | ❌ |
 | [Toast](../src/components/Toast.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
@@ -35,14 +38,26 @@
 - **5 · Evals:** El eval 02-perfil lo usa y tiene 0 de 5 intentos de main revisados.
 - **Figma:** No está en Figma: falta pasar la skill components-to-figma.
 
+### Conversation
+
+- **Figma:** No está en Figma: falta pasar la skill components-to-figma.
+
 ### Dialog
 
 - **5 · Evals:** El eval 04-conocer-el-ds lo usa y tiene 0 de 5 intentos de main revisados.
 - **Figma:** No está en Figma: falta pasar la skill components-to-figma.
 
+### EmptyState
+
+- **Figma:** No está en Figma: falta pasar la skill components-to-figma.
+
 ### Input
 
 - **5 · Evals:** El eval 02-perfil lo usa y tiene 0 de 5 intentos de main revisados.
+- **Figma:** No está en Figma: falta pasar la skill components-to-figma.
+
+### PageHeader
+
 - **Figma:** No está en Figma: falta pasar la skill components-to-figma.
 
 ### Switch
@@ -73,11 +88,11 @@ Están en el [ADR-004](adr/004-estado-de-componentes.md). Así los comprueba `np
 
 | Check | Resultado |
 |---|---|
-| `raw-values` | ❌ 39 fallo(s) |
+| `raw-values` | ✅ pasa |
 | `prop-map` | ✅ pasa |
 | `contracts` | ✅ pasa |
 | `accesibilidad` | ✅ pasa |
-| `drift` | ✅ pasa |
+| `drift` | ❌ 66 fallo(s) |
 
 ## Clases de colocación
 
@@ -93,6 +108,7 @@ Las clases de Tailwind que no salen de un token y que se pueden usar igualmente,
 | `^(w\|min-w\|max-w)-(3xs\|2xs\|xs\|sm\|md\|lg\|xl\|2xl\|3xl\|4xl\|5xl\|6xl\|7xl\|prose)$` | Anchos de la escala de contenedores de Tailwind, como el ancho del diálogo (w-lg) o el máximo del aviso (max-w-sm). Prisma no tiene tokens de ancho. |
 | `^(w\|h\|min-w\|max-w\|basis)-\d+/\d+$` | Una fracción del contenedor, como max-w-4/5 para que una burbuja no ocupe todo el ancho. No es un valor fijo. |
 | `^(m\|mx\|my\|ms\|me\|mt\|mb\|ml\|mr)-auto$` | Un margen automático, para centrar un elemento o empujarlo a un lado. |
+| `^border-(x\|y\|t\|b\|l\|r\|s\|e)-0$` | Quita el borde de un lado, para que una línea de separación solo se vea en uno, como la de debajo de PageHeader. El grosor y el color salen de los tokens. |
 | `^(relative\|absolute\|fixed\|sticky\|static)$` | Cómo se posiciona un elemento. |
 | `^inset-0$` | Un elemento posicionado que ocupa todo su contenedor. |
 | `^(order-first\|order-last\|order-none)$` | El orden de un elemento dentro de su contenedor. |

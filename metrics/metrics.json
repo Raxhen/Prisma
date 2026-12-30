@@ -456,7 +456,7 @@
     },
     {
       "date": "2026-12-30",
-      "commit": "4ac858c9a1b17bfd375fd36b626580de7adb1b39",
+      "commit": "c91696e408881a2288cdcddc65d032b632e273aa",
       "checks": {
         "raw-values": {
           "ok": true,
@@ -475,13 +475,13 @@
           "errors": 0
         },
         "drift": {
-          "ok": true,
-          "errors": 0
+          "ok": false,
+          "errors": 66
         }
       },
       "states": {
         "draft": 6,
-        "beta": 2,
+        "beta": 5,
         "stable": 0,
         "deprecated": 0
       },
@@ -596,6 +596,39 @@
             "url": null
           }
         },
+        "Conversation": {
+          "state": "beta",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": true,
+              "counts": false,
+              "missing": []
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma: falta pasar la skill components-to-figma."
+            ],
+            "url": null
+          }
+        },
         "Dialog": {
           "state": "draft",
           "criteria": {
@@ -635,6 +668,39 @@
             "url": null
           }
         },
+        "EmptyState": {
+          "state": "beta",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": true,
+              "counts": false,
+              "missing": []
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma: falta pasar la skill components-to-figma."
+            ],
+            "url": null
+          }
+        },
         "Input": {
           "state": "draft",
           "criteria": {
@@ -663,6 +729,39 @@
               "evals": [
                 "02-perfil"
               ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma: falta pasar la skill components-to-figma."
+            ],
+            "url": null
+          }
+        },
+        "PageHeader": {
+          "state": "beta",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": true,
+              "counts": false,
+              "missing": []
             }
           },
           "figma": {
@@ -782,15 +881,15 @@
         }
       },
       "scores": {
-        "componentes": 74,
+        "componentes": 76,
         "accesibilidad": 100,
-        "figma": 33,
+        "figma": 17,
         "evals": 25,
         "ia": 63
       },
       "trend": {
-        "checkErrors": 0,
-        "auditFindings": 25,
+        "checkErrors": 66,
+        "auditFindings": 9,
         "brandTokens": 10
       },
       "audit": {
@@ -798,29 +897,13 @@
         "presentes": [
           "3-hex-favicon",
           "3-medida-card-74",
-          "4-button-fullwidth",
-          "4-input-hint",
           "4-card-variants",
-          "4-card-action",
           "4-badge-neutral",
-          "5.1-linea-71",
           "5.1-linea-128",
-          "5.1-linea-130",
-          "5.1-linea-134",
-          "5.1-linea-171",
-          "5.1-linea-183",
           "5.1-linea-32",
           "5.1-linea-107",
-          "5.2-cabecera",
-          "5.2-vacio",
-          "5.2-burbuja",
-          "5.2-escribiendo",
-          "5.2-divisores",
-          "5.3-mine",
-          "5.3-onpick",
           "5.3-thinking",
-          "5.3-ghost-borrar",
-          "5.3-filled"
+          "5.3-ghost-borrar"
         ]
       },
       "brand": {
@@ -895,6 +978,24 @@
             "problems": []
           }
         },
+        "Conversation": {
+          "contraste": {
+            "ok": true,
+            "problems": []
+          },
+          "teclado": {
+            "ok": true,
+            "problems": []
+          },
+          "nombre": {
+            "ok": true,
+            "problems": []
+          },
+          "lectura": {
+            "ok": true,
+            "problems": []
+          }
+        },
         "Dialog": {
           "contraste": {
             "ok": true,
@@ -913,7 +1014,43 @@
             "problems": []
           }
         },
+        "EmptyState": {
+          "contraste": {
+            "ok": true,
+            "problems": []
+          },
+          "teclado": {
+            "ok": true,
+            "problems": []
+          },
+          "nombre": {
+            "ok": true,
+            "problems": []
+          },
+          "lectura": {
+            "ok": true,
+            "problems": []
+          }
+        },
         "Input": {
+          "contraste": {
+            "ok": true,
+            "problems": []
+          },
+          "teclado": {
+            "ok": true,
+            "problems": []
+          },
+          "nombre": {
+            "ok": true,
+            "problems": []
+          },
+          "lectura": {
+            "ok": true,
+            "problems": []
+          }
+        },
+        "PageHeader": {
           "contraste": {
             "ok": true,
             "problems": []
@@ -988,8 +1125,75 @@
       },
       "figma": {
         "variables": {
-          "ok": true,
-          "problems": []
+          "ok": false,
+          "problems": [
+            "Falta la variable del token «component.page-header.border.neutral.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.border-width.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.spacing.gap». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.spacing.padding-x». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.spacing.padding-y». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.heading.font-size.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.heading.font-weight.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.heading.line-height.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.heading.text.neutral.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.description.font-size.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.description.font-weight.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.description.line-height.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.description.text.neutral.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.icon-box.background.primary.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.icon-box.icon.primary.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.icon-box.icon-size.container». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.icon-box.icon-size.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.page-header.icon-box.radius.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.spacing.padding». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.spacing.gap». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.heading.font-size.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.heading.font-weight.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.heading.line-height.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.heading.text.neutral.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.heading.spacing.margin-top». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.description.font-size.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.description.font-weight.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.description.line-height.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.description.text.neutral.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.footer.spacing.gap». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.footer.spacing.margin-top». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.icon-box.background.primary.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.icon-box.icon.primary.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.icon-box.icon-size.container». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.icon-box.icon-size.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.empty-state.icon-box.radius.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.background.neutral.subtle.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.spacing.padding». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.spacing.gap». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.focus.primary.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.focus.neutral.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.border-width.focus». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.message.background.primary.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.message.background.neutral.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.message.text.primary.inverse.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.message.text.neutral.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.message.text.neutral.subtle.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.message.border.neutral.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.message.border-width.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.message.radius.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.message.radius.corner». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.message.spacing.padding-x». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.message.spacing.padding-y». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.content.font-size.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.content.font-weight.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.content.line-height.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.timestamp.font-size.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.timestamp.font-weight.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.timestamp.line-height.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.timestamp.spacing.margin-top». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.composer.background.neutral.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.composer.border.neutral.default.rest». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.composer.border-width.default». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.composer.spacing.padding». Pasa la skill tokens-to-figma.",
+            "Falta la variable del token «component.conversation.composer.spacing.gap». Pasa la skill tokens-to-figma.",
+            "Figma tiene los tokens del commit e570365, pero tokens/tokens.json cambió después, en 83ffb8b. Pasa la skill tokens-to-figma."
+          ]
         },
         "components": {
           "Badge": {
@@ -1065,6 +1269,44 @@
               }
             ]
           },
+          "Conversation": {
+            "state": "sin pasar",
+            "url": null,
+            "differences": [
+              {
+                "property": "children",
+                "message": "Falta en Figma la propiedad «children»."
+              },
+              {
+                "property": "author",
+                "message": "Falta en Figma la propiedad «author»."
+              },
+              {
+                "property": "timestamp.",
+                "message": "Falta en Figma la propiedad «timestamp.»."
+              },
+              {
+                "property": "timestamp",
+                "message": "Falta en Figma la propiedad «timestamp»."
+              },
+              {
+                "property": "isLoading",
+                "message": "Falta en Figma la propiedad «isLoading»."
+              },
+              {
+                "property": "label",
+                "message": "Falta en Figma la propiedad «label»."
+              },
+              {
+                "property": "disabled",
+                "message": "Falta en Figma la propiedad «disabled»."
+              },
+              {
+                "property": "state",
+                "message": "Falta en Figma la propiedad «state»."
+              }
+            ]
+          },
           "Dialog": {
             "state": "sin pasar",
             "url": null,
@@ -1084,6 +1326,36 @@
               {
                 "property": "children",
                 "message": "Falta en Figma la propiedad «children»."
+              },
+              {
+                "property": "footer",
+                "message": "Falta en Figma la propiedad «footer»."
+              }
+            ]
+          },
+          "EmptyState": {
+            "state": "sin pasar",
+            "url": null,
+            "differences": [
+              {
+                "property": "heading",
+                "message": "Falta en Figma la propiedad «heading»."
+              },
+              {
+                "property": "description.",
+                "message": "Falta en Figma la propiedad «description.»."
+              },
+              {
+                "property": "description",
+                "message": "Falta en Figma la propiedad «description»."
+              },
+              {
+                "property": "iconStart",
+                "message": "Falta en Figma la propiedad «iconStart»."
+              },
+              {
+                "property": "iconStart.",
+                "message": "Falta en Figma la propiedad «iconStart.»."
               },
               {
                 "property": "footer",
@@ -1142,6 +1414,36 @@
               {
                 "property": "state",
                 "message": "Falta en Figma la propiedad «state»."
+              }
+            ]
+          },
+          "PageHeader": {
+            "state": "sin pasar",
+            "url": null,
+            "differences": [
+              {
+                "property": "heading",
+                "message": "Falta en Figma la propiedad «heading»."
+              },
+              {
+                "property": "description.",
+                "message": "Falta en Figma la propiedad «description.»."
+              },
+              {
+                "property": "description",
+                "message": "Falta en Figma la propiedad «description»."
+              },
+              {
+                "property": "iconStart",
+                "message": "Falta en Figma la propiedad «iconStart»."
+              },
+              {
+                "property": "iconStart.",
+                "message": "Falta en Figma la propiedad «iconStart.»."
+              },
+              {
+                "property": "action",
+                "message": "Falta en Figma la propiedad «action»."
               }
             ]
           },
