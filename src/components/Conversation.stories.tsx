@@ -46,6 +46,7 @@ function Chat({ inicial = ejemplo, escribiendo = false }: { inicial?: Mensaje[];
       </Conversation>
       <ConversationComposer
         label="Mensaje"
+        placeholder="¿Cuándo es mi próxima cita?"
         value={borrador}
         onChange={(e) => setBorrador(e.target.value)}
         onSubmit={(text) => {

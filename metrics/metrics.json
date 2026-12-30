@@ -456,7 +456,7 @@
     },
     {
       "date": "2026-12-30",
-      "commit": "5ee30ba7be39cdcb1b72b6a115f5d26ee4dca78b",
+      "commit": "259b5d5fe6f66110ccac1485bc10b3619aeee156",
       "checks": {
         "raw-values": {
           "ok": true,
@@ -873,7 +873,7 @@
       },
       "trend": {
         "checkErrors": 0,
-        "auditFindings": 9,
+        "auditFindings": 8,
         "brandTokens": 10
       },
       "audit": {
@@ -886,8 +886,7 @@
           "5.1-linea-128",
           "5.1-linea-32",
           "5.1-linea-107",
-          "5.3-thinking",
-          "5.3-ghost-borrar"
+          "5.3-thinking"
         ]
       },
       "brand": {

@@ -131,6 +131,7 @@ export default function Antes() {
 
       <ConversationComposer
         label="Mensaje"
+        placeholder="¿Cuándo es mi próxima cita?"
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         onSubmit={send}

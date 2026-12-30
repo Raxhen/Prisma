@@ -121,7 +121,7 @@ export interface ConversationComposerProps
 
 export function ConversationComposer({
   label,
-  placeholder = 'Escribe aquí…',
+  placeholder,
   value,
   onChange,
   onSubmit,
