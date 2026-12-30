@@ -3,7 +3,10 @@
 // estado de cada componente (docs/adr/004-estado-de-componentes.md) y escribe:
 //
 // - docs/componentes.md: el estado de cada componente y qué le falta (generado);
-// - metrics/metrics.json: el histórico, una entrada por fecha;
+// - metrics/metrics.json: el histórico, una entrada por fecha, que leen las páginas Datos de
+//   Storybook: el estado de cada componente, la nota de cada área, la tendencia, la
+//   accesibilidad y Figma por componente, y la preparación para IA (scripts/checks/metricas.mjs).
+//   Los días sin entrada desde la auditoría se rellenan desde git (source: "git");
 // - docs/relaciones.json: el mapa del design system: qué componentes usa cada uno, quién
 //   lo usa (otros componentes y pantallas), cuántas veces aparece y qué tokens usa.
 //
@@ -31,6 +34,8 @@ import * as propMap from './checks/prop-map.mjs'
 import * as contractsCheck from './checks/contracts.mjs'
 import * as accesibilidad from './checks/accesibilidad.mjs'
 import * as drift from './checks/drift.mjs'
+import { figmaMap } from './checks/drift.mjs'
+import { auditFindings, brandTokens, a11yByComponent, figmaByComponent, aiReadable, aiUsage, scores, backfill, atCommit } from './checks/metricas.mjs'
 
 const argv = process.argv.slice(2)
 const CHECK = argv.includes('--check')
@@ -310,16 +315,42 @@ function metrics() {
   const file = 'metrics/metrics.json'
   const json = exists(file) ? readJson(file) : { $description: '', history: [] }
   json.$description =
-    'Histórico de npm run checks (scripts/checks.mjs), una entrada por fecha: si pasa cada check, el estado de cada componente y lo que cumple de cada criterio del ADR-004. Si se ejecuta varias veces el mismo día, se queda la última. No se edita a mano.'
+    'Histórico de npm run checks (scripts/checks.mjs), una entrada por fecha. Si se ejecuta varias veces el mismo día, se queda la última. Cada entrada tiene: si pasa cada check (checks); el estado de cada componente y lo que cumple de cada criterio del ADR-004 (states, components); la nota de 0 a 100 de cada área (scores); la tendencia (trend): los fallos de los checks, los hallazgos de docs/audit.md que siguen en el código y los tokens que hay que tocar para cambiar el color de marca; qué hallazgos siguen (audit); los tokens de la marca (brand); la accesibilidad de cada componente por regla (a11y); el estado de cada componente en Figma (figma); y si un agente puede leer y usar bien el DS (ai). Las entradas con source: "git" son de días en los que no se pasó npm run checks: se calculan desde git con el código de ese día, y solo tienen los hallazgos y los tokens de la marca. Cómo se calcula cada número está en scripts/checks/metricas.mjs. No se edita a mano. La lista audits, al lado de history, la escribe la skill ds-audit (un resumen por auditoría), y npm run checks la deja como está.'
   const commit = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim() || null
+  const contractList = contracts()
+  const audit = auditFindings()
+  const brand = brandTokens()
+  const a11yDetail = a11yByComponent(contractList, byId.accesibilidad.details)
+  const figmaDetail = figmaByComponent(components, byId.drift.errors, figmaMap())
+  const variableErrors = byId.drift.errors.filter((e) => e.file === 'figma/variables.json').map((e) => e.message)
+  const readable = aiReadable({ contractList, componentList: componentFiles(), contractErrors: byId.contracts.errors, propMapCheck: byId['prop-map'] })
+  const usage = aiUsage(resultados)
   const entry = {
     date: today,
     commit,
     checks: Object.fromEntries(checks.map((c) => [c.id, { ok: c.ok, errors: c.errors.length }])),
     states: Object.fromEntries(['draft', 'beta', 'stable', 'deprecated'].map((s) => [s, components.filter((c) => c.state === s).length])),
     components: Object.fromEntries(components.map((c) => [c.name, { state: c.state, criteria: c.criteria, figma: { ...c.figma, url: c.figmaUrl } }])),
+    scores: scores({ components, a11y: a11yDetail, figma: figmaDetail, figmaVariablesOk: variableErrors.length === 0, readable, usage }),
+    trend: { checkErrors: checks.reduce((a, c) => a + c.errors.length, 0), auditFindings: audit.presentes.length, brandTokens: brand?.count ?? null },
+    audit,
+    brand,
+    a11y: a11yDetail,
+    figma: { variables: { ok: variableErrors.length === 0, problems: variableErrors }, components: figmaDetail },
+    ai: { readable, usage },
   }
-  json.history = [...json.history.filter((h) => h.date !== today), entry].sort((a, b) => a.date.localeCompare(b.date))
+  const history = [...json.history.filter((h) => h.date !== today), entry]
+  // Las entradas de antes de que existiera trend: se calcula con el código de su commit.
+  for (const h of history.filter((h) => !h.trend && h.commit)) {
+    const reader = atCommit(h.commit)
+    h.trend = {
+      checkErrors: h.checks ? Object.values(h.checks).reduce((a, c) => a + c.errors, 0) : null,
+      auditFindings: auditFindings(reader).presentes.length,
+      brandTokens: brandTokens(reader)?.count ?? null,
+    }
+  }
+  history.push(...backfill(history, today))
+  json.history = history.sort((a, b) => a.date.localeCompare(b.date))
   return json
 }
 

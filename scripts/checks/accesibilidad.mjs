@@ -111,7 +111,7 @@ async function runStory(page, base, story, mode) {
   try {
     await page.waitForFunction(() => window.__checks.some((e) => e.name === 'storyFinished' || /Missing|Errored|storyThrewException/.test(e.name)), null, { timeout: 30000 })
   } catch {
-    return { ok: false, problems: ['La historia no ha terminado en 30 segundos.'] }
+    return { ok: false, problems: ['La historia no ha terminado en 30 segundos.'], violations: [], playFailed: true }
   }
   const events = await page.evaluate(() => window.__checks)
   const finished = events.find((e) => e.name === 'storyFinished')
@@ -120,14 +120,17 @@ async function runStory(page, base, story, mode) {
   for (const v of finished?.a11y ?? []) problems.push(`Accesibilidad: ${v.id} (${v.help}) en ${v.targets.join(', ')}`)
   if (finished && finished.status !== 'success' && problems.length === 0) problems.push(`La historia ha terminado con el estado «${finished.status}».`)
   // El tamaño no cambia con el modo: se mide solo en el claro.
-  if (finished && mode === 'light') {
-    for (const t of await page.evaluate(smallTargets, MIN_TARGET)) problems.push(`Tamaño: ${t}, y tiene que medir al menos ${MIN_TARGET} × ${MIN_TARGET} px (ADR-001, P3).`)
-  }
-  return { ok: problems.length === 0 && finished?.status === 'success', problems }
+  const small = finished && mode === 'light' ? await page.evaluate(smallTargets, MIN_TARGET) : []
+  for (const t of small) problems.push(`Tamaño: ${t}, y tiene que medir al menos ${MIN_TARGET} × ${MIN_TARGET} px (ADR-001, P3).`)
+  // Para docs y métricas: qué reglas de axe fallan (un tamaño pequeño cuenta como target-size)
+  // y si falla la prueba (play) de la historia.
+  const violations = [...(finished?.a11y ?? []).map((v) => v.id), ...(small.length ? ['target-size'] : [])]
+  const playFailed = events.some((e) => e.name !== 'storyFinished') || (finished && finished.status !== 'success' && (finished?.a11y ?? []).length === 0)
+  return { ok: problems.length === 0 && finished?.status === 'success', problems, violations, playFailed: Boolean(playFailed) }
 }
 
 /** Abre cada historia en los dos modos. Devuelve los resultados por historia. */
-async function storybook(stories) {
+export async function storybook(stories) {
   let chromium
   try {
     ;({ chromium } = await import('playwright'))
@@ -198,7 +201,7 @@ export async function run({ argv = [] } = {}) {
     errors,
     warnings,
     summary: `Contraste: ${Number.isNaN(c.failing) ? '?' : c.failing} pareja(s) que no pasan. Storybook: ${stories.length} historias de componentes y pantallas, en modo claro y oscuro.`,
-    details: { contrast: c, stories, results },
+    details: { contrast: c, stories, results, targets },
   }
 }
 

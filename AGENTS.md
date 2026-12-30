@@ -61,18 +61,18 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 
 - `src/components/`: los componentes, con su historia (`.stories.tsx`) y su test (`.test.tsx`); `index.ts` es lo que se importa con `@/components`.
 - `src/screens/`: pantallas de prueba; cada archivo sale en el menú de la app.
-- `src/stories/`: las páginas de Storybook de fundamentos y tokens, la de Datos/Evals, y la ayuda de las pruebas de teclado.
+- `src/stories/`: las páginas de Storybook de fundamentos y tokens, las de Datos (`src/stories/datos/`: Evals, Estado de componentes, Salud del DS, Accesibilidad, Figma, Preparación para IA y Uso), y la ayuda de las pruebas de teclado.
 - `src/styles/`: el CSS de los tokens (generado).
 - `contracts/`: un contrato por componente, y el esquema que tienen que cumplir.
 - `tokens/tokens.json`: todos los tokens; `tokens/README.md`: cómo se crea, se nombra y se usa un token; `tokens/contrast-pairs.json`: qué parejas de color y fondo se comprueban.
 - `figma/variables.json`: lo que la skill `tokens-to-figma` ha pasado a Figma, con la fecha y el commit (generado); `figma/reglas.json`: cómo pasa cada prop a una propiedad de Figma; `figma/components.json`: los componentes que la skill `components-to-figma` ha pasado a Figma (generado).
-- `scripts/`: lo que ejecutan `npm run tokens`, `npm run contrast`, `npm run figma-map` y `npm run checks`; sus cinco checks están en `scripts/checks/`, con las clases de colocación permitidas en `colocacion.json`.
+- `scripts/`: lo que ejecutan `npm run tokens`, `npm run contrast`, `npm run figma-map` y `npm run checks`; sus cinco checks están en `scripts/checks/`, con las clases de colocación permitidas en `colocacion.json`, los hallazgos de la auditoría en `auditoria.json` y el cálculo de las métricas de las páginas Datos en `metricas.mjs`.
 - `docs/adr/`: las decisiones (ADR).
 - `docs/prop-map.md`: los nombres de las props y de los valores de `variant`.
 - `docs/accesibilidad.md`: las cuatro reglas de accesibilidad.
-- `docs/componentes.md`: el estado de cada componente, y `metrics/metrics.json`, su histórico por fecha (generados por `npm run checks`).
+- `docs/componentes.md`: el estado de cada componente, y `metrics/metrics.json`, el histórico por fecha que leen las páginas Datos (generados por `npm run checks`).
 - `docs/tokens.md`, `docs/contraste.md`, `docs/figma-map.md` y `docs/relaciones.json`: cada token con su variable CSS y su clase, el contraste de cada pareja, la propiedad de Figma de cada prop, y qué componentes usa cada uno, quién lo usa y qué tokens usa (generados).
-- `docs/audit.md`: la auditoría de antes de las reglas, de donde salen los errores típicos.
+- `docs/audit.md`: la auditoría de antes de las reglas, de donde salen los errores típicos; `docs/auditoria.md`, la del uso de Prisma, que escribe la skill `ds-audit`.
 - `.github/workflows/`: publica Storybook en GitHub Pages al fusionar en `main` (`storybook.yml`) y pasa las comprobaciones en cada PR (`checks.yml`).
 - `vite.config.ts`: la configuración de Vite, del alias `@` y de los tests.
 - `evals/`: los encargos de prueba y sus resultados, para medir cuántas veces acierta Claude con Prisma. **Solo se lee para corregir un intento, nunca al construir.**

@@ -26,7 +26,8 @@ export interface Entrada {
 }
 
 export interface Metricas {
-  history: Entrada[]
+  /** Puede haber entradas calculadas desde git, sin components: ultimaEntrada las salta. */
+  history: (Entrada | (Partial<Entrada> & { date: string }))[]
 }
 
 export const CRITERIOS: { clave: ClaveCriterio; nombre: string }[] = [
@@ -39,8 +40,10 @@ export const CRITERIOS: { clave: ClaveCriterio; nombre: string }[] = [
 
 /** La entrada más reciente del histórico, o null si todavía no hay ninguna. */
 export function ultimaEntrada(metricas: Metricas): Entrada | null {
-  if (!metricas.history.length) return null
-  return [...metricas.history].sort((a, b) => a.date.localeCompare(b.date)).at(-1) ?? null
+  // Las entradas calculadas desde git (source: «git») no tienen el estado de los componentes.
+  const completas = metricas.history.filter((h): h is Entrada => Boolean(h.components && h.checks && h.states))
+  if (!completas.length) return null
+  return [...completas].sort((a, b) => a.date.localeCompare(b.date)).at(-1) ?? null
 }
 
 /** Cómo sale un criterio en la tabla. */
