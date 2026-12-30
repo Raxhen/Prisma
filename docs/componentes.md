@@ -2,17 +2,17 @@
 
 > **Archivo generado** por `scripts/checks.mjs` (`npm run checks`). No lo edites a mano: el estado de cada componente se calcula con los criterios del [ADR-004](adr/004-estado-de-componentes.md). Si un estado no es el que esperabas, arregla el componente y vuelve a ejecutar `npm run checks`.
 
-11 componentes: 3 stable, 2 beta, 6 draft y 0 deprecated.
+11 componentes: 5 stable, 0 beta, 6 draft y 0 deprecated.
 
 | Componente | Estado | 1 · Contrato | 2 · Historias y test | 3 · Solo tokens | 4 · Accesibilidad | 5 · Evals | Figma |
 |---|---|---|---|---|---|---|---|
-| [Badge](../src/components/Badge.tsx) | **beta** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | [❌](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=22-90) |
-| [Button](../src/components/Button.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | [❌](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=4-2) |
-| [Card](../src/components/Card.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | [❌](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=26-2563) |
-| [Conversation](../src/components/Conversation.tsx) | **beta** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | [❌](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6912) |
+| [Badge](../src/components/Badge.tsx) | **stable** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=22-90) |
+| [Button](../src/components/Button.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=4-2) |
+| [Card](../src/components/Card.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=26-2563) |
+| [Conversation](../src/components/Conversation.tsx) | **stable** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6912) |
 | [Dialog](../src/components/Dialog.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6198) |
 | [EmptyState](../src/components/EmptyState.tsx) | **stable** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6866) |
-| [Input](../src/components/Input.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | [❌](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=23-256) |
+| [Input](../src/components/Input.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=23-256) |
 | [PageHeader](../src/components/PageHeader.tsx) | **stable** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6846) |
 | [Switch](../src/components/Switch.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=6-881) |
 | [Textarea](../src/components/Textarea.tsx) | **stable** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=26-2442) |
@@ -26,22 +26,20 @@
 
 ### Badge
 
-- **Figma:** Figma tiene la versión del commit 3610853, pero su código, su contrato o su historia cambiaron después, en 23104ac. Pasa la skill components-to-figma.
+No le falta nada.
 
 ### Button
 
 - **5 · Evals:** El eval 02-perfil lo usa y tiene 0 de 5 intentos de main revisados.
-- **Figma:** Figma tiene la versión del commit 3610853, pero su código, su contrato o su historia cambiaron después, en 23104ac. Pasa la skill components-to-figma.
 
 ### Card
 
 - **5 · Evals:** El eval 01-recordatorios lo usa y tiene 0 de 5 intentos de main revisados.
 - **5 · Evals:** El eval 02-perfil lo usa y tiene 0 de 5 intentos de main revisados.
-- **Figma:** Figma tiene la versión del commit 3b096b7, pero su código, su contrato o su historia cambiaron después, en 23104ac. Pasa la skill components-to-figma.
 
 ### Conversation
 
-- **Figma:** Figma tiene la versión del commit 83ffb8b, pero su código, su contrato o su historia cambiaron después, en 23104ac. Pasa la skill components-to-figma.
+No le falta nada.
 
 ### Dialog
 
@@ -54,7 +52,6 @@ No le falta nada.
 ### Input
 
 - **5 · Evals:** El eval 02-perfil lo usa y tiene 0 de 5 intentos de main revisados.
-- **Figma:** Figma tiene la versión del commit 3610853, pero su código, su contrato o su historia cambiaron después, en 23104ac. Pasa la skill components-to-figma.
 
 ### PageHeader
 
