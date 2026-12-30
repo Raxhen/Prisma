@@ -2,7 +2,7 @@
 
 > **Archivo generado** por `scripts/checks.mjs` (`npm run checks`). No lo edites a mano: el estado de cada componente se calcula con los criterios del [ADR-004](adr/004-estado-de-componentes.md). Si un estado no es el que esperabas, arregla el componente y vuelve a ejecutar `npm run checks`.
 
-11 componentes: 10 stable, 1 beta, 0 draft y 0 deprecated.
+11 componentes: 11 stable, 0 beta, 0 draft y 0 deprecated.
 
 | Componente | Estado | 1 · Contrato | 2 · Historias y test | 3 · Solo tokens | 4 · Accesibilidad | 5 · Evals | Figma |
 |---|---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@
 | [Dialog](../src/components/Dialog.tsx) | **stable** | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6198) |
 | [EmptyState](../src/components/EmptyState.tsx) | **stable** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6866) |
 | [Input](../src/components/Input.tsx) | **stable** | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=23-256) |
-| [PageHeader](../src/components/PageHeader.tsx) | **beta** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | [❌](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6846) |
+| [PageHeader](../src/components/PageHeader.tsx) | **stable** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6846) |
 | [Switch](../src/components/Switch.tsx) | **stable** | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=6-881) |
 | [Textarea](../src/components/Textarea.tsx) | **stable** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=26-2442) |
 | [Toast](../src/components/Toast.tsx) | **stable** | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6249) |
@@ -54,7 +54,7 @@ No le falta nada.
 
 ### PageHeader
 
-- **Figma:** Figma tiene la versión del commit 83ffb8b, pero su código, su contrato o su historia cambiaron después, en 49ba50a. Pasa la skill components-to-figma.
+No le falta nada.
 
 ### Switch
 
