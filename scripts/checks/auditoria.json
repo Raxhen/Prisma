@@ -1,0 +1,695 @@
+{
+  "$description": "Los hallazgos de docs/audit.md (secciones 3, 4 y 5), uno por fila. npm run checks cuenta cuántos siguen en el código: un hallazgo sigue si su patron (una expresión regular) aparece en su archivo (o, si archivo acaba en /, en algún componente de esa carpeta). Con ausente: true, sigue si el patron NO aparece (por ejemplo, si la pantalla no importa el componente que le falta). Con salvoEn, se da por arreglado si el patron de salvoEn aparece en ese archivo (por ejemplo, si docs/prop-map.md recoge el nombre). Si el archivo ya no existe, el hallazgo se da por arreglado, salvo con ausente: true, que sigue.",
+  "hallazgos": [
+    {
+      "id": "3-hex-favicon",
+      "seccion": "3",
+      "texto": "Dos colores hex en el icono de la pestaña (#0E7C86 y #5FC4C9).",
+      "archivo": "public/favicon.svg",
+      "patron": "#0E7C86|#5FC4C9"
+    },
+    {
+      "id": "3-icono-button-36",
+      "seccion": "3",
+      "texto": "Tamaño del icono escrito a mano: [&_svg]:size-4 (16 px (`sm`)) en Button.tsx:36.",
+      "archivo": "src/components/Button.tsx",
+      "patron": "(?<![\\w-])\\[\\&_svg\\]:size\\-4(?![\\w-])"
+    },
+    {
+      "id": "3-icono-button-37",
+      "seccion": "3",
+      "texto": "Tamaño del icono escrito a mano: [&_svg]:size-5 (20 px (`md`)) en Button.tsx:37.",
+      "archivo": "src/components/Button.tsx",
+      "patron": "(?<![\\w-])\\[\\&_svg\\]:size\\-5(?![\\w-])"
+    },
+    {
+      "id": "3-icono-button-38",
+      "seccion": "3",
+      "texto": "Tamaño del icono escrito a mano: [&_svg]:size-6 (24 px (`lg`)) en Button.tsx:38.",
+      "archivo": "src/components/Button.tsx",
+      "patron": "(?<![\\w-])\\[\\&_svg\\]:size\\-6(?![\\w-])"
+    },
+    {
+      "id": "3-icono-input-59",
+      "seccion": "3",
+      "texto": "Tamaño del icono escrito a mano: [&_svg]:size-5 (20 px (todos los tamaños)) en Input.tsx:59.",
+      "archivo": "src/components/Input.tsx",
+      "patron": "(?<![\\w-])\\[\\&_svg\\]:size\\-5(?![\\w-])"
+    },
+    {
+      "id": "3-icono-card-68",
+      "seccion": "3",
+      "texto": "Tamaño del icono escrito a mano: [&_svg]:size-5 (20 px) en Card.tsx:68.",
+      "archivo": "src/components/Card.tsx",
+      "patron": "(?<![\\w-])\\[\\&_svg\\]:size\\-5(?![\\w-])"
+    },
+    {
+      "id": "3-icono-badge-24",
+      "seccion": "3",
+      "texto": "Tamaño del icono escrito a mano: [&_svg]:size-3.5 (14 px (`sm`)) en Badge.tsx:24.",
+      "archivo": "src/components/Badge.tsx",
+      "patron": "(?<![\\w-])\\[\\&_svg\\]:size\\-3\\.5(?![\\w-])"
+    },
+    {
+      "id": "3-icono-badge-25",
+      "seccion": "3",
+      "texto": "Tamaño del icono escrito a mano: [&_svg]:size-4 (16 px (`md`)) en Badge.tsx:25.",
+      "archivo": "src/components/Badge.tsx",
+      "patron": "(?<![\\w-])\\[\\&_svg\\]:size\\-4(?![\\w-])"
+    },
+    {
+      "id": "3-medida-input-59",
+      "seccion": "3",
+      "texto": "Medida que depende de otra: left-3 (posición del icono) en Input.tsx:59. Depende de: `pl-10` de la línea 72",
+      "archivo": "src/components/Input.tsx",
+      "patron": "(?<![\\w-])left\\-3(?![\\w-])"
+    },
+    {
+      "id": "3-medida-input-72",
+      "seccion": "3",
+      "texto": "Medida que depende de otra: pl-10 (hueco para el icono) en Input.tsx:72. Depende de: El tamaño del icono, `size-5`, de la línea 59",
+      "archivo": "src/components/Input.tsx",
+      "patron": "(?<![\\w-])pl\\-10(?![\\w-])"
+    },
+    {
+      "id": "3-medida-card-74",
+      "seccion": "3",
+      "texto": "Medida que depende de otra: basis-24 en Card.tsx:74. Depende de: El ancho mínimo que necesita el título antes de que la etiqueta baje de línea",
+      "archivo": "src/components/Card.tsx",
+      "patron": "(?<![\\w-])basis\\-24(?![\\w-])"
+    },
+    {
+      "id": "3-color-button-21",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Button.tsx:21 (Contorno de foco): focus-visible:outline-emerald-600.",
+      "archivo": "src/components/Button.tsx",
+      "patron": "(?<![\\w-])focus\\-visible:outline\\-emerald\\-600(?![\\w-])"
+    },
+    {
+      "id": "3-color-button-27",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Button.tsx:27 (primary): bg-emerald-700 text-white hover:bg-emerald-800 active:bg-emerald-900.",
+      "archivo": "src/components/Button.tsx",
+      "patron": "(?<![\\w-])bg\\-emerald\\-700(?![\\w-])|(?<![\\w-])text\\-white(?![\\w-])|(?<![\\w-])hover:bg\\-emerald\\-800(?![\\w-])|(?<![\\w-])active:bg\\-emerald\\-900(?![\\w-])"
+    },
+    {
+      "id": "3-color-button-29",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Button.tsx:29 (secondary): border-gray-300 bg-white text-gray-900 hover:bg-gray-50 active:bg-gray-100.",
+      "archivo": "src/components/Button.tsx",
+      "patron": "(?<![\\w-])border\\-gray\\-300(?![\\w-])|(?<![\\w-])bg\\-white(?![\\w-])|(?<![\\w-])text\\-gray\\-900(?![\\w-])|(?<![\\w-])hover:bg\\-gray\\-50(?![\\w-])|(?<![\\w-])active:bg\\-gray\\-100(?![\\w-])"
+    },
+    {
+      "id": "3-color-button-30",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Button.tsx:30 (ghost): text-emerald-700 hover:bg-emerald-50 active:bg-emerald-100.",
+      "archivo": "src/components/Button.tsx",
+      "patron": "(?<![\\w-])text\\-emerald\\-700(?![\\w-])|(?<![\\w-])hover:bg\\-emerald\\-50(?![\\w-])|(?<![\\w-])active:bg\\-emerald\\-100(?![\\w-])"
+    },
+    {
+      "id": "3-color-button-31",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Button.tsx:31 (danger): bg-red-600 text-white hover:bg-red-700 active:bg-red-800.",
+      "archivo": "src/components/Button.tsx",
+      "patron": "(?<![\\w-])bg\\-red\\-600(?![\\w-])|(?<![\\w-])text\\-white(?![\\w-])|(?<![\\w-])hover:bg\\-red\\-700(?![\\w-])|(?<![\\w-])active:bg\\-red\\-800(?![\\w-])"
+    },
+    {
+      "id": "3-color-input-48",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Input.tsx:48 (Etiqueta): text-gray-900.",
+      "archivo": "src/components/Input.tsx",
+      "patron": "(?<![\\w-])text\\-gray\\-900(?![\\w-])"
+    },
+    {
+      "id": "3-color-input-51",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Input.tsx:51 (Asterisco de obligatorio): text-red-700.",
+      "archivo": "src/components/Input.tsx",
+      "patron": "(?<![\\w-])text\\-red\\-700(?![\\w-])"
+    },
+    {
+      "id": "3-color-input-59",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Input.tsx:59 (Icono): text-gray-500.",
+      "archivo": "src/components/Input.tsx",
+      "patron": "(?<![\\w-])text\\-gray\\-500(?![\\w-])"
+    },
+    {
+      "id": "3-color-input-69",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Input.tsx:69 (Campo): bg-white text-gray-900 placeholder:text-gray-500.",
+      "archivo": "src/components/Input.tsx",
+      "patron": "(?<![\\w-])bg\\-white(?![\\w-])|(?<![\\w-])text\\-gray\\-900(?![\\w-])|(?<![\\w-])placeholder:text\\-gray\\-500(?![\\w-])"
+    },
+    {
+      "id": "3-color-input-71",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Input.tsx:71 (Campo desactivado): disabled:bg-gray-100 disabled:text-gray-500.",
+      "archivo": "src/components/Input.tsx",
+      "patron": "(?<![\\w-])disabled:bg\\-gray\\-100(?![\\w-])|(?<![\\w-])disabled:text\\-gray\\-500(?![\\w-])"
+    },
+    {
+      "id": "3-color-input-74",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Input.tsx:74 (Campo con error): border-red-600 focus:outline-red-600.",
+      "archivo": "src/components/Input.tsx",
+      "patron": "(?<![\\w-])border\\-red\\-600(?![\\w-])|(?<![\\w-])focus:outline\\-red\\-600(?![\\w-])"
+    },
+    {
+      "id": "3-color-input-75",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Input.tsx:75 (Campo normal y foco): border-gray-300 focus:border-teal-600 focus:outline-teal-600.",
+      "archivo": "src/components/Input.tsx",
+      "patron": "(?<![\\w-])border\\-gray\\-300(?![\\w-])|(?<![\\w-])focus:border\\-teal\\-600(?![\\w-])|(?<![\\w-])focus:outline\\-teal\\-600(?![\\w-])"
+    },
+    {
+      "id": "3-color-input-81",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Input.tsx:81 (Mensaje de error): text-red-700.",
+      "archivo": "src/components/Input.tsx",
+      "patron": "(?<![\\w-])text\\-red\\-700(?![\\w-])"
+    },
+    {
+      "id": "3-color-input-86",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Input.tsx:86 (Ayuda): text-gray-600.",
+      "archivo": "src/components/Input.tsx",
+      "patron": "(?<![\\w-])text\\-gray\\-600(?![\\w-])"
+    },
+    {
+      "id": "3-color-card-14",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Card.tsx:14 (outlined): border-gray-200 bg-white.",
+      "archivo": "src/components/Card.tsx",
+      "patron": "(?<![\\w-])border\\-gray\\-200(?![\\w-])|(?<![\\w-])bg\\-white(?![\\w-])"
+    },
+    {
+      "id": "3-color-card-15",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Card.tsx:15 (elevated): bg-white.",
+      "archivo": "src/components/Card.tsx",
+      "patron": "(?<![\\w-])bg\\-white(?![\\w-])"
+    },
+    {
+      "id": "3-color-card-16",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Card.tsx:16 (filled): bg-teal-50.",
+      "archivo": "src/components/Card.tsx",
+      "patron": "(?<![\\w-])bg\\-teal\\-50(?![\\w-])"
+    },
+    {
+      "id": "3-color-card-68",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Card.tsx:68 (Caja del icono de CardHeader): bg-teal-100 text-teal-800.",
+      "archivo": "src/components/Card.tsx",
+      "patron": "(?<![\\w-])bg\\-teal\\-100(?![\\w-])|(?<![\\w-])text\\-teal\\-800(?![\\w-])"
+    },
+    {
+      "id": "3-color-card-75",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Card.tsx:75 (Título): text-gray-900.",
+      "archivo": "src/components/Card.tsx",
+      "patron": "(?<![\\w-])text\\-gray\\-900(?![\\w-])"
+    },
+    {
+      "id": "3-color-card-79",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Card.tsx:79 (Descripción): text-gray-600.",
+      "archivo": "src/components/Card.tsx",
+      "patron": "(?<![\\w-])text\\-gray\\-600(?![\\w-])"
+    },
+    {
+      "id": "3-color-badge-16",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Badge.tsx:16 (neutral): bg-gray-100 text-gray-800 ring-gray-300.",
+      "archivo": "src/components/Badge.tsx",
+      "patron": "(?<![\\w-])bg\\-gray\\-100(?![\\w-])|(?<![\\w-])text\\-gray\\-800(?![\\w-])|(?<![\\w-])ring\\-gray\\-300(?![\\w-])"
+    },
+    {
+      "id": "3-color-badge-17",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Badge.tsx:17 (info): bg-sky-50 text-sky-800 ring-sky-300.",
+      "archivo": "src/components/Badge.tsx",
+      "patron": "(?<![\\w-])bg\\-sky\\-50(?![\\w-])|(?<![\\w-])text\\-sky\\-800(?![\\w-])|(?<![\\w-])ring\\-sky\\-300(?![\\w-])"
+    },
+    {
+      "id": "3-color-badge-18",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Badge.tsx:18 (success): bg-emerald-50 text-emerald-800 ring-emerald-300.",
+      "archivo": "src/components/Badge.tsx",
+      "patron": "(?<![\\w-])bg\\-emerald\\-50(?![\\w-])|(?<![\\w-])text\\-emerald\\-800(?![\\w-])|(?<![\\w-])ring\\-emerald\\-300(?![\\w-])"
+    },
+    {
+      "id": "3-color-badge-19",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Badge.tsx:19 (warning): bg-amber-50 text-amber-900 ring-amber-300.",
+      "archivo": "src/components/Badge.tsx",
+      "patron": "(?<![\\w-])bg\\-amber\\-50(?![\\w-])|(?<![\\w-])text\\-amber\\-900(?![\\w-])|(?<![\\w-])ring\\-amber\\-300(?![\\w-])"
+    },
+    {
+      "id": "3-color-badge-20",
+      "seccion": "3",
+      "texto": "Colores de Tailwind a mano en Badge.tsx:20 (danger): bg-red-50 text-red-800 ring-red-300.",
+      "archivo": "src/components/Badge.tsx",
+      "patron": "(?<![\\w-])bg\\-red\\-50(?![\\w-])|(?<![\\w-])text\\-red\\-800(?![\\w-])|(?<![\\w-])ring\\-red\\-300(?![\\w-])"
+    },
+    {
+      "id": "3-tonos-rojo",
+      "seccion": "3",
+      "texto": "El rojo de error con tres tonos distintos (red-600, red-700 y red-800).",
+      "archivo": "src/components/",
+      "patron": "(?<![\\w-])(bg|text|border|ring|outline)-red-(600|700|800)(?![\\w-])"
+    },
+    {
+      "id": "3-tonos-texto-secundario",
+      "seccion": "3",
+      "texto": "El texto secundario con dos tonos (gray-600 y gray-500).",
+      "archivo": "src/components/",
+      "patron": "(?<![\\w-])text-gray-(500|600)(?![\\w-])"
+    },
+    {
+      "id": "3-tonos-borde",
+      "seccion": "3",
+      "texto": "El borde neutro con dos tonos (gray-300 y gray-200).",
+      "archivo": "src/components/",
+      "patron": "(?<![\\w-])border-gray-(200|300)(?![\\w-])"
+    },
+    {
+      "id": "4-button-ghost",
+      "seccion": "4",
+      "texto": "Button: variant=\"ghost\" no se adivina (tertiary, text, link).",
+      "archivo": "src/components/Button.tsx",
+      "patron": "'ghost'",
+      "salvoEn": {
+        "archivo": "docs/prop-map.md",
+        "patron": "^\\| `ghost` \\|"
+      }
+    },
+    {
+      "id": "4-button-danger",
+      "seccion": "4",
+      "texto": "Button: variant=\"danger\", cuando Input llama error al mismo concepto.",
+      "archivo": "src/components/Button.tsx",
+      "patron": "'danger'"
+    },
+    {
+      "id": "4-button-iconleft",
+      "seccion": "4",
+      "texto": "Button: iconLeft e iconRight, cuando los demás usan icon.",
+      "archivo": "src/components/Button.tsx",
+      "patron": "\\biconLeft\\b|\\biconRight\\b"
+    },
+    {
+      "id": "4-button-fullwidth",
+      "seccion": "4",
+      "texto": "Button: fullWidth no se adivina (block, width=\"full\").",
+      "archivo": "src/components/Button.tsx",
+      "patron": "\\bfullWidth\\b",
+      "salvoEn": {
+        "archivo": "docs/prop-map.md",
+        "patron": "^\\| `fullWidth` \\|"
+      }
+    },
+    {
+      "id": "4-input-hint",
+      "seccion": "4",
+      "texto": "Input: hint no se adivina (helperText, description, help).",
+      "archivo": "src/components/Input.tsx",
+      "patron": "\\bhint\\b",
+      "salvoEn": {
+        "archivo": "docs/prop-map.md",
+        "patron": "^\\| `hint` \\|"
+      }
+    },
+    {
+      "id": "4-input-error",
+      "seccion": "4",
+      "texto": "Input: error es un texto, no true/false.",
+      "archivo": "src/components/Input.tsx",
+      "patron": "\\berror\\??:\\s*string"
+    },
+    {
+      "id": "4-input-icon",
+      "seccion": "4",
+      "texto": "Input: icon siempre a la izquierda, distinto de iconLeft/iconRight de Button.",
+      "archivo": "src/components/Input.tsx",
+      "patron": "\\bicon\\??:"
+    },
+    {
+      "id": "4-card-padding",
+      "seccion": "4",
+      "texto": "Card: padding para el tamaño, cuando los demás usan size.",
+      "archivo": "src/components/Card.tsx",
+      "patron": "\\bpadding\\??:"
+    },
+    {
+      "id": "4-card-variants",
+      "seccion": "4",
+      "texto": "Card: los valores outlined, elevated y filled no se adivinan.",
+      "archivo": "src/components/Card.tsx",
+      "patron": "'outlined'|'elevated'|'filled'",
+      "salvoEn": {
+        "archivo": "docs/prop-map.md",
+        "patron": "^\\| `outlined` \\|"
+      }
+    },
+    {
+      "id": "4-card-action",
+      "seccion": "4",
+      "texto": "CardHeader: action para el hueco de la derecha no se adivina (extra, aside, trailing).",
+      "archivo": "src/components/Card.tsx",
+      "patron": "\\baction\\??:",
+      "salvoEn": {
+        "archivo": "docs/prop-map.md",
+        "patron": "^\\| `action` \\|"
+      }
+    },
+    {
+      "id": "4-card-title",
+      "seccion": "4",
+      "texto": "CardHeader: title tapa el atributo title de HTML.",
+      "archivo": "src/components/Card.tsx",
+      "patron": "\\btitle\\??:"
+    },
+    {
+      "id": "4-card-h3",
+      "seccion": "4",
+      "texto": "CardHeader: el título es siempre un h3, sin poder elegir el nivel.",
+      "archivo": "src/components/Card.tsx",
+      "patron": "<h3",
+      "salvoEn": {
+        "archivo": "src/components/Card.tsx",
+        "patron": "\\bheadingLevel\\b"
+      }
+    },
+    {
+      "id": "4-cardfooter-justify",
+      "seccion": "4",
+      "texto": "CardFooter trae justify-end y mt-6 fijos.",
+      "archivo": "src/components/Card.tsx",
+      "patron": "(?<![\\w-])justify-end(?![\\w-])[^\\n]*(?<![\\w-])mt-6(?![\\w-])|(?<![\\w-])mt-6(?![\\w-])[^\\n]*justify-end"
+    },
+    {
+      "id": "4-cardfooter-tipo",
+      "seccion": "4",
+      "texto": "No se exporta el tipo CardFooterProps.",
+      "archivo": "src/components/index.ts",
+      "patron": "\\bCardFooterProps\\b",
+      "ausente": true
+    },
+    {
+      "id": "4-badge-neutral",
+      "seccion": "4",
+      "texto": "Badge: por defecto neutral, sin variante con el color de la marca.",
+      "archivo": "src/components/Badge.tsx",
+      "patron": "variant\\s*=\\s*'neutral'",
+      "salvoEn": {
+        "archivo": "docs/prop-map.md",
+        "patron": "^\\| `neutral` \\|"
+      }
+    },
+    {
+      "id": "4-badge-danger",
+      "seccion": "4",
+      "texto": "Badge: danger, que no coincide con el error de Input.",
+      "archivo": "src/components/Badge.tsx",
+      "patron": "'danger'"
+    },
+    {
+      "id": "4-sin-tokens",
+      "seccion": "4",
+      "texto": "No hay tokens con significado como primary o danger.",
+      "archivo": "tokens/tokens.json",
+      "patron": "\"semantic\"",
+      "ausente": true
+    },
+    {
+      "id": "5.1-linea-42",
+      "seccion": "5.1",
+      "texto": "Caja del icono del estado vacío: size-14 rounded-2xl bg-white text-teal-800 (línea 42 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])size\\-14(?![\\w-])|(?<![\\w-])rounded\\-2xl(?![\\w-])|(?<![\\w-])bg\\-white(?![\\w-])|(?<![\\w-])text\\-teal\\-800(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-43",
+      "seccion": "5.1",
+      "texto": "Icono del estado vacío (28 px): size-7 (línea 43 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])size\\-7(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-45",
+      "seccion": "5.1",
+      "texto": "Título del estado vacío (`h2`): text-xl font-semibold text-gray-900 (línea 45 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])text\\-xl(?![\\w-])|(?<![\\w-])font\\-semibold(?![\\w-])|(?<![\\w-])text\\-gray\\-900(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-48",
+      "seccion": "5.1",
+      "texto": "Texto del estado vacío: text-sm text-gray-600 (línea 48 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])text\\-sm(?![\\w-])|(?<![\\w-])text\\-gray\\-600(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-51",
+      "seccion": "5.1",
+      "texto": "Separación de las sugerencias: mt-6 gap-2 (línea 51 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])mt\\-6(?![\\w-])|(?<![\\w-])gap\\-2(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-68",
+      "seccion": "5.1",
+      "texto": "Ancho máximo de la burbuja: max-w-[80%] (línea 68 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])max\\-w\\-\\[80%\\](?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-68-2",
+      "seccion": "5.1",
+      "texto": "Forma y relleno de la burbuja: rounded-2xl px-4 py-3 (línea 68 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])rounded\\-2xl(?![\\w-])|(?<![\\w-])px\\-4(?![\\w-])|(?<![\\w-])py\\-3(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-70",
+      "seccion": "5.1",
+      "texto": "Burbuja de tus mensajes: rounded-br-sm bg-emerald-700 text-white (línea 70 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])rounded\\-br\\-sm(?![\\w-])|(?<![\\w-])bg\\-emerald\\-700(?![\\w-])|(?<![\\w-])text\\-white(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-71",
+      "seccion": "5.1",
+      "texto": "Burbuja del asistente: rounded-bl-sm border border-gray-200 bg-white text-gray-900 (línea 71 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])rounded\\-bl\\-sm(?![\\w-])|(?<![\\w-])border(?![\\w-])|(?<![\\w-])border\\-gray\\-200(?![\\w-])|(?<![\\w-])bg\\-white(?![\\w-])|(?<![\\w-])text\\-gray\\-900(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-77",
+      "seccion": "5.1",
+      "texto": "Hora del mensaje: text-xs text-emerald-50 text-gray-500 (línea 77 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])text\\-xs(?![\\w-])|(?<![\\w-])text\\-emerald\\-50(?![\\w-])|(?<![\\w-])text\\-gray\\-500(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-128",
+      "seccion": "5.1",
+      "texto": "Ancho máximo de la pantalla: max-w-3xl (línea 128 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])max\\-w\\-3xl(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-130",
+      "seccion": "5.1",
+      "texto": "Cabecera: gap-3 border-b border-gray-200 px-4 py-3 (línea 130 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])gap\\-3(?![\\w-])|(?<![\\w-])border\\-b(?![\\w-])|(?<![\\w-])border\\-gray\\-200(?![\\w-])|(?<![\\w-])px\\-4(?![\\w-])|(?<![\\w-])py\\-3(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-131",
+      "seccion": "5.1",
+      "texto": "Caja del icono de la cabecera: size-10 rounded-xl bg-teal-100 text-teal-800 (línea 131 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])size\\-10(?![\\w-])|(?<![\\w-])rounded\\-xl(?![\\w-])|(?<![\\w-])bg\\-teal\\-100(?![\\w-])|(?<![\\w-])text\\-teal\\-800(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-132",
+      "seccion": "5.1",
+      "texto": "Icono de la cabecera: size-5 (línea 132 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])size\\-5(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-134",
+      "seccion": "5.1",
+      "texto": "Ancho mínimo del título: basis-32 (línea 134 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])basis\\-32(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-135",
+      "seccion": "5.1",
+      "texto": "Título de la pantalla (`h1`): text-lg font-semibold text-gray-900 (línea 135 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])text\\-lg(?![\\w-])|(?<![\\w-])font\\-semibold(?![\\w-])|(?<![\\w-])text\\-gray\\-900(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-136",
+      "seccion": "5.1",
+      "texto": "Subtítulo: text-sm text-gray-600 (línea 136 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])text\\-sm(?![\\w-])|(?<![\\w-])text\\-gray\\-600(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-160",
+      "seccion": "5.1",
+      "texto": "Fondo del historial: bg-gray-50 (línea 160 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])bg\\-gray\\-50(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-160-2",
+      "seccion": "5.1",
+      "texto": "Contorno de foco del historial: focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-600 (línea 160 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])focus\\-visible:outline\\-2(?![\\w-])|(?<![\\w-])focus\\-visible:\\-outline\\-offset\\-2(?![\\w-])|(?<![\\w-])focus\\-visible:outline\\-emerald\\-600(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-165",
+      "seccion": "5.1",
+      "texto": "Separación entre mensajes: gap-3 p-4 (línea 165 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])gap\\-3(?![\\w-])|(?<![\\w-])p\\-4(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-171",
+      "seccion": "5.1",
+      "texto": "Aviso «El asistente está escribiendo…»: rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-500 (línea 171 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])rounded\\-2xl(?![\\w-])|(?<![\\w-])border(?![\\w-])|(?<![\\w-])border\\-gray\\-200(?![\\w-])|(?<![\\w-])bg\\-white(?![\\w-])|(?<![\\w-])px\\-4(?![\\w-])|(?<![\\w-])py\\-3(?![\\w-])|(?<![\\w-])text\\-sm(?![\\w-])|(?<![\\w-])text\\-gray\\-500(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-183",
+      "seccion": "5.1",
+      "texto": "Barra para escribir: items-end gap-2 border-t border-gray-200 bg-white p-4 (línea 183 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])items\\-end(?![\\w-])|(?<![\\w-])gap\\-2(?![\\w-])|(?<![\\w-])border\\-t(?![\\w-])|(?<![\\w-])border\\-gray\\-200(?![\\w-])|(?<![\\w-])bg\\-white(?![\\w-])|(?<![\\w-])p\\-4(?![\\w-])"
+    },
+    {
+      "id": "5.1-linea-32",
+      "seccion": "5.1",
+      "texto": "Formato de la hora: 'es-ES' '2-digit' (línea 32 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "'es-ES'|'2-digit'"
+    },
+    {
+      "id": "5.1-linea-107",
+      "seccion": "5.1",
+      "texto": "Lo que tarda en responder el asistente (ms): 900 (línea 107 de la pantalla).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "setTimeout\\([\\s\\S]{0,400}?\\b900\\b"
+    },
+    {
+      "id": "5.2-cabecera",
+      "seccion": "5.2",
+      "texto": "La cabecera está hecha a mano (caja de icono, título y subtítulo).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "import \\{[^}]*\\bPageHeader\\b[^}]*\\} from '@/components'",
+      "ausente": true
+    },
+    {
+      "id": "5.2-vacio",
+      "seccion": "5.2",
+      "texto": "El estado vacío está hecho dentro de la pantalla.",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "function EmptyState\\b"
+    },
+    {
+      "id": "5.2-burbuja",
+      "seccion": "5.2",
+      "texto": "MessageBubble: una burbuja de mensaje creada dentro de la pantalla.",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "function MessageBubble\\b"
+    },
+    {
+      "id": "5.2-escribiendo",
+      "seccion": "5.2",
+      "texto": "El aviso «escribiendo» es una burbuja escrita aparte.",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "ConversationMessage[^>]*\\bisLoading\\b",
+      "ausente": true
+    },
+    {
+      "id": "5.2-foco",
+      "seccion": "5.2",
+      "texto": "El anillo de foco del historial está copiado a mano.",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "focus-visible:(?!focus-ring)"
+    },
+    {
+      "id": "5.2-divisores",
+      "seccion": "5.2",
+      "texto": "Las líneas que separan la cabecera, el historial y la barra están hechas con bordes sueltos.",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])border-(t|b)(?![\\w-])"
+    },
+    {
+      "id": "5.3-mine",
+      "seccion": "5.3",
+      "texto": "author y la variable mine para elegir el aspecto de la burbuja, en vez de un componente.",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "\\bmine\\b"
+    },
+    {
+      "id": "5.3-onpick",
+      "seccion": "5.3",
+      "texto": "onPick, un nombre inventado (React usa onClick).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "\\bonPick\\b"
+    },
+    {
+      "id": "5.3-thinking",
+      "seccion": "5.3",
+      "texto": "thinking, y la pantalla desactiva el botón a mano porque Button no tiene isLoading.",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "\\bthinking\\b"
+    },
+    {
+      "id": "5.3-title",
+      "seccion": "5.3",
+      "texto": "title es a la vez el texto del menú y la prop del título de CardHeader.",
+      "archivo": "src/components/Card.tsx",
+      "patron": "\\btitle\\??:"
+    },
+    {
+      "id": "5.3-ghost-borrar",
+      "seccion": "5.3",
+      "texto": "«Borrar conversación» con variant=\"ghost\", cuando la variante para borrar es la de error.",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "variant=\"ghost\"[\\s\\S]{0,200}?Borrar"
+    },
+    {
+      "id": "5.3-filled",
+      "seccion": "5.3",
+      "texto": "<Card variant=\"filled\"> para destacar, por cómo se ve.",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "variant=\"filled\""
+    },
+    {
+      "id": "5.3-teal-emerald",
+      "seccion": "5.3",
+      "texto": "teal en las cajas de icono y emerald en las burbujas y el foco.",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])\\w+-teal-\\d+"
+    },
+    {
+      "id": "5.3-titulos",
+      "seccion": "5.3",
+      "texto": "El h2 (text-xl) es más grande que el h1 (text-lg).",
+      "archivo": "src/screens/antes.tsx",
+      "patron": "(?<![\\w-])text-xl(?![\\w-])"
+    }
+  ]
+}

@@ -18,6 +18,9 @@ describe('ultimaEntrada', () => {
   it('devuelve la más reciente, aunque no vaya la última', () => {
     expect(ultimaEntrada({ history: [entrada('2026-12-30'), entrada('2026-12-29')] })?.date).toBe('2026-12-30')
   })
+  it('salta los días calculados desde git, que no tienen el estado de los componentes', () => {
+    expect(ultimaEntrada({ history: [entrada('2026-12-29'), { date: '2026-12-30', commit: 'abc' }] })?.date).toBe('2026-12-29')
+  })
 })
 
 describe('marca y queFalta', () => {
