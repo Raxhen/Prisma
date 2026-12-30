@@ -456,7 +456,7 @@
     },
     {
       "date": "2026-12-30",
-      "commit": "c527af609fa63f546bd5c9b545e4a24d6d159587",
+      "commit": "5d28403a73996d2bec8bbe61af39c56b75a0f108",
       "checks": {
         "raw-values": {
           "ok": true,
@@ -481,8 +481,8 @@
       },
       "states": {
         "draft": 0,
-        "beta": 1,
-        "stable": 10,
+        "beta": 0,
+        "stable": 11,
         "deprecated": 0
       },
       "components": {
@@ -719,7 +719,7 @@
           }
         },
         "PageHeader": {
-          "state": "beta",
+          "state": "stable",
           "criteria": {
             "contrato": {
               "ok": true,
@@ -744,10 +744,8 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "Figma tiene la versión del commit 83ffb8b, pero su código, su contrato o su historia cambiaron después, en 49ba50a. Pasa la skill components-to-figma."
-            ],
+            "ok": true,
+            "missing": [],
             "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6846"
           }
         },
@@ -852,9 +850,9 @@
         }
       },
       "scores": {
-        "componentes": 98,
+        "componentes": 100,
         "accesibilidad": 100,
-        "figma": 92,
+        "figma": 100,
         "evals": 100,
         "ia": 100
       },
@@ -1135,14 +1133,9 @@
             "differences": []
           },
           "PageHeader": {
-            "state": "desfasado",
+            "state": "alineado",
             "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6846",
-            "differences": [
-              {
-                "property": null,
-                "message": "Figma tiene la versión del commit 83ffb8b, pero su código, su contrato o su historia cambiaron después, en 49ba50a. Pasa la skill components-to-figma."
-              }
-            ]
+            "differences": []
           },
           "Switch": {
             "state": "alineado",

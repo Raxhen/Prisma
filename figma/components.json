@@ -148,8 +148,8 @@
       "page": "PageHeader",
       "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6846",
       "key": "0af1b128ddd95ba144a72d8be2aca8e3f30240a4",
-      "syncedAt": "2026-12-30T12:51:05Z",
-      "commit": "83ffb8b8293067ac5134547c56fff71a8d58075a",
+      "syncedAt": "2026-12-30T15:48:17Z",
+      "commit": "49ba50a40ba5cef4b99b35c80c007e2efa3e770d",
       "properties": [
         { "name": "heading", "type": "TEXT", "default": "Asistente" },
         { "name": "description.", "type": "BOOLEAN", "default": true },
