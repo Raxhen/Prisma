@@ -278,7 +278,8 @@
       "Corto: de una a tres palabras.",
       "Solo la primera letra en mayúscula, sin punto final.",
       "Nunca «Sí», «No», «OK» o «Aceptar» sueltos: el botón tiene que entenderse sin leer lo de alrededor.",
-      "Un botón solo con icono lleva un aria-label con el mismo estilo: «Borrar nota»."
+      "Un botón solo con icono lleva un aria-label con el mismo estilo: «Borrar nota».",
+      "Excepción: en las sugerencias de una conversación, el botón envía su propio texto, así que dice la frase entera tal como se enviará: «¿Cuándo es mi próxima revisión?»."
     ],
     "examples": [
       {

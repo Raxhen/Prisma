@@ -49,8 +49,8 @@ function App() {
         aria-label="Pantallas"
         className="shrink-0 overflow-x-auto border-b border-border-neutral bg-background-neutral"
       >
-        <ul className="flex items-center gap-1 px-4 py-2">
-          <li className="mr-3 shrink-0 font-bold text-text-neutral-strong">Prisma</li>
+        <ul className="flex items-center gap-space-xs px-space-lg py-space-sm">
+          <li className="mr-space-md shrink-0 text-title text-text-neutral-strong">Prisma</li>
           {routes.map((r) => {
             const current = r.slug === route?.slug
             return (
@@ -58,7 +58,7 @@ function App() {
                 <a
                   href={`#/${r.slug}`}
                   aria-current={current ? 'page' : undefined}
-                  className={`block rounded-full px-4 py-2 text-sm font-medium focus-visible:focus-ring-primary ${
+                  className={`block rounded-radius-full px-space-lg py-space-sm text-label focus-visible:focus-ring-primary ${
                     current
                       ? 'bg-background-primary text-text-primary-inverse'
                       : 'text-text-neutral hover:bg-background-neutral-hover'
@@ -77,11 +77,11 @@ function App() {
         {route ? (
           <route.Component />
         ) : (
-          <div className="mx-auto max-w-xl px-6 py-16 text-center">
-            <h1 className="text-2xl font-semibold text-text-neutral-strong">
+          <div className="mx-auto max-w-xl px-space-xl py-space-4xl text-center">
+            <h1 className="text-heading text-text-neutral-strong">
               Esta página no existe
             </h1>
-            <p className="mt-2 text-text-neutral-subtle">
+            <p className="mt-space-sm text-body text-text-neutral-subtle">
               No hay ninguna pantalla en <code>#/{slug}</code>. Elige una del
               menú.
             </p>

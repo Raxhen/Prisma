@@ -61,9 +61,9 @@
     {
       "name": "placeholder",
       "type": "string",
-      "default": "'Escribe aquí…'",
+      "default": null,
       "required": false,
-      "description": "ConversationComposer: texto de ejemplo del campo vacío.",
+      "description": "ConversationComposer: texto de ejemplo del campo vacío. No tiene ninguno por defecto.",
       "inherited": true
     },
     {
@@ -275,7 +275,8 @@
     "rules": [
       "El aviso de isLoading dice quién escribe, con puntos suspensivos: «El asistente está escribiendo…».",
       "El asistente habla de tú, con frases cortas, y no da diagnósticos.",
-      "La hora va escrita como la dice la persona, «10:42», sin segundos."
+      "La hora va escrita como la dice la persona, «10:42», sin segundos.",
+      "El texto de ejemplo del campo (placeholder), si lo hay, es algo que la persona podría preguntar, como «¿Cuándo es mi próxima cita?», y no una instrucción como «Escribe aquí…»."
     ],
     "examples": [
       {

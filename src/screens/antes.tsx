@@ -87,7 +87,7 @@ export default function Antes() {
         action={
           messages.length > 0 ? (
             <Button
-              variant="ghost"
+              variant="error"
               size="sm"
               iconStart={<IconTrash />}
               onClick={() => setMessages([])}
@@ -131,6 +131,7 @@ export default function Antes() {
 
       <ConversationComposer
         label="Mensaje"
+        placeholder="¿Cuándo es mi próxima cita?"
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         onSubmit={send}

@@ -103,6 +103,11 @@ describe('ConversationComposer', () => {
     expect(campo).toHaveAttribute('placeholder', '¿Cuándo es mi próxima cita?')
   })
 
+  it('sin placeholder, el campo no tiene texto de ejemplo', () => {
+    render(<Composer onSubmit={vi.fn()} />)
+    expect(screen.getByLabelText('Mensaje')).not.toHaveAttribute('placeholder')
+  })
+
   it('con el campo vacío, o solo con espacios, Enviar está desactivado', async () => {
     render(<Composer onSubmit={vi.fn()} />)
     const enviar = screen.getByRole('button', { name: 'Enviar' })

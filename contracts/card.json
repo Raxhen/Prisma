@@ -7,7 +7,7 @@
   "neverUseFor": [
     "Como botón o enlace (con onClick en Card): no se podría usar con el teclado. Pon un Button dentro, en CardFooter.",
     "Para separar las secciones de una pantalla: usa encabezados y espaciado.",
-    "Para avisos o mensajes de error: hace falta un componente de aviso. Prisma todavía no lo tiene.",
+    "Para avisos o mensajes de error: si cuentan algo que acaba de pasar, como «Nota guardada», usa Toast. Para un aviso que se queda en la pantalla y pide atención o una acción, hace falta un componente de aviso que Prisma todavía no tiene.",
     "Tarjetas dentro de tarjetas."
   ],
   "props": [
