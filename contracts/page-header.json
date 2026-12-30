@@ -40,7 +40,7 @@
       "type": "ReactNode",
       "default": null,
       "required": false,
-      "description": "Hueco a la derecha del título para una sola pieza, como un Badge o un Button ghost. Si no cabe, baja a otra línea.",
+      "description": "Hueco a la derecha del título para una sola pieza, como un Badge o un Button pequeño: ghost, o error si borra algo. Si no cabe, baja a otra línea.",
       "inherited": false
     },
     {
@@ -125,7 +125,7 @@
   "guidelines": {
     "do": [
       "Ponla la primera en cada pantalla, con el nombre de la pantalla como heading.",
-      "Usa action para una sola pieza: una etiqueta de estado (Badge) o una acción secundaria (Button ghost)."
+      "Usa action para una sola pieza: una etiqueta de estado (Badge) o una acción secundaria: un Button ghost, o error si borra algo, como «Borrar conversación»."
     ],
     "dont": [
       "No la copies en la pantalla para cambiar el tamaño del título o la línea: si falta algo, se pide a Prisma.",
@@ -139,7 +139,7 @@
       },
       {
         "component": "Button",
-        "how": "Un Button ghost size=\"sm\" en action para una acción secundaria, como «Borrar conversación»."
+        "how": "Un Button size=\"sm\" en action: ghost para una acción secundaria, o error si borra algo, como «Borrar conversación»."
       }
     ]
   },

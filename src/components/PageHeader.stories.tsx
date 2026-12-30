@@ -28,14 +28,14 @@ export const Playground: Story = {
 /** Solo el título y la frase, sin icono ni acción. */
 export const SoloTexto: Story = {}
 
-/** Con una acción secundaria a la derecha, un Button ghost pequeño. */
+/** Con una acción a la derecha: un Button pequeño, error porque borra algo. */
 export const ConAccion: Story = {
   args: {
     heading: 'Mis citas',
     description: 'Las próximas revisiones y las que ya pasaron',
     iconStart: <IconCalendarEvent />,
     action: (
-      <Button variant="ghost" size="sm" iconStart={<IconTrash />}>
+      <Button variant="error" size="sm" iconStart={<IconTrash />}>
         Borrar historial
       </Button>
     ),

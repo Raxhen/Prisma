@@ -8,7 +8,7 @@ export interface PageHeaderProps
   description?: ReactNode
   /** Icono delante del título, en una caja de color. Es decorativo: el lector de pantalla no lo lee. */
   iconStart?: ReactNode
-  /** Hueco a la derecha para una sola pieza, como un Badge o un Button ghost. */
+  /** Hueco a la derecha para una sola pieza, como un Badge o un Button pequeño: ghost, o error si borra algo. */
   action?: ReactNode
 }
 
