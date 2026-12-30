@@ -2,14 +2,14 @@
 
 > **Archivo generado** por `scripts/checks.mjs` (`npm run checks`). No lo edites a mano: el estado de cada componente se calcula con los criterios del [ADR-004](adr/004-estado-de-componentes.md). Si un estado no es el que esperabas, arregla el componente y vuelve a ejecutar `npm run checks`.
 
-11 componentes: 5 stable, 0 beta, 6 draft y 0 deprecated.
+11 componentes: 4 stable, 1 beta, 6 draft y 0 deprecated.
 
 | Componente | Estado | 1 · Contrato | 2 · Historias y test | 3 · Solo tokens | 4 · Accesibilidad | 5 · Evals | Figma |
 |---|---|---|---|---|---|---|---|
 | [Badge](../src/components/Badge.tsx) | **stable** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=22-90) |
 | [Button](../src/components/Button.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=4-2) |
 | [Card](../src/components/Card.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=26-2563) |
-| [Conversation](../src/components/Conversation.tsx) | **stable** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6912) |
+| [Conversation](../src/components/Conversation.tsx) | **beta** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | [❌](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6912) |
 | [Dialog](../src/components/Dialog.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6198) |
 | [EmptyState](../src/components/EmptyState.tsx) | **stable** | ✅ | ✅ | ✅ | ✅ | — (no cuenta) | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6866) |
 | [Input](../src/components/Input.tsx) | **draft** | ✅ | ✅ | ✅ | ✅ | ❌ | [✅](https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=23-256) |
@@ -39,7 +39,7 @@ No le falta nada.
 
 ### Conversation
 
-No le falta nada.
+- **Figma:** Figma tiene la versión del commit 83ffb8b, pero su código, su contrato o su historia cambiaron después, en 5ee30ba. Pasa la skill components-to-figma.
 
 ### Dialog
 
