@@ -1,6 +1,126 @@
 {
-  "$description": "Histórico de npm run checks (scripts/checks.mjs), una entrada por fecha: si pasa cada check, el estado de cada componente y lo que cumple de cada criterio del ADR-004. Si se ejecuta varias veces el mismo día, se queda la última. No se edita a mano.",
+  "$description": "Histórico de npm run checks (scripts/checks.mjs), una entrada por fecha. Si se ejecuta varias veces el mismo día, se queda la última. Cada entrada tiene: si pasa cada check (checks); el estado de cada componente y lo que cumple de cada criterio del ADR-004 (states, components); la nota de 0 a 100 de cada área (scores); la tendencia (trend): los fallos de los checks, los hallazgos de docs/audit.md que siguen en el código y los tokens que hay que tocar para cambiar el color de marca; qué hallazgos siguen (audit); los tokens de la marca (brand); la accesibilidad de cada componente por regla (a11y); el estado de cada componente en Figma (figma); y si un agente puede leer y usar bien el DS (ai). Las entradas con source: \"git\" son de días en los que no se pasó npm run checks: se calculan desde git con el código de ese día, y solo tienen los hallazgos y los tokens de la marca. Cómo se calcula cada número está en scripts/checks/metricas.mjs. No se edita a mano.",
   "history": [
+    {
+      "date": "2026-11-23",
+      "commit": "17f2c25da10e2bb643b3260b60b84091d3684d5b",
+      "source": "git",
+      "trend": {
+        "checkErrors": null,
+        "auditFindings": 94,
+        "brandTokens": null
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "commit": "47eb3a9eeea88ed00c2d176b3e1aa446b8a4157f",
+      "source": "git",
+      "trend": {
+        "checkErrors": null,
+        "auditFindings": 94,
+        "brandTokens": null
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "commit": "d8b66a8c836de55d03ef0e58421c0c175d58ce28",
+      "source": "git",
+      "trend": {
+        "checkErrors": null,
+        "auditFindings": 62,
+        "brandTokens": 10
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "commit": "ac6850b7789c5fdeeb07bd274dec32598e4e79b5",
+      "source": "git",
+      "trend": {
+        "checkErrors": null,
+        "auditFindings": 61,
+        "brandTokens": 10
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "commit": "f61f6f574b2876791f53eab38f509c59f534bb1a",
+      "source": "git",
+      "trend": {
+        "checkErrors": null,
+        "auditFindings": 61,
+        "brandTokens": 10
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "commit": "d017cfad8a903c738ab32cdc574ad6a22fbf3535",
+      "source": "git",
+      "trend": {
+        "checkErrors": null,
+        "auditFindings": 52,
+        "brandTokens": 10
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "commit": "e4b5fd43df12cc49d22e0f452c682fcc2a0daa16",
+      "source": "git",
+      "trend": {
+        "checkErrors": null,
+        "auditFindings": 44,
+        "brandTokens": 10
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "commit": "9ae421ee03428ab951d24679155596531d720ab5",
+      "source": "git",
+      "trend": {
+        "checkErrors": null,
+        "auditFindings": 44,
+        "brandTokens": 10
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "commit": "8e4bc971f379145a82725afba804563560360799",
+      "source": "git",
+      "trend": {
+        "checkErrors": null,
+        "auditFindings": 44,
+        "brandTokens": 10
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "commit": "2fa926c486dce20a9305b1ca71114cf37c7e3837",
+      "source": "git",
+      "trend": {
+        "checkErrors": null,
+        "auditFindings": 44,
+        "brandTokens": 10
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "commit": "997416de516cf4a27ea984b1fb001a3dcbac01be",
+      "source": "git",
+      "trend": {
+        "checkErrors": null,
+        "auditFindings": 44,
+        "brandTokens": 10
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "commit": "9a8665e0329176d80621bfd9fe66aa2b58078aa0",
+      "source": "git",
+      "trend": {
+        "checkErrors": null,
+        "auditFindings": 44,
+        "brandTokens": 10
+      }
+    },
     {
       "date": "2026-12-29",
       "commit": "b0bf9272f69cded963c2814ae2373315ba06c133",
@@ -326,6 +446,866 @@
             ],
             "url": null
           }
+        }
+      },
+      "trend": {
+        "checkErrors": 0,
+        "auditFindings": 44,
+        "brandTokens": 10
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "commit": "a447cbb05ca4c1bd486805d2a5c533339fafa453",
+      "checks": {
+        "raw-values": {
+          "ok": true,
+          "errors": 0
+        },
+        "prop-map": {
+          "ok": true,
+          "errors": 0
+        },
+        "contracts": {
+          "ok": true,
+          "errors": 0
+        },
+        "accesibilidad": {
+          "ok": true,
+          "errors": 0
+        },
+        "drift": {
+          "ok": true,
+          "errors": 0
+        }
+      },
+      "states": {
+        "draft": 6,
+        "beta": 2,
+        "stable": 0,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": {
+          "state": "beta",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": true,
+              "counts": false,
+              "missing": []
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma: falta pasar la skill components-to-figma."
+            ],
+            "url": null
+          }
+        },
+        "Button": {
+          "state": "draft",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "El eval 02-perfil lo usa y tiene 0 de 5 intentos de main revisados."
+              ],
+              "counts": true,
+              "evals": [
+                "02-perfil",
+                "03-cancelar-cita"
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": [],
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=4-2"
+          }
+        },
+        "Card": {
+          "state": "draft",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "El eval 01-recordatorios lo usa y tiene 0 de 5 intentos de main revisados.",
+                "El eval 02-perfil lo usa y tiene 0 de 5 intentos de main revisados."
+              ],
+              "counts": true,
+              "evals": [
+                "01-recordatorios",
+                "02-perfil"
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma: falta pasar la skill components-to-figma."
+            ],
+            "url": null
+          }
+        },
+        "Dialog": {
+          "state": "draft",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "El eval 04-conocer-el-ds lo usa y tiene 0 de 5 intentos de main revisados."
+              ],
+              "counts": true,
+              "evals": [
+                "03-cancelar-cita",
+                "04-conocer-el-ds"
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma: falta pasar la skill components-to-figma."
+            ],
+            "url": null
+          }
+        },
+        "Input": {
+          "state": "draft",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "El eval 02-perfil lo usa y tiene 0 de 5 intentos de main revisados."
+              ],
+              "counts": true,
+              "evals": [
+                "02-perfil"
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma: falta pasar la skill components-to-figma."
+            ],
+            "url": null
+          }
+        },
+        "Switch": {
+          "state": "draft",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "El eval 01-recordatorios lo usa y tiene 0 de 5 intentos de main revisados."
+              ],
+              "counts": true,
+              "evals": [
+                "01-recordatorios"
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": [],
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=6-881"
+          }
+        },
+        "Textarea": {
+          "state": "beta",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": true,
+              "counts": false,
+              "missing": []
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma: falta pasar la skill components-to-figma."
+            ],
+            "url": null
+          }
+        },
+        "Toast": {
+          "state": "draft",
+          "criteria": {
+            "contrato": {
+              "ok": true,
+              "missing": []
+            },
+            "historias": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accesibilidad": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "El eval 04-conocer-el-ds lo usa y tiene 0 de 5 intentos de main revisados."
+              ],
+              "counts": true,
+              "evals": [
+                "04-conocer-el-ds"
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma: falta pasar la skill components-to-figma."
+            ],
+            "url": null
+          }
+        }
+      },
+      "scores": {
+        "componentes": 74,
+        "accesibilidad": 100,
+        "figma": 33,
+        "evals": 25,
+        "ia": 63
+      },
+      "trend": {
+        "checkErrors": 0,
+        "auditFindings": 25,
+        "brandTokens": 10
+      },
+      "audit": {
+        "total": 94,
+        "presentes": [
+          "3-hex-favicon",
+          "3-medida-card-74",
+          "4-button-fullwidth",
+          "4-input-hint",
+          "4-card-variants",
+          "4-card-action",
+          "4-badge-neutral",
+          "5.1-linea-71",
+          "5.1-linea-128",
+          "5.1-linea-130",
+          "5.1-linea-134",
+          "5.1-linea-171",
+          "5.1-linea-183",
+          "5.1-linea-32",
+          "5.1-linea-107",
+          "5.2-cabecera",
+          "5.2-vacio",
+          "5.2-burbuja",
+          "5.2-escribiendo",
+          "5.2-divisores",
+          "5.3-mine",
+          "5.3-onpick",
+          "5.3-thinking",
+          "5.3-ghost-borrar",
+          "5.3-filled"
+        ]
+      },
+      "brand": {
+        "count": 10,
+        "brandSteps": 11,
+        "used": [
+          "primitive.color.brand.200",
+          "primitive.color.brand.300",
+          "primitive.color.brand.400",
+          "primitive.color.brand.50",
+          "primitive.color.brand.500",
+          "primitive.color.brand.600",
+          "primitive.color.brand.700",
+          "primitive.color.brand.800",
+          "primitive.color.brand.900",
+          "primitive.color.brand.950"
+        ],
+        "copies": []
+      },
+      "a11y": {
+        "Badge": {
+          "contraste": {
+            "ok": true,
+            "problems": []
+          },
+          "teclado": {
+            "ok": true,
+            "problems": []
+          },
+          "nombre": {
+            "ok": true,
+            "problems": []
+          },
+          "lectura": {
+            "ok": true,
+            "problems": []
+          }
+        },
+        "Button": {
+          "contraste": {
+            "ok": true,
+            "problems": []
+          },
+          "teclado": {
+            "ok": true,
+            "problems": []
+          },
+          "nombre": {
+            "ok": true,
+            "problems": []
+          },
+          "lectura": {
+            "ok": true,
+            "problems": []
+          }
+        },
+        "Card": {
+          "contraste": {
+            "ok": true,
+            "problems": []
+          },
+          "teclado": {
+            "ok": true,
+            "problems": []
+          },
+          "nombre": {
+            "ok": true,
+            "problems": []
+          },
+          "lectura": {
+            "ok": true,
+            "problems": []
+          }
+        },
+        "Dialog": {
+          "contraste": {
+            "ok": true,
+            "problems": []
+          },
+          "teclado": {
+            "ok": true,
+            "problems": []
+          },
+          "nombre": {
+            "ok": true,
+            "problems": []
+          },
+          "lectura": {
+            "ok": true,
+            "problems": []
+          }
+        },
+        "Input": {
+          "contraste": {
+            "ok": true,
+            "problems": []
+          },
+          "teclado": {
+            "ok": true,
+            "problems": []
+          },
+          "nombre": {
+            "ok": true,
+            "problems": []
+          },
+          "lectura": {
+            "ok": true,
+            "problems": []
+          }
+        },
+        "Switch": {
+          "contraste": {
+            "ok": true,
+            "problems": []
+          },
+          "teclado": {
+            "ok": true,
+            "problems": []
+          },
+          "nombre": {
+            "ok": true,
+            "problems": []
+          },
+          "lectura": {
+            "ok": true,
+            "problems": []
+          }
+        },
+        "Textarea": {
+          "contraste": {
+            "ok": true,
+            "problems": []
+          },
+          "teclado": {
+            "ok": true,
+            "problems": []
+          },
+          "nombre": {
+            "ok": true,
+            "problems": []
+          },
+          "lectura": {
+            "ok": true,
+            "problems": []
+          }
+        },
+        "Toast": {
+          "contraste": {
+            "ok": true,
+            "problems": []
+          },
+          "teclado": {
+            "ok": true,
+            "problems": []
+          },
+          "nombre": {
+            "ok": true,
+            "problems": []
+          },
+          "lectura": {
+            "ok": true,
+            "problems": []
+          }
+        }
+      },
+      "figma": {
+        "variables": {
+          "ok": true,
+          "problems": []
+        },
+        "components": {
+          "Badge": {
+            "state": "sin pasar",
+            "url": null,
+            "differences": [
+              {
+                "property": "children",
+                "message": "Falta en Figma la propiedad «children»."
+              },
+              {
+                "property": "variant",
+                "message": "Falta en Figma la propiedad «variant»."
+              },
+              {
+                "property": "size",
+                "message": "Falta en Figma la propiedad «size»."
+              },
+              {
+                "property": "iconStart",
+                "message": "Falta en Figma la propiedad «iconStart»."
+              },
+              {
+                "property": "iconStart.",
+                "message": "Falta en Figma la propiedad «iconStart.»."
+              }
+            ]
+          },
+          "Button": {
+            "state": "alineado",
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=4-2",
+            "differences": []
+          },
+          "Card": {
+            "state": "sin pasar",
+            "url": null,
+            "differences": [
+              {
+                "property": "variant",
+                "message": "Falta en Figma la propiedad «variant»."
+              },
+              {
+                "property": "size",
+                "message": "Falta en Figma la propiedad «size»."
+              },
+              {
+                "property": "children",
+                "message": "Falta en Figma la propiedad «children»."
+              },
+              {
+                "property": "heading",
+                "message": "Falta en Figma la propiedad «heading»."
+              },
+              {
+                "property": "description.",
+                "message": "Falta en Figma la propiedad «description.»."
+              },
+              {
+                "property": "description",
+                "message": "Falta en Figma la propiedad «description»."
+              },
+              {
+                "property": "iconStart",
+                "message": "Falta en Figma la propiedad «iconStart»."
+              },
+              {
+                "property": "iconStart.",
+                "message": "Falta en Figma la propiedad «iconStart.»."
+              },
+              {
+                "property": "action",
+                "message": "Falta en Figma la propiedad «action»."
+              }
+            ]
+          },
+          "Dialog": {
+            "state": "sin pasar",
+            "url": null,
+            "differences": [
+              {
+                "property": "heading",
+                "message": "Falta en Figma la propiedad «heading»."
+              },
+              {
+                "property": "description.",
+                "message": "Falta en Figma la propiedad «description.»."
+              },
+              {
+                "property": "description",
+                "message": "Falta en Figma la propiedad «description»."
+              },
+              {
+                "property": "children",
+                "message": "Falta en Figma la propiedad «children»."
+              },
+              {
+                "property": "footer",
+                "message": "Falta en Figma la propiedad «footer»."
+              }
+            ]
+          },
+          "Input": {
+            "state": "sin pasar",
+            "url": null,
+            "differences": [
+              {
+                "property": "label",
+                "message": "Falta en Figma la propiedad «label»."
+              },
+              {
+                "property": "hint.",
+                "message": "Falta en Figma la propiedad «hint.»."
+              },
+              {
+                "property": "hint",
+                "message": "Falta en Figma la propiedad «hint»."
+              },
+              {
+                "property": "invalid",
+                "message": "Falta en Figma la propiedad «invalid»."
+              },
+              {
+                "property": "errorMessage.",
+                "message": "Falta en Figma la propiedad «errorMessage.»."
+              },
+              {
+                "property": "errorMessage",
+                "message": "Falta en Figma la propiedad «errorMessage»."
+              },
+              {
+                "property": "iconStart",
+                "message": "Falta en Figma la propiedad «iconStart»."
+              },
+              {
+                "property": "iconStart.",
+                "message": "Falta en Figma la propiedad «iconStart.»."
+              },
+              {
+                "property": "size",
+                "message": "Falta en Figma la propiedad «size»."
+              },
+              {
+                "property": "required",
+                "message": "Falta en Figma la propiedad «required»."
+              },
+              {
+                "property": "disabled",
+                "message": "Falta en Figma la propiedad «disabled»."
+              },
+              {
+                "property": "state",
+                "message": "Falta en Figma la propiedad «state»."
+              }
+            ]
+          },
+          "Switch": {
+            "state": "alineado",
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=6-881",
+            "differences": []
+          },
+          "Textarea": {
+            "state": "sin pasar",
+            "url": null,
+            "differences": [
+              {
+                "property": "label",
+                "message": "Falta en Figma la propiedad «label»."
+              },
+              {
+                "property": "hint.",
+                "message": "Falta en Figma la propiedad «hint.»."
+              },
+              {
+                "property": "hint",
+                "message": "Falta en Figma la propiedad «hint»."
+              },
+              {
+                "property": "invalid",
+                "message": "Falta en Figma la propiedad «invalid»."
+              },
+              {
+                "property": "errorMessage.",
+                "message": "Falta en Figma la propiedad «errorMessage.»."
+              },
+              {
+                "property": "errorMessage",
+                "message": "Falta en Figma la propiedad «errorMessage»."
+              },
+              {
+                "property": "size",
+                "message": "Falta en Figma la propiedad «size»."
+              },
+              {
+                "property": "required",
+                "message": "Falta en Figma la propiedad «required»."
+              },
+              {
+                "property": "disabled",
+                "message": "Falta en Figma la propiedad «disabled»."
+              },
+              {
+                "property": "state",
+                "message": "Falta en Figma la propiedad «state»."
+              }
+            ]
+          },
+          "Toast": {
+            "state": "sin pasar",
+            "url": null,
+            "differences": [
+              {
+                "property": "children",
+                "message": "Falta en Figma la propiedad «children»."
+              },
+              {
+                "property": "heading.",
+                "message": "Falta en Figma la propiedad «heading.»."
+              },
+              {
+                "property": "heading",
+                "message": "Falta en Figma la propiedad «heading»."
+              },
+              {
+                "property": "variant",
+                "message": "Falta en Figma la propiedad «variant»."
+              },
+              {
+                "property": "state",
+                "message": "Falta en Figma la propiedad «state»."
+              }
+            ]
+          }
+        }
+      },
+      "ai": {
+        "readable": [
+          {
+            "id": "agents",
+            "name": "AGENTS.md",
+            "ok": true,
+            "problems": []
+          },
+          {
+            "id": "contratos",
+            "name": "Contratos",
+            "ok": true,
+            "problems": []
+          },
+          {
+            "id": "prop-map",
+            "name": "Prop map",
+            "ok": true,
+            "problems": []
+          },
+          {
+            "id": "skills",
+            "name": "Skills",
+            "ok": true,
+            "problems": [],
+            "count": 5
+          }
+        ],
+        "usage": {
+          "expected": 20,
+          "reviewed": 5,
+          "passed": 5,
+          "prompts": [
+            {
+              "id": "01-recordatorios",
+              "expected": 5,
+              "before": {
+                "reviewed": 0,
+                "passed": 0
+              },
+              "after": {
+                "reviewed": 0,
+                "passed": 0
+              }
+            },
+            {
+              "id": "02-perfil",
+              "expected": 5,
+              "before": {
+                "reviewed": 0,
+                "passed": 0
+              },
+              "after": {
+                "reviewed": 0,
+                "passed": 0
+              }
+            },
+            {
+              "id": "03-cancelar-cita",
+              "expected": 5,
+              "before": {
+                "reviewed": 5,
+                "passed": 0
+              },
+              "after": {
+                "reviewed": 5,
+                "passed": 5
+              }
+            },
+            {
+              "id": "04-conocer-el-ds",
+              "expected": 5,
+              "before": {
+                "reviewed": 0,
+                "passed": 0
+              },
+              "after": {
+                "reviewed": 0,
+                "passed": 0
+              }
+            }
+          ]
         }
       }
     }

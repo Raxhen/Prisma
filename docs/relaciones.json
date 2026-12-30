@@ -1,6 +1,6 @@
 {
   "$description": "Mapa de Prisma, generado por npm run checks (scripts/checks.mjs). Para cada componente: sus piezas, qué componentes usa, quién lo usa (otros componentes, pantallas y la app) y cuántas veces, cuántas veces aparece en total y qué tokens usa. No se edita a mano.",
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "components": {
     "Badge": {
       "file": "src/components/Badge.tsx",

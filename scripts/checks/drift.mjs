@@ -45,27 +45,32 @@ export function figmaMap() {
 
 const show = (p) => `${p.name} (${p.type}${p.values ? `: ${p.values.join(', ')}` : ''}${p.default !== undefined ? `; por defecto ${p.default}` : ''})`
 
-/** Compara las propiedades de Figma de un componente con las del mapa. Devuelve los fallos, en palabras. */
+/**
+ * Compara las propiedades de Figma de un componente con las del mapa. Devuelve los fallos:
+ * cada uno con la propiedad a la que se refiere (property, null si es el orden) y el fallo
+ * en palabras (message).
+ */
 export function compareComponent(saved, expected) {
   const problems = []
+  const add = (property, message) => problems.push({ property, message })
   const savedNames = saved.map((p) => p.name)
   const expectedNames = expected.map((p) => p.name)
-  for (const p of expected) if (!savedNames.includes(p.name)) problems.push(`Falta en Figma la propiedad ${show(p)}.`)
-  for (const p of saved) if (!expectedNames.includes(p.name)) problems.push(`Figma tiene la propiedad «${p.name}», que no está en docs/figma-map.md.`)
+  for (const p of expected) if (!savedNames.includes(p.name)) add(p.name, `Falta en Figma la propiedad ${show(p)}.`)
+  for (const p of saved) if (!expectedNames.includes(p.name)) add(p.name, `Figma tiene la propiedad «${p.name}», que no está en docs/figma-map.md.`)
   for (const want of expected) {
     const have = saved.find((p) => p.name === want.name)
     if (!have) continue
-    if (have.type !== want.type) problems.push(`«${want.name}» es ${have.type} en Figma y ${want.type} en el mapa.`)
+    if (have.type !== want.type) add(want.name, `«${want.name}» es ${have.type} en Figma y ${want.type} en el mapa.`)
     if (want.values && (have.values ?? []).join('|') !== want.values.join('|')) {
-      problems.push(`«${want.name}» tiene los valores ${(have.values ?? []).join(', ') || 'ninguno'} en Figma y ${want.values.join(', ')} en el mapa.`)
+      add(want.name, `«${want.name}» tiene los valores ${(have.values ?? []).join(', ') || 'ninguno'} en Figma y ${want.values.join(', ')} en el mapa.`)
     }
     if (want.default !== undefined && String(have.default) !== want.default) {
-      problems.push(`«${want.name}» vale ${have.default} por defecto en Figma y ${want.default} en el mapa.`)
+      add(want.name, `«${want.name}» vale ${have.default} por defecto en Figma y ${want.default} en el mapa.`)
     }
   }
   const common = expectedNames.filter((n) => savedNames.includes(n))
   if (common.join('|') !== savedNames.filter((n) => expectedNames.includes(n)).join('|')) {
-    problems.push(`Las propiedades no van en el mismo orden. En el mapa: ${expectedNames.join(', ')}. En Figma: ${savedNames.join(', ')}.`)
+    add(null, `Las propiedades no van en el mismo orden. En el mapa: ${expectedNames.join(', ')}. En Figma: ${savedNames.join(', ')}.`)
   }
   return problems
 }
@@ -111,7 +116,9 @@ export async function run() {
       continue
     }
     if (!exists(comp.file)) errors.push(fallo(at, null, `El archivo de ${comp.name}, ${comp.file}, no existe.`, comp.name))
-    for (const problem of compareComponent(comp.properties, map.get(comp.name) ?? [])) errors.push(fallo(at, null, `${comp.name}: ${problem}`, comp.name))
+    for (const problem of compareComponent(comp.properties, map.get(comp.name) ?? [])) {
+      errors.push({ ...fallo(at, null, `${comp.name}: ${problem.message}`, comp.name), property: problem.property })
+    }
   }
 
   return {
