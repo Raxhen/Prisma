@@ -87,7 +87,7 @@ export default function Antes() {
         action={
           messages.length > 0 ? (
             <Button
-              variant="ghost"
+              variant="error"
               size="sm"
               iconStart={<IconTrash />}
               onClick={() => setMessages([])}
