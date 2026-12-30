@@ -234,7 +234,8 @@ function variableDeclarations(sf) {
 
 /**
  * Las clases de un archivo: las de cada atributo className, siguiendo las variables que
- * usa (como variants[variant]). Cada una con su línea y el elemento en el que está.
+ * usa (como variants[variant]). Cada una con su línea, el elemento en el que está y la línea
+ * de ese elemento (elementLine).
  */
 export function classesOf(file) {
   const sf = source(file)
@@ -243,10 +244,11 @@ export function classesOf(file) {
   walk(sf, (node) => {
     if (!ts.isJsxAttribute(node) || node.name.getText(sf) !== 'className' || !node.initializer) return
     const element = node.parent.parent.tagName.getText(sf)
+    const elementLine = lineOf(sf, node.parent.parent)
     const expr = ts.isJsxExpression(node.initializer) ? node.initializer.expression : node.initializer
     if (!expr) return
     for (const { text, line } of classStrings(sf, expr, declarations)) {
-      for (const cls of text.split(/\s+/).filter(Boolean)) out.push({ cls, line, element })
+      for (const cls of text.split(/\s+/).filter(Boolean)) out.push({ cls, line, element, elementLine })
     }
   })
   // La misma clase puede salir dos veces si dos atributos usan la misma variable.

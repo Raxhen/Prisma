@@ -1,5 +1,5 @@
 {
-  "$description": "Histórico de npm run checks (scripts/checks.mjs), una entrada por fecha. Si se ejecuta varias veces el mismo día, se queda la última. Cada entrada tiene: si pasa cada check (checks); el estado de cada componente y lo que cumple de cada criterio del ADR-004 (states, components); la nota de 0 a 100 de cada área (scores); la tendencia (trend): los fallos de los checks, los hallazgos de docs/audit.md que siguen en el código y los tokens que hay que tocar para cambiar el color de marca; qué hallazgos siguen (audit); los tokens de la marca (brand); la accesibilidad de cada componente por regla (a11y); el estado de cada componente en Figma (figma); y si un agente puede leer y usar bien el DS (ai). Las entradas con source: \"git\" son de días en los que no se pasó npm run checks: se calculan desde git con el código de ese día, y solo tienen los hallazgos y los tokens de la marca. Cómo se calcula cada número está en scripts/checks/metricas.mjs. No se edita a mano.",
+  "$description": "Histórico de npm run checks (scripts/checks.mjs), una entrada por fecha. Si se ejecuta varias veces el mismo día, se queda la última. Cada entrada tiene: si pasa cada check (checks); el estado de cada componente y lo que cumple de cada criterio del ADR-004 (states, components); la nota de 0 a 100 de cada área (scores); la tendencia (trend): los fallos de los checks, los hallazgos de docs/audit.md que siguen en el código y los tokens que hay que tocar para cambiar el color de marca; qué hallazgos siguen (audit); los tokens de la marca (brand); la accesibilidad de cada componente por regla (a11y); el estado de cada componente en Figma (figma); y si un agente puede leer y usar bien el DS (ai). Las entradas con source: \"git\" son de días en los que no se pasó npm run checks: se calculan desde git con el código de ese día, y solo tienen los hallazgos y los tokens de la marca. Cómo se calcula cada número está en scripts/checks/metricas.mjs. No se edita a mano. La lista audits, al lado de history, la escribe la skill ds-audit (un resumen por auditoría), y npm run checks la deja como está.",
   "history": [
     {
       "date": "2026-11-23",
@@ -456,7 +456,7 @@
     },
     {
       "date": "2026-12-30",
-      "commit": "a447cbb05ca4c1bd486805d2a5c533339fafa453",
+      "commit": "4ac858c9a1b17bfd375fd36b626580de7adb1b39",
       "checks": {
         "raw-values": {
           "ok": true,
@@ -1249,7 +1249,7 @@
             "name": "Skills",
             "ok": true,
             "problems": [],
-            "count": 5
+            "count": 6
           }
         ],
         "usage": {
@@ -1308,6 +1308,528 @@
           ]
         }
       }
+    }
+  ],
+  "audits": [
+    {
+      "date": "2026-12-30",
+      "commit": "1d34a4d26b47e537cb8ed44cbd6d2eaeae2d76ef",
+      "grades": {
+        "uso": "C",
+        "html": "F",
+        "tokens": "A",
+        "reglas": "D",
+        "duplicados": "C",
+        "global": "D"
+      },
+      "findings": {
+        "critico": 1,
+        "aviso": 21,
+        "info": 4
+      },
+      "byCategory": {
+        "uso": {
+          "critico": 0,
+          "aviso": 4,
+          "info": 2
+        },
+        "html": {
+          "critico": 0,
+          "aviso": 7,
+          "info": 2
+        },
+        "tokens": {
+          "critico": 0,
+          "aviso": 0,
+          "info": 0
+        },
+        "reglas": {
+          "critico": 1,
+          "aviso": 7,
+          "info": 0
+        },
+        "duplicados": {
+          "critico": 0,
+          "aviso": 3,
+          "info": 0
+        }
+      },
+      "screens": {
+        "src/screens/antes.tsx": {
+          "percent": 33,
+          "prisma": 6,
+          "handmade": 12,
+          "structure": 10
+        }
+      },
+      "components": {
+        "Badge": {
+          "critico": 0,
+          "aviso": 1,
+          "info": 0
+        },
+        "Button": {
+          "critico": 1,
+          "aviso": 1,
+          "info": 0
+        },
+        "Card": {
+          "critico": 0,
+          "aviso": 3,
+          "info": 2
+        },
+        "Dialog": {
+          "critico": 0,
+          "aviso": 1,
+          "info": 0
+        },
+        "Input": {
+          "critico": 0,
+          "aviso": 2,
+          "info": 0
+        },
+        "Switch": {
+          "critico": 0,
+          "aviso": 1,
+          "info": 0
+        },
+        "Textarea": {
+          "critico": 0,
+          "aviso": 1,
+          "info": 0
+        },
+        "Toast": {
+          "critico": 0,
+          "aviso": 1,
+          "info": 0
+        },
+        "Sin componente": {
+          "critico": 0,
+          "aviso": 10,
+          "info": 2
+        }
+      },
+      "usage": {
+        "Badge": {
+          "scope": "general",
+          "pieces": {
+            "Badge": {
+              "screens": [
+                {
+                  "file": "src/screens/antes.tsx",
+                  "count": 1
+                }
+              ],
+              "inside": [],
+              "pages": [
+                {
+                  "file": "src/pages/Tailwind.tsx",
+                  "count": 8
+                }
+              ]
+            }
+          },
+          "unused": false
+        },
+        "Button": {
+          "scope": "general",
+          "pieces": {
+            "Button": {
+              "screens": [
+                {
+                  "file": "src/screens/antes.tsx",
+                  "count": 3
+                }
+              ],
+              "inside": [
+                {
+                  "component": "Dialog",
+                  "count": 1
+                },
+                {
+                  "component": "Toast",
+                  "count": 1
+                }
+              ],
+              "pages": [
+                {
+                  "file": "src/pages/Tailwind.tsx",
+                  "count": 13
+                }
+              ]
+            }
+          },
+          "unused": false
+        },
+        "Card": {
+          "scope": "general",
+          "pieces": {
+            "Card": {
+              "screens": [
+                {
+                  "file": "src/screens/antes.tsx",
+                  "count": 1
+                }
+              ],
+              "inside": [],
+              "pages": [
+                {
+                  "file": "src/pages/Tailwind.tsx",
+                  "count": 3
+                }
+              ]
+            },
+            "CardHeader": {
+              "screens": [],
+              "inside": [],
+              "pages": [
+                {
+                  "file": "src/pages/Tailwind.tsx",
+                  "count": 3
+                }
+              ]
+            },
+            "CardFooter": {
+              "screens": [],
+              "inside": [],
+              "pages": [
+                {
+                  "file": "src/pages/Tailwind.tsx",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "unused": false
+        },
+        "Dialog": {
+          "scope": "general",
+          "pieces": {
+            "Dialog": {
+              "screens": [],
+              "inside": [],
+              "pages": []
+            }
+          },
+          "unused": true
+        },
+        "Input": {
+          "scope": "general",
+          "pieces": {
+            "Input": {
+              "screens": [
+                {
+                  "file": "src/screens/antes.tsx",
+                  "count": 1
+                }
+              ],
+              "inside": [],
+              "pages": [
+                {
+                  "file": "src/pages/Tailwind.tsx",
+                  "count": 5
+                }
+              ]
+            }
+          },
+          "unused": false
+        },
+        "Switch": {
+          "scope": "general",
+          "pieces": {
+            "Switch": {
+              "screens": [],
+              "inside": [],
+              "pages": []
+            }
+          },
+          "unused": true
+        },
+        "Textarea": {
+          "scope": "general",
+          "pieces": {
+            "Textarea": {
+              "screens": [],
+              "inside": [],
+              "pages": []
+            }
+          },
+          "unused": true
+        },
+        "Toast": {
+          "scope": "general",
+          "pieces": {
+            "Toast": {
+              "screens": [],
+              "inside": [],
+              "pages": []
+            }
+          },
+          "unused": true
+        }
+      },
+      "items": [
+        {
+          "id": "U1",
+          "category": "uso",
+          "location": "src/components/Dialog.tsx:1",
+          "severity": "aviso",
+          "component": "Dialog",
+          "summary": "Ninguna pantalla usa Dialog, y su contrato es `general` (para cualquier pantalla). Solo aparece en sus historias.",
+          "fix": "Usarlo donde haga falta confirmar algo, como antes de «Borrar conversación», o revisar si sobra.",
+          "friction": "falta documentación"
+        },
+        {
+          "id": "U2",
+          "category": "uso",
+          "location": "src/components/Switch.tsx:1",
+          "severity": "aviso",
+          "component": "Switch",
+          "summary": "Ninguna pantalla usa Switch, y su contrato es `general`. Solo aparece en sus historias.",
+          "fix": "Usarlo en la primera pantalla de ajustes, como los recordatorios. Puede no ser un problema: la única pantalla es la del asistente.",
+          "friction": "falta documentación"
+        },
+        {
+          "id": "U3",
+          "category": "uso",
+          "location": "src/components/Textarea.tsx:1",
+          "severity": "aviso",
+          "component": "Textarea",
+          "summary": "Ninguna pantalla usa Textarea, y su contrato es `general`. El contrato de Input todavía dice que Prisma no tiene un área de texto (ver R5).",
+          "fix": "Poner al día el contrato de Input (lo aprueba una persona) y usar Textarea para los textos largos.",
+          "friction": "falta documentación"
+        },
+        {
+          "id": "U4",
+          "category": "uso",
+          "location": "src/components/Toast.tsx:1",
+          "severity": "aviso",
+          "component": "Toast",
+          "summary": "Ninguna pantalla usa Toast, y su contrato es `general`. Los contratos de Badge y Card todavía dicen que Prisma no tiene un componente de aviso (ver R6 y R7).",
+          "fix": "Poner al día esos contratos (lo aprueba una persona) y usar Toast para avisar, por ejemplo, de que la conversación se ha borrado.",
+          "friction": "falta documentación"
+        },
+        {
+          "id": "U5",
+          "category": "uso",
+          "location": "src/components/Card.tsx:67",
+          "severity": "info",
+          "component": "Card",
+          "summary": "Ninguna pantalla usa CardHeader. En `antes.tsx` solo sale en un comentario (línea 129). Sí la usa 3 veces `src/pages/Tailwind.tsx`, la página de muestra de la app.",
+          "fix": "Nada, de momento: es una pieza de Card. Ver D3.",
+          "friction": null
+        },
+        {
+          "id": "U6",
+          "category": "uso",
+          "location": "src/components/Card.tsx:104",
+          "severity": "info",
+          "component": "Card",
+          "summary": "Ninguna pantalla usa CardFooter. Sí la usa 2 veces `src/pages/Tailwind.tsx`, la página de muestra de la app.",
+          "fix": "Nada, de momento: es una pieza de Card.",
+          "friction": null
+        },
+        {
+          "id": "H1",
+          "category": "html",
+          "location": "src/screens/antes.tsx:42",
+          "severity": "aviso",
+          "component": null,
+          "summary": "Caja del icono del estado vacío, hecha a mano con fondo, radio y color.",
+          "fix": "Usar el componente de estado vacío cuando exista (EmptyState, propuesto en la PR #66).",
+          "friction": "falta un componente"
+        },
+        {
+          "id": "H2",
+          "category": "html",
+          "location": "src/screens/antes.tsx:45",
+          "severity": "aviso",
+          "component": null,
+          "summary": "Título del estado vacío (`h2`) con su estilo de texto escrito en la pantalla.",
+          "fix": "Lo mismo que H1: el título va dentro del componente de estado vacío.",
+          "friction": "falta un componente"
+        },
+        {
+          "id": "H3",
+          "category": "html",
+          "location": "src/screens/antes.tsx:48",
+          "severity": "info",
+          "component": null,
+          "summary": "Frase del estado vacío con su estilo de texto escrito en la pantalla.",
+          "fix": "Lo mismo que H1.",
+          "friction": null
+        },
+        {
+          "id": "H4",
+          "category": "html",
+          "location": "src/screens/antes.tsx:67",
+          "severity": "aviso",
+          "component": null,
+          "summary": "Burbuja de mensaje hecha a mano: fondo, borde, radio y color según quién escribe. La herramienta decía que parecía una Card, pero no lo es: es una burbuja, y el contrato de Card pide no usar Card para eso.",
+          "fix": "Usar un componente de mensaje cuando exista (ConversationMessage, propuesto en la PR #66).",
+          "friction": "falta un componente"
+        },
+        {
+          "id": "H5",
+          "category": "html",
+          "location": "src/screens/antes.tsx:76",
+          "severity": "info",
+          "component": null,
+          "summary": "Hora del mensaje con su estilo de texto escrito en la pantalla.",
+          "fix": "Lo mismo que H4.",
+          "friction": null
+        },
+        {
+          "id": "H6",
+          "category": "html",
+          "location": "src/screens/antes.tsx:155",
+          "severity": "aviso",
+          "component": null,
+          "summary": "Historial de mensajes hecho a mano: fondo y anillo de foco (bien hecho con `focus-ring-primary`).",
+          "fix": "Usar un componente de historial cuando exista (Conversation, propuesto en la PR #66).",
+          "friction": "falta un componente"
+        },
+        {
+          "id": "H7",
+          "category": "html",
+          "location": "src/screens/antes.tsx:171",
+          "severity": "aviso",
+          "component": null,
+          "summary": "Aviso «El asistente está escribiendo…»: una tercera burbuja, con los estilos copiados de la del asistente.",
+          "fix": "Usar el componente de mensaje con un estado de carga (isLoading de ConversationMessage, PR #66).",
+          "friction": "falta un componente"
+        },
+        {
+          "id": "H8",
+          "category": "html",
+          "location": "src/screens/antes.tsx:181",
+          "severity": "aviso",
+          "component": null,
+          "summary": "Barra para escribir hecha a mano: borde de arriba y fondo.",
+          "fix": "Usar un componente de barra para escribir cuando exista (ConversationComposer, PR #66).",
+          "friction": "falta un componente"
+        },
+        {
+          "id": "H9",
+          "category": "html",
+          "location": "src/App.tsx:58",
+          "severity": "aviso",
+          "component": null,
+          "summary": "Los enlaces del menú de la app están hechos a mano, con forma de píldora y colores. No cuenta en el porcentaje, porque App no es una pantalla.",
+          "fix": "Pedir a Prisma un componente de navegación o de enlace: el contrato de Button dice que todavía no hay enlace.",
+          "friction": "falta un componente"
+        },
+        {
+          "id": "R1",
+          "category": "reglas",
+          "location": "src/screens/antes.tsx:139",
+          "severity": "critico",
+          "component": "Button",
+          "summary": "«Borrar conversación» usa `variant=\"ghost\"`. El contrato de Button lo prohíbe: una acción que borra algo es `error`. Quien usa la app no ve que la acción borra.",
+          "fix": "Usar `variant=\"error\"`. Si hace falta un botón de borrar más discreto, pedir a Prisma una variante (lo aprueba una persona).",
+          "friction": "API confusa"
+        },
+        {
+          "id": "R2",
+          "category": "reglas",
+          "location": "src/screens/antes.tsx:41",
+          "severity": "aviso",
+          "component": "Card",
+          "summary": "El estado vacío usa `<Card variant=\"filled\">` para destacar. El contrato de Card pide no elegir la variante por cómo se ve (`filled` no sirve para destacar) y no usar Card para crear otra pieza, como un estado vacío.",
+          "fix": "Usar el componente de estado vacío cuando exista (EmptyState, PR #66), sin Card.",
+          "friction": "falta un componente"
+        },
+        {
+          "id": "R3",
+          "category": "reglas",
+          "location": "src/screens/antes.tsx:53",
+          "severity": "aviso",
+          "component": "Button",
+          "summary": "Los botones de sugerencias no siguen las reglas de texto de Button: no empiezan por un verbo y tienen más de tres palabras («¿Cuándo es mi próxima revisión?»). Son frases para enviar, no acciones.",
+          "fix": "Decidir si las sugerencias son otro componente o una excepción en el contrato de Button (lo aprueba una persona).",
+          "friction": "falta un componente"
+        },
+        {
+          "id": "R4",
+          "category": "reglas",
+          "location": "src/screens/antes.tsx:187",
+          "severity": "aviso",
+          "component": "Input",
+          "summary": "El placeholder «Escribe aquí…» es una instrucción. El contrato de Input pide que sea un ejemplo («nombre@ejemplo.com»), o que no haya.",
+          "fix": "Quitar el placeholder o poner un ejemplo, como «¿Cuándo es mi próxima cita?».",
+          "friction": "falta documentación"
+        },
+        {
+          "id": "R5",
+          "category": "reglas",
+          "location": "contracts/input.json:8",
+          "severity": "aviso",
+          "component": "Input",
+          "summary": "El contrato de Input dice que para textos largos «hace falta un área de texto. Prisma todavía no la tiene», pero Textarea existe. Su propio `guidelines.dont` ya dice «usa Textarea».",
+          "fix": "Cambiar la frase para que diga «usa Textarea» (un cambio de contrato: lo aprueba una persona).",
+          "friction": "falta documentación"
+        },
+        {
+          "id": "R6",
+          "category": "reglas",
+          "location": "contracts/badge.json:11",
+          "severity": "aviso",
+          "component": "Badge",
+          "summary": "El contrato de Badge dice que para avisos «hace falta un componente de aviso. Prisma todavía no lo tiene», pero Toast existe.",
+          "fix": "Cambiar la frase para que diga «usa Toast» (lo aprueba una persona).",
+          "friction": "falta documentación"
+        },
+        {
+          "id": "R7",
+          "category": "reglas",
+          "location": "contracts/card.json:10",
+          "severity": "aviso",
+          "component": "Card",
+          "summary": "El contrato de Card dice lo mismo que el de Badge: que falta un componente de aviso, y Toast existe.",
+          "fix": "Cambiar la frase para que diga «usa Toast» (lo aprueba una persona).",
+          "friction": "falta documentación"
+        },
+        {
+          "id": "R8",
+          "category": "reglas",
+          "location": "src/App.tsx:53",
+          "severity": "aviso",
+          "component": null,
+          "summary": "El menú y la página «no existe» usan tamaños de letra, espacios y radios de Tailwind en vez de tokens: `font-bold` (línea 53), `px-4`, `py-2`, `rounded-full`, `text-sm` y `font-medium` (61), y `text-2xl` y `font-semibold` (81). Pasa los checks, porque raw-values solo busca colores de la paleta, hex y valores entre corchetes.",
+          "fix": "Usar los estilos de texto, los espacios y los radios de los tokens, como `text-label`, `px-space-lg` y `rounded-radius-full`.",
+          "friction": "falta documentación"
+        },
+        {
+          "id": "D1",
+          "category": "duplicados",
+          "location": "src/screens/antes.tsx:38",
+          "severity": "aviso",
+          "component": null,
+          "summary": "`function EmptyState` está hecho dentro de la pantalla. Prisma no tiene un componente de estado vacío.",
+          "fix": "Crear el componente en Prisma (EmptyState, propuesto en la PR #66) y usarlo aquí.",
+          "friction": "falta un componente"
+        },
+        {
+          "id": "D2",
+          "category": "duplicados",
+          "location": "src/screens/antes.tsx:63",
+          "severity": "aviso",
+          "component": null,
+          "summary": "`function MessageBubble` está hecho dentro de la pantalla. Prisma no tiene un componente de mensaje.",
+          "fix": "Crear el componente en Prisma (ConversationMessage, PR #66) y usarlo aquí.",
+          "friction": "falta un componente"
+        },
+        {
+          "id": "D3",
+          "category": "duplicados",
+          "location": "src/screens/antes.tsx:130",
+          "severity": "aviso",
+          "component": "Card",
+          "summary": "La cabecera de la pantalla (líneas 130 a 137) copia CardHeader: caja de icono, título y frase. El comentario de la línea 129 dice que CardHeader siempre usa un `h3`; eso ya no es así (tiene `headingLevel`), pero sigue sin admitir el `h1` del título de una pantalla.",
+          "fix": "Crear un componente de cabecera de pantalla (PageHeader, PR #66), o dejar que CardHeader admita el nivel 1 (un cambio de contrato: lo aprueba una persona).",
+          "friction": "API confusa"
+        }
+      ]
     }
   ]
 }
