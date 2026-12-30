@@ -7,14 +7,14 @@ import TailwindPage from './pages/Tailwind'
 //
 // Cada archivo de src/screens/ se añade solo al menú. Su nombre es la dirección:
 // src/screens/antes.tsx → #/antes. Para cambiar el texto del menú, el archivo
-// puede exportar `export const title = '...'`.
+// puede exportar `export const title = '...'`. Sus historias y sus tests no salen en el menú.
 
 type Route = { slug: string; title: string; Component: ComponentType }
 
 type ScreenModule = { default: ComponentType; title?: string }
 
 const screenModules = import.meta.glob<ScreenModule>(
-  ['./screens/*.tsx', '!./screens/*.stories.tsx'],
+  ['./screens/*.tsx', '!./screens/*.stories.tsx', '!./screens/*.test.tsx'],
   { eager: true },
 )
 
