@@ -4,7 +4,7 @@ Cuántas veces acierta Claude con Prisma, sin reglas (`before`, desde la rama `a
 
 > **Solo cuentan los intentos revisados por una persona** (`humanReviewed: true` en [`resultados.json`](resultados.json)). Los demás no salen en estas tablas.
 
-**Hay 10 intentos revisados, todos del encargo 03-cancelar-cita.** Los demás encargos tienen «—» hasta que se pasen.
+**Hay 10 intentos revisados, todos del encargo 03-cancelar-cita.** Los 30 de 01-recordatorios, 02-perfil y 04-conocer-el-ds ya están corregidos en `resultados.json`, pero tienen «—» hasta que una persona confirme su corrección.
 
 ## Los bloques
 
