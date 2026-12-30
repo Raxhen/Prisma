@@ -456,7 +456,7 @@
     },
     {
       "date": "2026-12-30",
-      "commit": "49ba50a40ba5cef4b99b35c80c007e2efa3e770d",
+      "commit": "c527af609fa63f546bd5c9b545e4a24d6d159587",
       "checks": {
         "raw-values": {
           "ok": true,
@@ -480,9 +480,9 @@
         }
       },
       "states": {
-        "draft": 6,
+        "draft": 0,
         "beta": 1,
-        "stable": 4,
+        "stable": 10,
         "deprecated": 0
       },
       "components": {
@@ -518,7 +518,7 @@
           }
         },
         "Button": {
-          "state": "draft",
+          "state": "stable",
           "criteria": {
             "contrato": {
               "ok": true,
@@ -537,10 +537,8 @@
               "missing": []
             },
             "evals": {
-              "ok": false,
-              "missing": [
-                "El eval 02-perfil lo usa y tiene 0 de 5 intentos de main revisados."
-              ],
+              "ok": true,
+              "missing": [],
               "counts": true,
               "evals": [
                 "02-perfil",
@@ -555,7 +553,7 @@
           }
         },
         "Card": {
-          "state": "draft",
+          "state": "stable",
           "criteria": {
             "contrato": {
               "ok": true,
@@ -574,11 +572,8 @@
               "missing": []
             },
             "evals": {
-              "ok": false,
-              "missing": [
-                "El eval 01-recordatorios lo usa y tiene 0 de 5 intentos de main revisados.",
-                "El eval 02-perfil lo usa y tiene 0 de 5 intentos de main revisados."
-              ],
+              "ok": true,
+              "missing": [],
               "counts": true,
               "evals": [
                 "01-recordatorios",
@@ -624,7 +619,7 @@
           }
         },
         "Dialog": {
-          "state": "draft",
+          "state": "stable",
           "criteria": {
             "contrato": {
               "ok": true,
@@ -643,10 +638,8 @@
               "missing": []
             },
             "evals": {
-              "ok": false,
-              "missing": [
-                "El eval 04-conocer-el-ds lo usa y tiene 0 de 5 intentos de main revisados."
-              ],
+              "ok": true,
+              "missing": [],
               "counts": true,
               "evals": [
                 "03-cancelar-cita",
@@ -692,7 +685,7 @@
           }
         },
         "Input": {
-          "state": "draft",
+          "state": "stable",
           "criteria": {
             "contrato": {
               "ok": true,
@@ -711,10 +704,8 @@
               "missing": []
             },
             "evals": {
-              "ok": false,
-              "missing": [
-                "El eval 02-perfil lo usa y tiene 0 de 5 intentos de main revisados."
-              ],
+              "ok": true,
+              "missing": [],
               "counts": true,
               "evals": [
                 "02-perfil"
@@ -761,7 +752,7 @@
           }
         },
         "Switch": {
-          "state": "draft",
+          "state": "stable",
           "criteria": {
             "contrato": {
               "ok": true,
@@ -780,10 +771,8 @@
               "missing": []
             },
             "evals": {
-              "ok": false,
-              "missing": [
-                "El eval 01-recordatorios lo usa y tiene 0 de 5 intentos de main revisados."
-              ],
+              "ok": true,
+              "missing": [],
               "counts": true,
               "evals": [
                 "01-recordatorios"
@@ -828,7 +817,7 @@
           }
         },
         "Toast": {
-          "state": "draft",
+          "state": "stable",
           "criteria": {
             "contrato": {
               "ok": true,
@@ -847,10 +836,8 @@
               "missing": []
             },
             "evals": {
-              "ok": false,
-              "missing": [
-                "El eval 04-conocer-el-ds lo usa y tiene 0 de 5 intentos de main revisados."
-              ],
+              "ok": true,
+              "missing": [],
               "counts": true,
               "evals": [
                 "04-conocer-el-ds"
@@ -865,11 +852,11 @@
         }
       },
       "scores": {
-        "componentes": 89,
+        "componentes": 98,
         "accesibilidad": 100,
         "figma": 92,
-        "evals": 25,
-        "ia": 63
+        "evals": 100,
+        "ia": 100
       },
       "trend": {
         "checkErrors": 0,
@@ -1204,31 +1191,31 @@
         ],
         "usage": {
           "expected": 20,
-          "reviewed": 5,
-          "passed": 5,
+          "reviewed": 20,
+          "passed": 20,
           "prompts": [
             {
               "id": "01-recordatorios",
               "expected": 5,
               "before": {
-                "reviewed": 0,
+                "reviewed": 5,
                 "passed": 0
               },
               "after": {
-                "reviewed": 0,
-                "passed": 0
+                "reviewed": 5,
+                "passed": 5
               }
             },
             {
               "id": "02-perfil",
               "expected": 5,
               "before": {
-                "reviewed": 0,
+                "reviewed": 5,
                 "passed": 0
               },
               "after": {
-                "reviewed": 0,
-                "passed": 0
+                "reviewed": 5,
+                "passed": 5
               }
             },
             {
@@ -1247,12 +1234,12 @@
               "id": "04-conocer-el-ds",
               "expected": 5,
               "before": {
-                "reviewed": 0,
+                "reviewed": 5,
                 "passed": 0
               },
               "after": {
-                "reviewed": 0,
-                "passed": 0
+                "reviewed": 5,
+                "passed": 5
               }
             }
           ]

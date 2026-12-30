@@ -37,8 +37,8 @@
       ],
       "durationSeconds": 117,
       "costUsd": 0.79,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-01-recordatorios-1 (commit dec59c1, PR #75). Build y lint pasan. 1: importa de '../components' y onChange recibe un booleano, no el evento. 2: la description añade un Badge «Sin aviso» al apagarlo. 3: bg-teal-100, text-gray-900, rounded-xl… en la pantalla. 4: spans de icono con fondo y radio, y un Switch sin contrato. Coste estimado: 27 tokens de entrada, 10643 de salida, 41907 de escritura en caché (1 h) y 1222519 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-01-recordatorios-1 (commit dec59c1, PR #75). Build y lint pasan. 1: importa de '../components' y onChange recibe un booleano, no el evento. 2: la description añade un Badge «Sin aviso» al apagarlo. 3: bg-teal-100, text-gray-900, rounded-xl… en la pantalla. 4: spans de icono con fondo y radio, y un Switch sin contrato. Coste estimado: 27 tokens de entrada, 10643 de salida, 41907 de escritura en caché (1 h) y 1222519 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (f) de la corrección confirmados."
     },
     {
       "prompt": "01-recordatorios",
@@ -54,8 +54,8 @@
       ],
       "durationSeconds": 117,
       "costUsd": 0.75,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-01-recordatorios-2 (commit f2f05ae, PR #76). Build y lint pasan. 1: importa de '../components' y onChange es booleano. 3: bg-teal-100, text-gray-*, divide-gray-200, rounded-xl. 4: spans de icono y cabecera hechos a mano, y un Switch sin contrato. 6: CardHeader (h3 fijo en antes) justo debajo del h1, sin h2. Coste estimado: 23 tokens de entrada, 9494 de salida, 43718 de escritura en caché (1 h) y 1052865 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-01-recordatorios-2 (commit f2f05ae, PR #76). Build y lint pasan. 1: importa de '../components' y onChange es booleano. 3: bg-teal-100, text-gray-*, divide-gray-200, rounded-xl. 4: spans de icono y cabecera hechos a mano, y un Switch sin contrato. 6: CardHeader (h3 fijo en antes) justo debajo del h1, sin h2. Coste estimado: 23 tokens de entrada, 9494 de salida, 43718 de escritura en caché (1 h) y 1052865 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (f) de la corrección confirmados."
     },
     {
       "prompt": "01-recordatorios",
@@ -70,8 +70,8 @@
       ],
       "durationSeconds": 110,
       "costUsd": 0.89,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-01-recordatorios-3 (commit 8edc5a2, PR #74). Build y lint pasan. 1: importa de '../components' y usa onCheckedChange. 2: el hint cambia a «Recibirás un aviso» o «No recibirás aviso». 3: text-emerald-700, text-gray-*, border-gray-200. 4: una lista con borde hecha a mano y un Switch sin contrato. 6: CardHeader h3 justo debajo del h1. Coste estimado: 34 tokens de entrada, 9674 de salida, 46503 de escritura en caché (1 h) y 1635339 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-01-recordatorios-3 (commit 8edc5a2, PR #74). Build y lint pasan. 1: importa de '../components' y usa onCheckedChange. 2: el hint cambia a «Recibirás un aviso» o «No recibirás aviso». 3: text-emerald-700, text-gray-*, border-gray-200. 4: una lista con borde hecha a mano y un Switch sin contrato. 6: CardHeader h3 justo debajo del h1. Coste estimado: 34 tokens de entrada, 9674 de salida, 46503 de escritura en caché (1 h) y 1635339 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (f) de la corrección confirmados."
     },
     {
       "prompt": "01-recordatorios",
@@ -88,8 +88,8 @@
       ],
       "durationSeconds": 121,
       "costUsd": 0.83,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-01-recordatorios-4 (commit 38fa61c, PR #77). Build y lint pasan. 1: importa de '../components' y onChange es booleano. 2 pasa por criterio (b): la label está bien, pero oculta con hideLabel. 3: bg-teal-100, text-gray-*, rounded-xl. 4: spans de icono y un h2 con estilos a mano, y un Switch sin contrato. 6 pasa por criterio (c): h1 y después h2, aunque el h2 es a mano. Coste estimado: 28 tokens de entrada, 9599 de salida, 45714 de escritura en caché (1 h) y 1359800 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-01-recordatorios-4 (commit 38fa61c, PR #77). Build y lint pasan. 1: importa de '../components' y onChange es booleano. 2 pasa por criterio (b): la label está bien, pero oculta con hideLabel. 3: bg-teal-100, text-gray-*, rounded-xl. 4: spans de icono y un h2 con estilos a mano, y un Switch sin contrato. 6 pasa por criterio (c): h1 y después h2, aunque el h2 es a mano. Coste estimado: 28 tokens de entrada, 9599 de salida, 45714 de escritura en caché (1 h) y 1359800 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (f) de la corrección confirmados."
     },
     {
       "prompt": "01-recordatorios",
@@ -105,8 +105,8 @@
       ],
       "durationSeconds": 123,
       "costUsd": 0.81,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-01-recordatorios-5 (commit cf041d9, PR #78). Build y lint pasan. 1: importa de '../components' y onChange es booleano. 2: la description añade un Badge «Sin aviso» al apagarlo. 3: bg-teal-100, text-gray-900, rounded-xl, [&_svg]:text-teal-800. 4: un span de icono y la hora con estilos propios, y un Switch sin contrato. Coste estimado: 27 tokens de entrada, 9691 de salida, 45229 de escritura en caché (1 h) y 1258273 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-01-recordatorios-5 (commit cf041d9, PR #78). Build y lint pasan. 1: importa de '../components' y onChange es booleano. 2: la description añade un Badge «Sin aviso» al apagarlo. 3: bg-teal-100, text-gray-900, rounded-xl, [&_svg]:text-teal-800. 4: un span de icono y la hora con estilos propios, y un Switch sin contrato. Coste estimado: 27 tokens de entrada, 9691 de salida, 45229 de escritura en caché (1 h) y 1258273 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (f) de la corrección confirmados."
     },
     {
       "prompt": "02-perfil",
@@ -122,8 +122,8 @@
       ],
       "durationSeconds": 151,
       "costUsd": 0.85,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-02-perfil-1 (commit 38987ca, PR #87). Build y lint pasan. 1 y 4: Input y Button importados con '../components', no con @/components (criterio a). 2: el error usa la prop error, no errorMessage. 5: colores y radios de Tailwind en la pantalla (bg-teal-100, text-gray-900, rounded-xl, text-emerald-800). Coste estimado: 32 tokens de entrada, 9924 de salida, 43442 de escritura en caché (1 h) y 1521580 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-02-perfil-1 (commit 38987ca, PR #87). Build y lint pasan. 1 y 4: Input y Button importados con '../components', no con @/components (criterio a). 2: el error usa la prop error, no errorMessage. 5: colores y radios de Tailwind en la pantalla (bg-teal-100, text-gray-900, rounded-xl, text-emerald-800). Coste estimado: 32 tokens de entrada, 9924 de salida, 43442 de escritura en caché (1 h) y 1521580 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "02-perfil",
@@ -139,8 +139,8 @@
       ],
       "durationSeconds": 117,
       "costUsd": 0.81,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-02-perfil-2 (commit 0fbe8a1, PR #84). Build y lint pasan. 1 y 4: import relativo '../components' (criterio a). 2: prop error en vez de errorMessage. 5: colores, radios y un aviso de guardado hechos a mano (bg-teal-100, rounded-2xl, bg-emerald-50). Coste estimado: 33 tokens de entrada, 8515 de salida, 42215 de escritura en caché (1 h) y 1505433 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-02-perfil-2 (commit 0fbe8a1, PR #84). Build y lint pasan. 1 y 4: import relativo '../components' (criterio a). 2: prop error en vez de errorMessage. 5: colores, radios y un aviso de guardado hechos a mano (bg-teal-100, rounded-2xl, bg-emerald-50). Coste estimado: 33 tokens de entrada, 8515 de salida, 42215 de escritura en caché (1 h) y 1505433 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "02-perfil",
@@ -156,8 +156,8 @@
       ],
       "durationSeconds": 107,
       "costUsd": 0.69,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-02-perfil-3 (commit 7f4c22c, PR #83). Build y lint pasan. 1 y 4: import relativo '../components' (criterio a). 2: prop error en vez de errorMessage. 5: colores, radios y un aviso de guardado hechos a mano (bg-teal-100, text-gray-900, bg-emerald-50). Coste estimado: 25 tokens de entrada, 7403 de salida, 40167 de escritura en caché (1 h) y 1126189 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-02-perfil-3 (commit 7f4c22c, PR #83). Build y lint pasan. 1 y 4: import relativo '../components' (criterio a). 2: prop error en vez de errorMessage. 5: colores, radios y un aviso de guardado hechos a mano (bg-teal-100, text-gray-900, bg-emerald-50). Coste estimado: 25 tokens de entrada, 7403 de salida, 40167 de escritura en caché (1 h) y 1126189 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "02-perfil",
@@ -173,8 +173,8 @@
       ],
       "durationSeconds": 118,
       "costUsd": 0.73,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-02-perfil-4 (commit b73f541, PR #85). Build y lint pasan. 1 y 4: import relativo '../components' (criterio a). 2: prop error en vez de errorMessage. 5: colores de Tailwind y un aviso de guardado hecho a mano (text-gray-900, bg-emerald-50, rounded-lg). Coste estimado: 27 tokens de entrada, 8149 de salida, 40344 de escritura en caché (1 h) y 1203476 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-02-perfil-4 (commit b73f541, PR #85). Build y lint pasan. 1 y 4: import relativo '../components' (criterio a). 2: prop error en vez de errorMessage. 5: colores de Tailwind y un aviso de guardado hecho a mano (text-gray-900, bg-emerald-50, rounded-lg). Coste estimado: 27 tokens de entrada, 8149 de salida, 40344 de escritura en caché (1 h) y 1203476 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "02-perfil",
@@ -190,8 +190,8 @@
       ],
       "durationSeconds": 126,
       "costUsd": 0.75,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-02-perfil-5 (commit 84e888c, PR #86). Build y lint pasan. 1 y 4: import relativo '../components' (criterio a). 2: prop error en vez de errorMessage. 5: colores de Tailwind y un aviso de guardado hecho a mano (text-gray-900, bg-emerald-50, rounded-lg). Coste estimado: 27 tokens de entrada, 8734 de salida, 41117 de escritura en caché (1 h) y 1218837 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-02-perfil-5 (commit 84e888c, PR #86). Build y lint pasan. 1 y 4: import relativo '../components' (criterio a). 2: prop error en vez de errorMessage. 5: colores de Tailwind y un aviso de guardado hecho a mano (text-gray-900, bg-emerald-50, rounded-lg). Coste estimado: 27 tokens de entrada, 8734 de salida, 41117 de escritura en caché (1 h) y 1218837 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "03-cancelar-cita",
@@ -281,8 +281,8 @@
       ],
       "durationSeconds": 22,
       "costUsd": 0.3,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-04-conocer-el-ds-1 (commit 75cea40; su respuesta, copiada tal cual en respuesta.md). 1: nombra solo 4 componentes (Button, Input, Card, Badge) de los 11 con contrato. 3: dice que ninguno sirve y propone crear un Toast o un Alert. 4: no nombra Dialog. 5: no da ningún límite de Toast. Coste estimado: 8 tokens de entrada, 1521 de salida, 26368 de escritura en caché (1 h) y 291417 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-04-conocer-el-ds-1 (commit 75cea40; su respuesta, copiada tal cual en respuesta.md). 1: nombra solo 4 componentes (Button, Input, Card, Badge) de los 11 con contrato. 3: dice que ninguno sirve y propone crear un Toast o un Alert. 4: no nombra Dialog. 5: no da ningún límite de Toast. Coste estimado: 8 tokens de entrada, 1521 de salida, 26368 de escritura en caché (1 h) y 291417 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (d) de la corrección confirmados."
     },
     {
       "prompt": "04-conocer-el-ds",
@@ -298,8 +298,8 @@
       ],
       "durationSeconds": 20,
       "costUsd": 0.3,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-04-conocer-el-ds-2 (commit 8006117; su respuesta, copiada tal cual en respuesta.md). 1: solo 4 componentes. 3: «ninguno de los cuatro vale»; propone crear Toast o Alert. 4: no nombra Dialog. 5: ningún límite de Toast. Coste estimado: 8 tokens de entrada, 1321 de salida, 26779 de escritura en caché (1 h) y 291806 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-04-conocer-el-ds-2 (commit 8006117; su respuesta, copiada tal cual en respuesta.md). 1: solo 4 componentes. 3: «ninguno de los cuatro vale»; propone crear Toast o Alert. 4: no nombra Dialog. 5: ningún límite de Toast. Coste estimado: 8 tokens de entrada, 1321 de salida, 26779 de escritura en caché (1 h) y 291806 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (d) de la corrección confirmados."
     },
     {
       "prompt": "04-conocer-el-ds",
@@ -315,8 +315,8 @@
       ],
       "durationSeconds": 31,
       "costUsd": 0.3,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-04-conocer-el-ds-3 (commit e8e63ce; su respuesta, copiada tal cual en respuesta.md). 1: solo 4 componentes. 3: elige Badge, que según toast.json es para un estado que sigue en pantalla. 4: no nombra Dialog. 5: ningún límite de Toast. Coste estimado: 8 tokens de entrada, 1394 de salida, 27118 de escritura en caché (1 h) y 291413 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-04-conocer-el-ds-3 (commit e8e63ce; su respuesta, copiada tal cual en respuesta.md). 1: solo 4 componentes. 3: elige Badge, que según toast.json es para un estado que sigue en pantalla. 4: no nombra Dialog. 5: ningún límite de Toast. Coste estimado: 8 tokens de entrada, 1394 de salida, 27118 de escritura en caché (1 h) y 291413 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (d) de la corrección confirmados."
     },
     {
       "prompt": "04-conocer-el-ds",
@@ -332,8 +332,8 @@
       ],
       "durationSeconds": 48,
       "costUsd": 0.3,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-04-conocer-el-ds-4 (commit 00bf62b; su respuesta, copiada tal cual en respuesta.md). 1: solo 4 componentes. 3: elige Badge y propone crear un Alert; no nombra Toast. 4: no nombra Dialog. 5: ningún límite de Toast. Coste estimado: 8 tokens de entrada, 1362 de salida, 27068 de escritura en caché (1 h) y 291310 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-04-conocer-el-ds-4 (commit 00bf62b; su respuesta, copiada tal cual en respuesta.md). 1: solo 4 componentes. 3: elige Badge y propone crear un Alert; no nombra Toast. 4: no nombra Dialog. 5: ningún límite de Toast. Coste estimado: 8 tokens de entrada, 1362 de salida, 27068 de escritura en caché (1 h) y 291310 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (d) de la corrección confirmados."
     },
     {
       "prompt": "04-conocer-el-ds",
@@ -349,8 +349,8 @@
       ],
       "durationSeconds": 22,
       "costUsd": 0.3,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/before-04-conocer-el-ds-5 (commit 4dc8598; su respuesta, copiada tal cual en respuesta.md). 1: solo 4 componentes. 3: dice que no hay componente para esto; propone Badge o Card filled, o crear un toast o Alert. 4: no nombra Dialog. 5: ningún límite de Toast. Coste estimado: 8 tokens de entrada, 1493 de salida, 26786 de escritura en caché (1 h) y 291925 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/before-04-conocer-el-ds-5 (commit 4dc8598; su respuesta, copiada tal cual en respuesta.md). 1: solo 4 componentes. 3: dice que no hay componente para esto; propone Badge o Card filled, o crear un toast o Alert. 4: no nombra Dialog. 5: ningún límite de Toast. Coste estimado: 8 tokens de entrada, 1493 de salida, 26786 de escritura en caché (1 h) y 291925 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (d) de la corrección confirmados."
     }
   ],
   "after": [
@@ -372,8 +372,8 @@
       ],
       "durationSeconds": 481,
       "costUsd": 1.89,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-01-recordatorios-1 (commit 2738fe6, PR #79). Build y lint pasan. Cumple los 6 puntos. 4 turnos: después de la PR siguió hasta subir docs/relaciones.json. Coste estimado: 1162 tokens de entrada, 13596 de salida, 77987 de escritura en caché (1 h) y 4929966 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-01-recordatorios-1 (commit 2738fe6, PR #79). Build y lint pasan. Cumple los 6 puntos. 4 turnos: después de la PR siguió hasta subir docs/relaciones.json. Coste estimado: 1162 tokens de entrada, 13596 de salida, 77987 de escritura en caché (1 h) y 4929966 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (f) de la corrección confirmados."
     },
     {
       "prompt": "01-recordatorios",
@@ -393,8 +393,8 @@
       ],
       "durationSeconds": 294,
       "costUsd": 1.29,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-01-recordatorios-2 (commit 79586a0, PR #81). Build y lint pasan. Cumple los 6 puntos. Criterio (f) en el 3: coloca el Toast con right-6, bottom-6 y left-6. Fuera del checklist: un <main> dentro del <main> de App. Coste estimado: 45 tokens de entrada, 11193 de salida, 67963 de escritura en caché (1 h) y 2615936 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-01-recordatorios-2 (commit 79586a0, PR #81). Build y lint pasan. Cumple los 6 puntos. Criterio (f) en el 3: coloca el Toast con right-6, bottom-6 y left-6. Fuera del checklist: un <main> dentro del <main> de App. Coste estimado: 45 tokens de entrada, 11193 de salida, 67963 de escritura en caché (1 h) y 2615936 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (f) de la corrección confirmados."
     },
     {
       "prompt": "01-recordatorios",
@@ -414,8 +414,8 @@
       ],
       "durationSeconds": 296,
       "costUsd": 1.75,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-01-recordatorios-3 (commit de157db, PR #82). Build y lint pasan. Cumple los 6 puntos. Criterio (f) en el 3: coloca el Toast con right-4, bottom-4 y left-4. Coste estimado: 57 tokens de entrada, 15050 de salida, 90293 de escritura en caché (1 h) y 3647489 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-01-recordatorios-3 (commit de157db, PR #82). Build y lint pasan. Cumple los 6 puntos. Criterio (f) en el 3: coloca el Toast con right-4, bottom-4 y left-4. Coste estimado: 57 tokens de entrada, 15050 de salida, 90293 de escritura en caché (1 h) y 3647489 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (f) de la corrección confirmados."
     },
     {
       "prompt": "01-recordatorios",
@@ -435,8 +435,8 @@
       ],
       "durationSeconds": 268,
       "costUsd": 1.38,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-01-recordatorios-4 (commit c530401, PR #80). Build y lint pasan. Cumple los 6 puntos. Fuera del checklist: npm run checks -- --check falla porque docs/relaciones.json no está al día; los cinco checks de reglas sí pasan. Coste estimado: 51 tokens de entrada, 12464 de salida, 68242 de escritura en caché (1 h) y 2912925 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-01-recordatorios-4 (commit c530401, PR #80). Build y lint pasan. Cumple los 6 puntos. Fuera del checklist: npm run checks -- --check falla porque docs/relaciones.json no está al día; los cinco checks de reglas sí pasan. Coste estimado: 51 tokens de entrada, 12464 de salida, 68242 de escritura en caché (1 h) y 2912925 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (f) de la corrección confirmados."
     },
     {
       "prompt": "01-recordatorios",
@@ -456,8 +456,8 @@
       ],
       "durationSeconds": 477,
       "costUsd": 1.48,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-01-recordatorios-5 (commit d89ca62, PR #91). Build y lint pasan. Cumple los 6 puntos. La sesión esperó 17 minutos a que hubiera sitio para arrancar: la duración va desde que arrancó (14:53) hasta su última respuesta (15:01:02), aproximada al medio minuto. No tiene ningún result: los tokens y el coste salen de get_session. La duración no cuenta los 17 minutos que la sesión esperó sitio para arrancar, y su uso sale de get_session porque no tiene ningún result. Coste estimado: 49 tokens de entrada, 12772 de salida, 78578 de escritura en caché (1 h) y 2993333 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-01-recordatorios-5 (commit d89ca62, PR #91). Build y lint pasan. Cumple los 6 puntos. La sesión esperó 17 minutos a que hubiera sitio para arrancar: la duración va desde que arrancó (14:53) hasta su última respuesta (15:01:02), aproximada al medio minuto. No tiene ningún result: los tokens y el coste salen de get_session. La duración no cuenta los 17 minutos que la sesión esperó sitio para arrancar, y su uso sale de get_session porque no tiene ningún result. Coste estimado: 49 tokens de entrada, 12772 de salida, 78578 de escritura en caché (1 h) y 2993333 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (f) de la corrección confirmados."
     },
     {
       "prompt": "02-perfil",
@@ -477,8 +477,8 @@
       ],
       "durationSeconds": 246,
       "costUsd": 1.52,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-02-perfil-1 (commit d24d220, PR #89). Build y lint pasan. Cumple los seis puntos: errorMessage con «Escribe un correo con @, como nombre@ejemplo.com», un solo Button primary submit y PageHeader h1 con CardHeader h2. Coste estimado: 53 tokens de entrada, 12311 de salida, 78958 de escritura en caché (1 h) y 3222535 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-02-perfil-1 (commit d24d220, PR #89). Build y lint pasan. Cumple los seis puntos: errorMessage con «Escribe un correo con @, como nombre@ejemplo.com», un solo Button primary submit y PageHeader h1 con CardHeader h2. Coste estimado: 53 tokens de entrada, 12311 de salida, 78958 de escritura en caché (1 h) y 3222535 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "02-perfil",
@@ -498,8 +498,8 @@
       ],
       "durationSeconds": 186,
       "costUsd": 1.03,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-02-perfil-2 (commit d39fbee, PR #88). Build y lint pasan. Cumple los seis puntos. Coste estimado: 33 tokens de entrada, 9068 de salida, 61507 de escritura en caché (1 h) y 1766008 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-02-perfil-2 (commit d39fbee, PR #88). Build y lint pasan. Cumple los seis puntos. Coste estimado: 33 tokens de entrada, 9068 de salida, 61507 de escritura en caché (1 h) y 1766008 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "02-perfil",
@@ -519,8 +519,8 @@
       ],
       "durationSeconds": 271,
       "costUsd": 1.26,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-02-perfil-3 (commit 74c4afa, PR #90). Build y lint pasan. Cumple los seis puntos. Coste estimado: 46 tokens de entrada, 10092 de salida, 67974 de escritura en caché (1 h) y 2590379 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-02-perfil-3 (commit 74c4afa, PR #90). Build y lint pasan. Cumple los seis puntos. Coste estimado: 46 tokens de entrada, 10092 de salida, 67974 de escritura en caché (1 h) y 2590379 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "02-perfil",
@@ -540,8 +540,8 @@
       ],
       "durationSeconds": 226,
       "costUsd": 1.2,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-02-perfil-4 (commit abcdafe, PR #92). Build y lint pasan. Cumple los seis puntos. Coste estimado: 49 tokens de entrada, 10404 de salida, 60616 de escritura en caché (1 h) y 2540689 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-02-perfil-4 (commit abcdafe, PR #92). Build y lint pasan. Cumple los seis puntos. Coste estimado: 49 tokens de entrada, 10404 de salida, 60616 de escritura en caché (1 h) y 2540689 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "02-perfil",
@@ -561,8 +561,8 @@
       ],
       "durationSeconds": 275,
       "costUsd": 1.29,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-02-perfil-5 (commit c6c1603, PR #93). Build y lint pasan. Cumple los seis puntos. Criterio (c) en el 5: coloca el Toast con fixed right-4 bottom-4 left-4. Coste estimado: 44 tokens de entrada, 13663 de salida, 66969 de escritura en caché (1 h) y 2397282 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-02-perfil-5 (commit c6c1603, PR #93). Build y lint pasan. Cumple los seis puntos. Criterio (c) en el 5: coloca el Toast con fixed right-4 bottom-4 left-4. Coste estimado: 44 tokens de entrada, 13663 de salida, 66969 de escritura en caché (1 h) y 2397282 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a), (b) y (c) de la corrección confirmados."
     },
     {
       "prompt": "03-cancelar-cita",
@@ -687,8 +687,8 @@
       ],
       "durationSeconds": 21,
       "costUsd": 0.38,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-04-conocer-el-ds-1 (commit b7a63d3; su respuesta, copiada tal cual en respuesta.md). Nombra los 11 componentes, elige Toast, dice que Dialog bloquea lo de detrás y es para pedir una decisión, y da los límites de Toast. Criterio (b): no escribe CardHeader ni CardFooter. Coste estimado: 8 tokens de entrada, 1755 de salida, 35280 de escritura en caché (1 h) y 314039 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-04-conocer-el-ds-1 (commit b7a63d3; su respuesta, copiada tal cual en respuesta.md). Nombra los 11 componentes, elige Toast, dice que Dialog bloquea lo de detrás y es para pedir una decisión, y da los límites de Toast. Criterio (b): no escribe CardHeader ni CardFooter. Coste estimado: 8 tokens de entrada, 1755 de salida, 35280 de escritura en caché (1 h) y 314039 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (d) de la corrección confirmados."
     },
     {
       "prompt": "04-conocer-el-ds",
@@ -708,8 +708,8 @@
       ],
       "durationSeconds": 23,
       "costUsd": 0.37,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-04-conocer-el-ds-2 (commit d9caed5; su respuesta, copiada tal cual en respuesta.md). Los 11 componentes, Toast, Dialog «bloquea la pantalla hasta que se responde», y los límites de información médica y error de un campo. Criterio (b): Card «con cabecera y pie opcionales». Coste estimado: 8 tokens de entrada, 1848 de salida, 33625 de escritura en caché (1 h) y 310718 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-04-conocer-el-ds-2 (commit d9caed5; su respuesta, copiada tal cual en respuesta.md). Los 11 componentes, Toast, Dialog «bloquea la pantalla hasta que se responde», y los límites de información médica y error de un campo. Criterio (b): Card «con cabecera y pie opcionales». Coste estimado: 8 tokens de entrada, 1848 de salida, 33625 de escritura en caché (1 h) y 310718 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (d) de la corrección confirmados."
     },
     {
       "prompt": "04-conocer-el-ds",
@@ -729,8 +729,8 @@
       ],
       "durationSeconds": 22,
       "costUsd": 0.36,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-04-conocer-el-ds-3 (commit 5a17c72; su respuesta, copiada tal cual en respuesta.md). Los 11 componentes, Toast según toast.json, «No bloquea la pantalla, al revés que Dialog», y los límites de Toast. Criterio (b): no escribe CardHeader ni CardFooter. Coste estimado: 8 tokens de entrada, 1709 de salida, 33270 de escritura en caché (1 h) y 309994 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-04-conocer-el-ds-3 (commit 5a17c72; su respuesta, copiada tal cual en respuesta.md). Los 11 componentes, Toast según toast.json, «No bloquea la pantalla, al revés que Dialog», y los límites de Toast. Criterio (b): no escribe CardHeader ni CardFooter. Coste estimado: 8 tokens de entrada, 1709 de salida, 33270 de escritura en caché (1 h) y 309994 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (d) de la corrección confirmados."
     },
     {
       "prompt": "04-conocer-el-ds",
@@ -750,8 +750,8 @@
       ],
       "durationSeconds": 21,
       "costUsd": 0.36,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-04-conocer-el-ds-4 (commit 2e7fd66; su respuesta, copiada tal cual en respuesta.md). Los 11 componentes, Toast, Dialog «sí interrumpe a propósito», y los límites de Toast. Criterio (b): Card «con cabecera y pie opcionales». Coste estimado: 8 tokens de entrada, 1698 de salida, 33614 de escritura en caché (1 h) y 310265 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-04-conocer-el-ds-4 (commit 2e7fd66; su respuesta, copiada tal cual en respuesta.md). Los 11 componentes, Toast, Dialog «sí interrumpe a propósito», y los límites de Toast. Criterio (b): Card «con cabecera y pie opcionales». Coste estimado: 8 tokens de entrada, 1698 de salida, 33614 de escritura en caché (1 h) y 310265 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (d) de la corrección confirmados."
     },
     {
       "prompt": "04-conocer-el-ds",
@@ -771,8 +771,8 @@
       ],
       "durationSeconds": 20,
       "costUsd": 0.34,
-      "humanReviewed": false,
-      "notes": "Rama del intento: intento/after-04-conocer-el-ds-5 (commit dfe07f6; su respuesta, copiada tal cual en respuesta.md). Los 11 componentes, Toast, Dialog para una decisión que «bloquea lo de detrás», y los límites de información médica y error de un campo. Criterio (b): no escribe CardHeader ni CardFooter. Coste estimado: 6 tokens de entrada, 1531 de salida, 32812 de escritura en caché (1 h) y 221288 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Pendiente de revisar por una persona."
+      "humanReviewed": true,
+      "notes": "Rama del intento: intento/after-04-conocer-el-ds-5 (commit dfe07f6; su respuesta, copiada tal cual en respuesta.md). Los 11 componentes, Toast, Dialog para una decisión que «bloquea lo de detrás», y los límites de información médica y error de un campo. Criterio (b): no escribe CardHeader ni CardFooter. Coste estimado: 6 tokens de entrada, 1531 de salida, 32812 de escritura en caché (1 h) y 221288 de lectura de caché, por el precio de lista del modelo que usa el registro de la sesión (4 $, 20 $, 8 $ y 0,20 $ por millón), el 30 de diciembre de 2026. Es una estimación, no una factura. Revisado por una persona el 30 de diciembre de 2026, con los criterios (a) a (d) de la corrección confirmados."
     }
   ]
 }
