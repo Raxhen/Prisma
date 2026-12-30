@@ -220,14 +220,36 @@ Añade una entrada al final de la lista `audits`, en la raíz del archivo, al la
 "audits": [
   {
     "date": "2026-12-30",
-    "commit": "a447cbb…",
-    "grades": { "uso": "B", "html": "F", "tokens": "A", "reglas": "C", "duplicados": "E", "global": "C" },
-    "findings": { "critico": 4, "aviso": 9, "info": 3 },
-    "screens": { "src/screens/antes.tsx": 33 },
-    "components": { "Button": { "critico": 0, "aviso": 1, "info": 0 } }
+    "commit": "1d34a4d…",
+    "grades": { "uso": "C", "html": "F", "tokens": "A", "reglas": "D", "duplicados": "C", "global": "D" },
+    "findings": { "critico": 1, "aviso": 21, "info": 4 },
+    "byCategory": { "uso": { "critico": 0, "aviso": 4, "info": 2 } },
+    "screens": { "src/screens/antes.tsx": { "percent": 33, "prisma": 6, "handmade": 12, "structure": 10 } },
+    "components": { "Button": { "critico": 1, "aviso": 1, "info": 0 } },
+    "usage": {
+      "Card": {
+        "scope": "general",
+        "unused": false,
+        "pieces": {
+          "CardHeader": { "screens": [], "inside": [], "pages": [{ "file": "src/pages/Tailwind.tsx", "count": 3 }] }
+        }
+      }
+    },
+    "items": [
+      {
+        "id": "R1", "category": "reglas", "location": "src/screens/antes.tsx:139", "severity": "critico",
+        "component": "Button", "summary": "Qué pasa", "fix": "Cómo se arreglaría", "friction": "API confusa"
+      }
+    ]
   }
 ]
 ```
+
+- `grades`, `findings`, `byCategory` y `components` son las notas y las cuentas del informe; «Sin componente» va en `components` como un componente más.
+- `screens` es el uso por pantalla, y `usage`, dónde se usa cada componente y cada pieza: las pantallas, los componentes que la llevan dentro y las otras páginas de la app (`pages`), cada una con sus veces. `unused` es true si no la usa ninguna pantalla.
+- `items` son los hallazgos del informe, con los mismos números. `friction` es su tipo, o null en los de info.
+
+La página **Datos/Uso** de Storybook lee la última entrada.
 
 Si ya hay una entrada con la misma fecha, sustitúyela.
 

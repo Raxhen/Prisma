@@ -61,7 +61,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 
 - `src/components/`: los componentes, con su historia (`.stories.tsx`) y su test (`.test.tsx`); `index.ts` es lo que se importa con `@/components`.
 - `src/screens/`: pantallas de prueba; cada archivo sale en el menú de la app.
-- `src/stories/`: las páginas de Storybook de fundamentos y tokens, las de Datos (`src/stories/datos/`: Evals, Estado de componentes, Salud del DS, Accesibilidad, Figma y Preparación para IA), y la ayuda de las pruebas de teclado.
+- `src/stories/`: las páginas de Storybook de fundamentos y tokens, las de Datos (`src/stories/datos/`: Evals, Estado de componentes, Salud del DS, Accesibilidad, Figma, Preparación para IA y Uso), y la ayuda de las pruebas de teclado.
 - `src/styles/`: el CSS de los tokens (generado).
 - `contracts/`: un contrato por componente, y el esquema que tienen que cumplir.
 - `tokens/tokens.json`: todos los tokens; `tokens/README.md`: cómo se crea, se nombra y se usa un token; `tokens/contrast-pairs.json`: qué parejas de color y fondo se comprueban.
@@ -72,7 +72,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `docs/accesibilidad.md`: las cuatro reglas de accesibilidad.
 - `docs/componentes.md`: el estado de cada componente, y `metrics/metrics.json`, el histórico por fecha que leen las páginas Datos (generados por `npm run checks`).
 - `docs/tokens.md`, `docs/contraste.md`, `docs/figma-map.md` y `docs/relaciones.json`: cada token con su variable CSS y su clase, el contraste de cada pareja, la propiedad de Figma de cada prop, y qué componentes usa cada uno, quién lo usa y qué tokens usa (generados).
-- `docs/audit.md`: la auditoría de antes de las reglas, de donde salen los errores típicos.
+- `docs/audit.md`: la auditoría de antes de las reglas, de donde salen los errores típicos; `docs/auditoria.md`, la del uso de Prisma, que escribe la skill `ds-audit`.
 - `.github/workflows/`: publica Storybook en GitHub Pages al fusionar en `main` (`storybook.yml`) y pasa las comprobaciones en cada PR (`checks.yml`).
 - `vite.config.ts`: la configuración de Vite, del alias `@` y de los tests.
 - `evals/`: los encargos de prueba y sus resultados, para medir cuántas veces acierta Claude con Prisma. **Solo se lee para corregir un intento, nunca al construir.**
