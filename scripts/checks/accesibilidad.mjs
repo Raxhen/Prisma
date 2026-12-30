@@ -86,7 +86,7 @@ async function runStory(page, base, story, mode) {
   try {
     await page.waitForFunction(() => window.__checks.some((e) => e.name === 'storyFinished' || /Missing|Errored|storyThrewException/.test(e.name)), null, { timeout: 30000 })
   } catch {
-    return { ok: false, problems: ['La historia no ha terminado en 30 segundos.'] }
+    return { ok: false, problems: ['La historia no ha terminado en 30 segundos.'], violations: [], playFailed: true }
   }
   const events = await page.evaluate(() => window.__checks)
   const finished = events.find((e) => e.name === 'storyFinished')
@@ -94,11 +94,14 @@ async function runStory(page, base, story, mode) {
   for (const e of events.filter((e) => e.name !== 'storyFinished')) problems.push(`La prueba falla: ${e.message}`)
   for (const v of finished?.a11y ?? []) problems.push(`Accesibilidad: ${v.id} (${v.help}) en ${v.targets.join(', ')}`)
   if (finished && finished.status !== 'success' && problems.length === 0) problems.push(`La historia ha terminado con el estado «${finished.status}».`)
-  return { ok: problems.length === 0 && finished?.status === 'success', problems }
+  // Para docs y métricas: qué reglas de axe fallan y si falla la prueba (play) de la historia.
+  const violations = (finished?.a11y ?? []).map((v) => v.id)
+  const playFailed = events.some((e) => e.name !== 'storyFinished') || (finished && finished.status !== 'success' && violations.length === 0)
+  return { ok: problems.length === 0 && finished?.status === 'success', problems, violations, playFailed: Boolean(playFailed) }
 }
 
 /** Abre cada historia en los dos modos. Devuelve los resultados por historia. */
-async function storybook(stories) {
+export async function storybook(stories) {
   let chromium
   try {
     ;({ chromium } = await import('playwright'))
@@ -169,7 +172,7 @@ export async function run({ argv = [] } = {}) {
     errors,
     warnings,
     summary: `Contraste: ${Number.isNaN(c.failing) ? '?' : c.failing} pareja(s) que no pasan. Storybook: ${stories.length} historias de componentes y pantallas, en modo claro y oscuro.`,
-    details: { contrast: c, stories, results },
+    details: { contrast: c, stories, results, targets },
   }
 }
 
