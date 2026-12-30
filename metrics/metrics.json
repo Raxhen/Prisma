@@ -456,7 +456,7 @@
     },
     {
       "date": "2026-12-30",
-      "commit": "c91696e408881a2288cdcddc65d032b632e273aa",
+      "commit": "e5d6482b8bb84be7da241d6a822ca75b57fa6e3c",
       "checks": {
         "raw-values": {
           "ok": true,
@@ -475,19 +475,19 @@
           "errors": 0
         },
         "drift": {
-          "ok": false,
-          "errors": 66
+          "ok": true,
+          "errors": 0
         }
       },
       "states": {
         "draft": 6,
-        "beta": 5,
-        "stable": 0,
+        "beta": 0,
+        "stable": 5,
         "deprecated": 0
       },
       "components": {
         "Badge": {
-          "state": "beta",
+          "state": "stable",
           "criteria": {
             "contrato": {
               "ok": true,
@@ -512,11 +512,9 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "No está en Figma: falta pasar la skill components-to-figma."
-            ],
-            "url": null
+            "ok": true,
+            "missing": [],
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=22-90"
           }
         },
         "Button": {
@@ -589,15 +587,13 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "No está en Figma: falta pasar la skill components-to-figma."
-            ],
-            "url": null
+            "ok": true,
+            "missing": [],
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=26-2563"
           }
         },
         "Conversation": {
-          "state": "beta",
+          "state": "stable",
           "criteria": {
             "contrato": {
               "ok": true,
@@ -622,11 +618,9 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "No está en Figma: falta pasar la skill components-to-figma."
-            ],
-            "url": null
+            "ok": true,
+            "missing": [],
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6912"
           }
         },
         "Dialog": {
@@ -661,15 +655,13 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "No está en Figma: falta pasar la skill components-to-figma."
-            ],
-            "url": null
+            "ok": true,
+            "missing": [],
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6198"
           }
         },
         "EmptyState": {
-          "state": "beta",
+          "state": "stable",
           "criteria": {
             "contrato": {
               "ok": true,
@@ -694,11 +686,9 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "No está en Figma: falta pasar la skill components-to-figma."
-            ],
-            "url": null
+            "ok": true,
+            "missing": [],
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6866"
           }
         },
         "Input": {
@@ -732,15 +722,13 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "No está en Figma: falta pasar la skill components-to-figma."
-            ],
-            "url": null
+            "ok": true,
+            "missing": [],
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=23-256"
           }
         },
         "PageHeader": {
-          "state": "beta",
+          "state": "stable",
           "criteria": {
             "contrato": {
               "ok": true,
@@ -765,11 +753,9 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "No está en Figma: falta pasar la skill components-to-figma."
-            ],
-            "url": null
+            "ok": true,
+            "missing": [],
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6846"
           }
         },
         "Switch": {
@@ -809,7 +795,7 @@
           }
         },
         "Textarea": {
-          "state": "beta",
+          "state": "stable",
           "criteria": {
             "contrato": {
               "ok": true,
@@ -834,11 +820,9 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "No está en Figma: falta pasar la skill components-to-figma."
-            ],
-            "url": null
+            "ok": true,
+            "missing": [],
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=26-2442"
           }
         },
         "Toast": {
@@ -872,23 +856,21 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "No está en Figma: falta pasar la skill components-to-figma."
-            ],
-            "url": null
+            "ok": true,
+            "missing": [],
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6249"
           }
         }
       },
       "scores": {
-        "componentes": 76,
+        "componentes": 91,
         "accesibilidad": 100,
-        "figma": 17,
+        "figma": 100,
         "evals": 25,
         "ia": 63
       },
       "trend": {
-        "checkErrors": 66,
+        "checkErrors": 0,
         "auditFindings": 9,
         "brandTokens": 10
       },
@@ -1125,102 +1107,14 @@
       },
       "figma": {
         "variables": {
-          "ok": false,
-          "problems": [
-            "Falta la variable del token «component.page-header.border.neutral.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.border-width.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.spacing.gap». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.spacing.padding-x». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.spacing.padding-y». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.heading.font-size.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.heading.font-weight.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.heading.line-height.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.heading.text.neutral.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.description.font-size.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.description.font-weight.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.description.line-height.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.description.text.neutral.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.icon-box.background.primary.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.icon-box.icon.primary.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.icon-box.icon-size.container». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.icon-box.icon-size.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.page-header.icon-box.radius.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.spacing.padding». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.spacing.gap». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.heading.font-size.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.heading.font-weight.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.heading.line-height.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.heading.text.neutral.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.heading.spacing.margin-top». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.description.font-size.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.description.font-weight.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.description.line-height.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.description.text.neutral.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.footer.spacing.gap». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.footer.spacing.margin-top». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.icon-box.background.primary.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.icon-box.icon.primary.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.icon-box.icon-size.container». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.icon-box.icon-size.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.empty-state.icon-box.radius.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.background.neutral.subtle.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.spacing.padding». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.spacing.gap». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.focus.primary.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.focus.neutral.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.border-width.focus». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.message.background.primary.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.message.background.neutral.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.message.text.primary.inverse.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.message.text.neutral.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.message.text.neutral.subtle.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.message.border.neutral.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.message.border-width.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.message.radius.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.message.radius.corner». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.message.spacing.padding-x». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.message.spacing.padding-y». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.content.font-size.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.content.font-weight.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.content.line-height.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.timestamp.font-size.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.timestamp.font-weight.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.timestamp.line-height.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.timestamp.spacing.margin-top». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.composer.background.neutral.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.composer.border.neutral.default.rest». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.composer.border-width.default». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.composer.spacing.padding». Pasa la skill tokens-to-figma.",
-            "Falta la variable del token «component.conversation.composer.spacing.gap». Pasa la skill tokens-to-figma.",
-            "Figma tiene los tokens del commit e570365, pero tokens/tokens.json cambió después, en 83ffb8b. Pasa la skill tokens-to-figma."
-          ]
+          "ok": true,
+          "problems": []
         },
         "components": {
           "Badge": {
-            "state": "sin pasar",
-            "url": null,
-            "differences": [
-              {
-                "property": "children",
-                "message": "Falta en Figma la propiedad «children»."
-              },
-              {
-                "property": "variant",
-                "message": "Falta en Figma la propiedad «variant»."
-              },
-              {
-                "property": "size",
-                "message": "Falta en Figma la propiedad «size»."
-              },
-              {
-                "property": "iconStart",
-                "message": "Falta en Figma la propiedad «iconStart»."
-              },
-              {
-                "property": "iconStart.",
-                "message": "Falta en Figma la propiedad «iconStart.»."
-              }
-            ]
+            "state": "alineado",
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=22-90",
+            "differences": []
           },
           "Button": {
             "state": "alineado",
@@ -1228,224 +1122,34 @@
             "differences": []
           },
           "Card": {
-            "state": "sin pasar",
-            "url": null,
-            "differences": [
-              {
-                "property": "variant",
-                "message": "Falta en Figma la propiedad «variant»."
-              },
-              {
-                "property": "size",
-                "message": "Falta en Figma la propiedad «size»."
-              },
-              {
-                "property": "children",
-                "message": "Falta en Figma la propiedad «children»."
-              },
-              {
-                "property": "heading",
-                "message": "Falta en Figma la propiedad «heading»."
-              },
-              {
-                "property": "description.",
-                "message": "Falta en Figma la propiedad «description.»."
-              },
-              {
-                "property": "description",
-                "message": "Falta en Figma la propiedad «description»."
-              },
-              {
-                "property": "iconStart",
-                "message": "Falta en Figma la propiedad «iconStart»."
-              },
-              {
-                "property": "iconStart.",
-                "message": "Falta en Figma la propiedad «iconStart.»."
-              },
-              {
-                "property": "action",
-                "message": "Falta en Figma la propiedad «action»."
-              }
-            ]
+            "state": "alineado",
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=26-2563",
+            "differences": []
           },
           "Conversation": {
-            "state": "sin pasar",
-            "url": null,
-            "differences": [
-              {
-                "property": "children",
-                "message": "Falta en Figma la propiedad «children»."
-              },
-              {
-                "property": "author",
-                "message": "Falta en Figma la propiedad «author»."
-              },
-              {
-                "property": "timestamp.",
-                "message": "Falta en Figma la propiedad «timestamp.»."
-              },
-              {
-                "property": "timestamp",
-                "message": "Falta en Figma la propiedad «timestamp»."
-              },
-              {
-                "property": "isLoading",
-                "message": "Falta en Figma la propiedad «isLoading»."
-              },
-              {
-                "property": "label",
-                "message": "Falta en Figma la propiedad «label»."
-              },
-              {
-                "property": "disabled",
-                "message": "Falta en Figma la propiedad «disabled»."
-              },
-              {
-                "property": "state",
-                "message": "Falta en Figma la propiedad «state»."
-              }
-            ]
+            "state": "alineado",
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6912",
+            "differences": []
           },
           "Dialog": {
-            "state": "sin pasar",
-            "url": null,
-            "differences": [
-              {
-                "property": "heading",
-                "message": "Falta en Figma la propiedad «heading»."
-              },
-              {
-                "property": "description.",
-                "message": "Falta en Figma la propiedad «description.»."
-              },
-              {
-                "property": "description",
-                "message": "Falta en Figma la propiedad «description»."
-              },
-              {
-                "property": "children",
-                "message": "Falta en Figma la propiedad «children»."
-              },
-              {
-                "property": "footer",
-                "message": "Falta en Figma la propiedad «footer»."
-              }
-            ]
+            "state": "alineado",
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6198",
+            "differences": []
           },
           "EmptyState": {
-            "state": "sin pasar",
-            "url": null,
-            "differences": [
-              {
-                "property": "heading",
-                "message": "Falta en Figma la propiedad «heading»."
-              },
-              {
-                "property": "description.",
-                "message": "Falta en Figma la propiedad «description.»."
-              },
-              {
-                "property": "description",
-                "message": "Falta en Figma la propiedad «description»."
-              },
-              {
-                "property": "iconStart",
-                "message": "Falta en Figma la propiedad «iconStart»."
-              },
-              {
-                "property": "iconStart.",
-                "message": "Falta en Figma la propiedad «iconStart.»."
-              },
-              {
-                "property": "footer",
-                "message": "Falta en Figma la propiedad «footer»."
-              }
-            ]
+            "state": "alineado",
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6866",
+            "differences": []
           },
           "Input": {
-            "state": "sin pasar",
-            "url": null,
-            "differences": [
-              {
-                "property": "label",
-                "message": "Falta en Figma la propiedad «label»."
-              },
-              {
-                "property": "hint.",
-                "message": "Falta en Figma la propiedad «hint.»."
-              },
-              {
-                "property": "hint",
-                "message": "Falta en Figma la propiedad «hint»."
-              },
-              {
-                "property": "invalid",
-                "message": "Falta en Figma la propiedad «invalid»."
-              },
-              {
-                "property": "errorMessage.",
-                "message": "Falta en Figma la propiedad «errorMessage.»."
-              },
-              {
-                "property": "errorMessage",
-                "message": "Falta en Figma la propiedad «errorMessage»."
-              },
-              {
-                "property": "iconStart",
-                "message": "Falta en Figma la propiedad «iconStart»."
-              },
-              {
-                "property": "iconStart.",
-                "message": "Falta en Figma la propiedad «iconStart.»."
-              },
-              {
-                "property": "size",
-                "message": "Falta en Figma la propiedad «size»."
-              },
-              {
-                "property": "required",
-                "message": "Falta en Figma la propiedad «required»."
-              },
-              {
-                "property": "disabled",
-                "message": "Falta en Figma la propiedad «disabled»."
-              },
-              {
-                "property": "state",
-                "message": "Falta en Figma la propiedad «state»."
-              }
-            ]
+            "state": "alineado",
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=23-256",
+            "differences": []
           },
           "PageHeader": {
-            "state": "sin pasar",
-            "url": null,
-            "differences": [
-              {
-                "property": "heading",
-                "message": "Falta en Figma la propiedad «heading»."
-              },
-              {
-                "property": "description.",
-                "message": "Falta en Figma la propiedad «description.»."
-              },
-              {
-                "property": "description",
-                "message": "Falta en Figma la propiedad «description»."
-              },
-              {
-                "property": "iconStart",
-                "message": "Falta en Figma la propiedad «iconStart»."
-              },
-              {
-                "property": "iconStart.",
-                "message": "Falta en Figma la propiedad «iconStart.»."
-              },
-              {
-                "property": "action",
-                "message": "Falta en Figma la propiedad «action»."
-              }
-            ]
+            "state": "alineado",
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6846",
+            "differences": []
           },
           "Switch": {
             "state": "alineado",
@@ -1453,76 +1157,14 @@
             "differences": []
           },
           "Textarea": {
-            "state": "sin pasar",
-            "url": null,
-            "differences": [
-              {
-                "property": "label",
-                "message": "Falta en Figma la propiedad «label»."
-              },
-              {
-                "property": "hint.",
-                "message": "Falta en Figma la propiedad «hint.»."
-              },
-              {
-                "property": "hint",
-                "message": "Falta en Figma la propiedad «hint»."
-              },
-              {
-                "property": "invalid",
-                "message": "Falta en Figma la propiedad «invalid»."
-              },
-              {
-                "property": "errorMessage.",
-                "message": "Falta en Figma la propiedad «errorMessage.»."
-              },
-              {
-                "property": "errorMessage",
-                "message": "Falta en Figma la propiedad «errorMessage»."
-              },
-              {
-                "property": "size",
-                "message": "Falta en Figma la propiedad «size»."
-              },
-              {
-                "property": "required",
-                "message": "Falta en Figma la propiedad «required»."
-              },
-              {
-                "property": "disabled",
-                "message": "Falta en Figma la propiedad «disabled»."
-              },
-              {
-                "property": "state",
-                "message": "Falta en Figma la propiedad «state»."
-              }
-            ]
+            "state": "alineado",
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=26-2442",
+            "differences": []
           },
           "Toast": {
-            "state": "sin pasar",
-            "url": null,
-            "differences": [
-              {
-                "property": "children",
-                "message": "Falta en Figma la propiedad «children»."
-              },
-              {
-                "property": "heading.",
-                "message": "Falta en Figma la propiedad «heading.»."
-              },
-              {
-                "property": "heading",
-                "message": "Falta en Figma la propiedad «heading»."
-              },
-              {
-                "property": "variant",
-                "message": "Falta en Figma la propiedad «variant»."
-              },
-              {
-                "property": "state",
-                "message": "Falta en Figma la propiedad «state»."
-              }
-            ]
+            "state": "alineado",
+            "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6249",
+            "differences": []
           }
         }
       },

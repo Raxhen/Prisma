@@ -2,6 +2,23 @@
   "figmaFile": "Prisma",
   "components": [
     {
+      "name": "Badge",
+      "file": "src/components/Badge.tsx",
+      "contract": "contracts/badge.json",
+      "page": "Badge",
+      "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=22-90",
+      "key": "2e05536eb25d6026be9b140780e13b034ac69693",
+      "syncedAt": "2026-12-30T12:51:05Z",
+      "commit": "3610853444c3a5016ba5d88a06bf8b9311c9b55d",
+      "properties": [
+        { "name": "children", "type": "TEXT", "default": "Próxima" },
+        { "name": "variant", "type": "VARIANT", "values": ["neutral", "info", "success", "warning", "error"], "default": "neutral" },
+        { "name": "size", "type": "VARIANT", "values": ["sm", "md"], "default": "md" },
+        { "name": "iconStart", "type": "INSTANCE_SWAP", "default": "Check" },
+        { "name": "iconStart.", "type": "BOOLEAN", "default": false }
+      ]
+    },
+    {
       "name": "Button",
       "file": "src/components/Button.tsx",
       "contract": "contracts/button.json",
@@ -25,6 +42,124 @@
       ]
     },
     {
+      "name": "Card",
+      "file": "src/components/Card.tsx",
+      "contract": "contracts/card.json",
+      "page": "Card",
+      "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=26-2563",
+      "key": "d23c3349cb9033d96bc23b70b8f0ff77617adab2",
+      "syncedAt": "2026-12-30T12:51:05Z",
+      "commit": "3b096b740eb3eba5fc8b1098d270422c05f0e8e1",
+      "properties": [
+        { "name": "variant", "type": "VARIANT", "values": ["outlined", "elevated", "filled"], "default": "outlined" },
+        { "name": "size", "type": "VARIANT", "values": ["none", "sm", "md", "lg"], "default": "md" },
+        { "name": "children", "type": "BOOLEAN", "default": true },
+        { "name": "heading", "type": "TEXT", "default": "Ibuprofeno 600 mg" },
+        { "name": "description.", "type": "BOOLEAN", "default": true },
+        { "name": "description", "type": "TEXT", "default": "1 comprimido cada 8 horas" },
+        { "name": "iconStart", "type": "INSTANCE_SWAP", "default": "Pill" },
+        { "name": "iconStart.", "type": "BOOLEAN", "default": true },
+        { "name": "action", "type": "BOOLEAN", "default": true }
+      ]
+    },
+    {
+      "name": "Conversation",
+      "file": "src/components/Conversation.tsx",
+      "contract": "contracts/conversation.json",
+      "page": "Conversation",
+      "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6912",
+      "key": "0193e4e5831e9b2613adfef6b59127b9541730b3",
+      "syncedAt": "2026-12-30T12:51:05Z",
+      "commit": "83ffb8b8293067ac5134547c56fff71a8d58075a",
+      "properties": [
+        { "name": "children", "type": "BOOLEAN", "default": true },
+        { "name": "author", "type": "VARIANT", "values": ["user", "assistant"], "default": "user" },
+        { "name": "timestamp.", "type": "BOOLEAN", "default": true },
+        { "name": "timestamp", "type": "TEXT", "default": "10:40" },
+        { "name": "isLoading", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "label", "type": "TEXT", "default": "Mensaje" },
+        { "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "state", "type": "VARIANT", "values": ["default", "focus"], "default": "default" }
+      ]
+    },
+    {
+      "name": "Dialog",
+      "file": "src/components/Dialog.tsx",
+      "contract": "contracts/dialog.json",
+      "page": "Dialog",
+      "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6198",
+      "key": "d80096658a6e05f3e973c8caa82262c72252bb1a",
+      "syncedAt": "2026-12-30T12:51:05Z",
+      "commit": "3b096b740eb3eba5fc8b1098d270422c05f0e8e1",
+      "properties": [
+        { "name": "heading", "type": "TEXT", "default": "¿Borrar la nota?" },
+        { "name": "description.", "type": "BOOLEAN", "default": true },
+        { "name": "description", "type": "TEXT", "default": "La nota de la consulta del 24 de noviembre se borrará y no se podrá recuperar." },
+        { "name": "children", "type": "BOOLEAN", "default": false },
+        { "name": "footer", "type": "BOOLEAN", "default": true }
+      ]
+    },
+    {
+      "name": "EmptyState",
+      "file": "src/components/EmptyState.tsx",
+      "contract": "contracts/empty-state.json",
+      "page": "EmptyState",
+      "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6866",
+      "key": "20d13ba51214a342f216c13372b5f0258342d5de",
+      "syncedAt": "2026-12-30T12:51:05Z",
+      "commit": "83ffb8b8293067ac5134547c56fff71a8d58075a",
+      "properties": [
+        { "name": "heading", "type": "TEXT", "default": "¿En qué te ayudo hoy?" },
+        { "name": "description.", "type": "BOOLEAN", "default": true },
+        { "name": "description", "type": "TEXT", "default": "Cuéntame cómo te sientes o pregúntame por tus citas y tu medicación." },
+        { "name": "iconStart", "type": "INSTANCE_SWAP", "default": "Sparkles" },
+        { "name": "iconStart.", "type": "BOOLEAN", "default": true },
+        { "name": "footer", "type": "BOOLEAN", "default": true }
+      ]
+    },
+    {
+      "name": "Input",
+      "file": "src/components/Input.tsx",
+      "contract": "contracts/input.json",
+      "page": "Input",
+      "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=23-256",
+      "key": "fd826714520ac2951973b5486088a2bdd3929d80",
+      "syncedAt": "2026-12-30T12:51:05Z",
+      "commit": "3610853444c3a5016ba5d88a06bf8b9311c9b55d",
+      "properties": [
+        { "name": "label", "type": "TEXT", "default": "Nombre" },
+        { "name": "hint.", "type": "BOOLEAN", "default": false },
+        { "name": "hint", "type": "TEXT", "default": "Te enviaremos los recordatorios aquí." },
+        { "name": "invalid", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "errorMessage.", "type": "BOOLEAN", "default": false },
+        { "name": "errorMessage", "type": "TEXT", "default": "Esta fecha no existe. Revisa el día y el mes." },
+        { "name": "iconStart", "type": "INSTANCE_SWAP", "default": "Mail" },
+        { "name": "iconStart.", "type": "BOOLEAN", "default": false },
+        { "name": "size", "type": "VARIANT", "values": ["sm", "md", "lg"], "default": "md" },
+        { "name": "required", "type": "BOOLEAN", "default": false },
+        { "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "state", "type": "VARIANT", "values": ["default", "focus"], "default": "default" }
+      ]
+    },
+    {
+      "name": "PageHeader",
+      "file": "src/components/PageHeader.tsx",
+      "contract": "contracts/page-header.json",
+      "page": "PageHeader",
+      "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6846",
+      "key": "0af1b128ddd95ba144a72d8be2aca8e3f30240a4",
+      "syncedAt": "2026-12-30T12:51:05Z",
+      "commit": "83ffb8b8293067ac5134547c56fff71a8d58075a",
+      "properties": [
+        { "name": "heading", "type": "TEXT", "default": "Asistente" },
+        { "name": "description.", "type": "BOOLEAN", "default": true },
+        { "name": "description", "type": "TEXT", "default": "Habla sobre cómo te sientes" },
+        { "name": "iconStart", "type": "INSTANCE_SWAP", "default": "MessageChatbot" },
+        { "name": "iconStart.", "type": "BOOLEAN", "default": true },
+        { "name": "action", "type": "BOOLEAN", "default": true }
+      ]
+    },
+    {
       "name": "Switch",
       "file": "src/components/Switch.tsx",
       "contract": "contracts/switch.json",
@@ -37,6 +172,45 @@
         { "name": "label", "type": "TEXT", "default": "Recordatorios de la medicación" },
         { "name": "checked", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
         { "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus"], "default": "default" }
+      ]
+    },
+    {
+      "name": "Textarea",
+      "file": "src/components/Textarea.tsx",
+      "contract": "contracts/textarea.json",
+      "page": "Textarea",
+      "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=26-2442",
+      "key": "03acd97405ca1756bed4790636dbc3a8af04588f",
+      "syncedAt": "2026-12-30T12:51:05Z",
+      "commit": "3610853444c3a5016ba5d88a06bf8b9311c9b55d",
+      "properties": [
+        { "name": "label", "type": "TEXT", "default": "Notas de la consulta" },
+        { "name": "hint.", "type": "BOOLEAN", "default": false },
+        { "name": "hint", "type": "TEXT", "default": "Solo lo verás tú y el asistente." },
+        { "name": "invalid", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "errorMessage.", "type": "BOOLEAN", "default": false },
+        { "name": "errorMessage", "type": "TEXT", "default": "Cuéntalo con al menos 20 caracteres." },
+        { "name": "size", "type": "VARIANT", "values": ["sm", "md", "lg"], "default": "md" },
+        { "name": "required", "type": "BOOLEAN", "default": false },
+        { "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "state", "type": "VARIANT", "values": ["default", "focus"], "default": "default" }
+      ]
+    },
+    {
+      "name": "Toast",
+      "file": "src/components/Toast.tsx",
+      "contract": "contracts/toast.json",
+      "page": "Toast",
+      "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6249",
+      "key": "8636cfa25e40fda777b557b6c58e3832e691db20",
+      "syncedAt": "2026-12-30T12:51:05Z",
+      "commit": "3b096b740eb3eba5fc8b1098d270422c05f0e8e1",
+      "properties": [
+        { "name": "children", "type": "TEXT", "default": "La nota de la consulta se ha guardado." },
+        { "name": "heading.", "type": "BOOLEAN", "default": false },
+        { "name": "heading", "type": "TEXT", "default": "Guardado" },
+        { "name": "variant", "type": "VARIANT", "values": ["neutral", "info", "success", "warning", "error"], "default": "neutral" },
         { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus"], "default": "default" }
       ]
     }
