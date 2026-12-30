@@ -251,7 +251,7 @@ Añade una entrada al final de la lista `audits`, en la raíz del archivo, al la
 
 La página **Datos/Uso** de Storybook lee la última entrada.
 
-Si ya hay una entrada con la misma fecha, sustitúyela.
+Si ya hay una entrada con la misma fecha y el mismo commit, sustitúyela: es la misma auditoría, repetida. Si el commit es otro, añádela aunque sea del mismo día, para no perder la comparación.
 
 ### 11. Abre la PR
 

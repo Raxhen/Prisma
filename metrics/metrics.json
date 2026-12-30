@@ -456,7 +456,7 @@
     },
     {
       "date": "2026-12-30",
-      "commit": "f646c2a3551938f437ce4ae2bf43752d96a643ee",
+      "commit": "3a629475ff3d4eac05f7fc2860c54c96f1a4598c",
       "checks": {
         "raw-values": {
           "ok": true,
@@ -1771,6 +1771,448 @@
           "summary": "La cabecera de la pantalla (líneas 130 a 137) copia CardHeader: caja de icono, título y frase. El comentario de la línea 129 dice que CardHeader siempre usa un `h3`; eso ya no es así (tiene `headingLevel`), pero sigue sin admitir el `h1` del título de una pantalla.",
           "fix": "Crear un componente de cabecera de pantalla (PageHeader, PR #66), o dejar que CardHeader admita el nivel 1 (un cambio de contrato: lo aprueba una persona).",
           "friction": "API confusa"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "commit": "3a629475ff3d4eac05f7fc2860c54c96f1a4598c",
+      "grades": {
+        "uso": "C",
+        "html": "B",
+        "tokens": "A",
+        "reglas": "B",
+        "duplicados": "A",
+        "global": "B"
+      },
+      "findings": {
+        "critico": 0,
+        "aviso": 7,
+        "info": 3
+      },
+      "byCategory": {
+        "uso": {
+          "critico": 0,
+          "aviso": 5,
+          "info": 2
+        },
+        "html": {
+          "critico": 0,
+          "aviso": 1,
+          "info": 0
+        },
+        "tokens": {
+          "critico": 0,
+          "aviso": 0,
+          "info": 0
+        },
+        "reglas": {
+          "critico": 0,
+          "aviso": 1,
+          "info": 1
+        },
+        "duplicados": {
+          "critico": 0,
+          "aviso": 0,
+          "info": 0
+        }
+      },
+      "screens": {
+        "src/screens/antes.tsx": {
+          "percent": 100,
+          "prisma": 9,
+          "handmade": 0,
+          "structure": 1
+        }
+      },
+      "components": {
+        "Badge": {
+          "critico": 0,
+          "aviso": 0,
+          "info": 0
+        },
+        "Button": {
+          "critico": 0,
+          "aviso": 0,
+          "info": 0
+        },
+        "Card": {
+          "critico": 0,
+          "aviso": 1,
+          "info": 2
+        },
+        "Conversation": {
+          "critico": 0,
+          "aviso": 0,
+          "info": 0
+        },
+        "Dialog": {
+          "critico": 0,
+          "aviso": 1,
+          "info": 1
+        },
+        "EmptyState": {
+          "critico": 0,
+          "aviso": 0,
+          "info": 0
+        },
+        "Input": {
+          "critico": 0,
+          "aviso": 0,
+          "info": 0
+        },
+        "PageHeader": {
+          "critico": 0,
+          "aviso": 1,
+          "info": 0
+        },
+        "Switch": {
+          "critico": 0,
+          "aviso": 1,
+          "info": 0
+        },
+        "Textarea": {
+          "critico": 0,
+          "aviso": 1,
+          "info": 0
+        },
+        "Toast": {
+          "critico": 0,
+          "aviso": 1,
+          "info": 0
+        },
+        "Sin componente": {
+          "critico": 0,
+          "aviso": 1,
+          "info": 0
+        }
+      },
+      "usage": {
+        "Badge": {
+          "scope": "general",
+          "pieces": {
+            "Badge": {
+              "screens": [
+                {
+                  "file": "src/screens/antes.tsx",
+                  "count": 1
+                }
+              ],
+              "inside": [],
+              "pages": [
+                {
+                  "file": "src/pages/Tailwind.tsx",
+                  "count": 8
+                }
+              ]
+            }
+          },
+          "unused": false
+        },
+        "Button": {
+          "scope": "general",
+          "pieces": {
+            "Button": {
+              "screens": [
+                {
+                  "file": "src/screens/antes.tsx",
+                  "count": 2
+                }
+              ],
+              "inside": [
+                {
+                  "component": "Conversation",
+                  "count": 1
+                },
+                {
+                  "component": "Dialog",
+                  "count": 1
+                },
+                {
+                  "component": "Toast",
+                  "count": 1
+                }
+              ],
+              "pages": [
+                {
+                  "file": "src/pages/Tailwind.tsx",
+                  "count": 13
+                }
+              ]
+            }
+          },
+          "unused": false
+        },
+        "Card": {
+          "scope": "general",
+          "pieces": {
+            "Card": {
+              "screens": [],
+              "inside": [],
+              "pages": [
+                {
+                  "file": "src/pages/Tailwind.tsx",
+                  "count": 3
+                }
+              ]
+            },
+            "CardHeader": {
+              "screens": [],
+              "inside": [],
+              "pages": [
+                {
+                  "file": "src/pages/Tailwind.tsx",
+                  "count": 3
+                }
+              ]
+            },
+            "CardFooter": {
+              "screens": [],
+              "inside": [],
+              "pages": [
+                {
+                  "file": "src/pages/Tailwind.tsx",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "unused": true
+        },
+        "Conversation": {
+          "scope": "specific",
+          "pieces": {
+            "Conversation": {
+              "screens": [
+                {
+                  "file": "src/screens/antes.tsx",
+                  "count": 1
+                }
+              ],
+              "inside": [],
+              "pages": []
+            },
+            "ConversationMessage": {
+              "screens": [
+                {
+                  "file": "src/screens/antes.tsx",
+                  "count": 2
+                }
+              ],
+              "inside": [],
+              "pages": []
+            },
+            "ConversationComposer": {
+              "screens": [
+                {
+                  "file": "src/screens/antes.tsx",
+                  "count": 1
+                }
+              ],
+              "inside": [],
+              "pages": []
+            }
+          },
+          "unused": false
+        },
+        "Dialog": {
+          "scope": "general",
+          "pieces": {
+            "Dialog": {
+              "screens": [],
+              "inside": [],
+              "pages": []
+            }
+          },
+          "unused": true
+        },
+        "EmptyState": {
+          "scope": "general",
+          "pieces": {
+            "EmptyState": {
+              "screens": [
+                {
+                  "file": "src/screens/antes.tsx",
+                  "count": 1
+                }
+              ],
+              "inside": [],
+              "pages": []
+            }
+          },
+          "unused": false
+        },
+        "Input": {
+          "scope": "general",
+          "pieces": {
+            "Input": {
+              "screens": [],
+              "inside": [
+                {
+                  "component": "Conversation",
+                  "count": 1
+                }
+              ],
+              "pages": [
+                {
+                  "file": "src/pages/Tailwind.tsx",
+                  "count": 5
+                }
+              ]
+            }
+          },
+          "unused": false
+        },
+        "PageHeader": {
+          "scope": "general",
+          "pieces": {
+            "PageHeader": {
+              "screens": [
+                {
+                  "file": "src/screens/antes.tsx",
+                  "count": 1
+                }
+              ],
+              "inside": [],
+              "pages": []
+            }
+          },
+          "unused": false
+        },
+        "Switch": {
+          "scope": "general",
+          "pieces": {
+            "Switch": {
+              "screens": [],
+              "inside": [],
+              "pages": []
+            }
+          },
+          "unused": true
+        },
+        "Textarea": {
+          "scope": "general",
+          "pieces": {
+            "Textarea": {
+              "screens": [],
+              "inside": [],
+              "pages": []
+            }
+          },
+          "unused": true
+        },
+        "Toast": {
+          "scope": "general",
+          "pieces": {
+            "Toast": {
+              "screens": [],
+              "inside": [],
+              "pages": []
+            }
+          },
+          "unused": true
+        }
+      },
+      "items": [
+        {
+          "id": "U1",
+          "category": "uso",
+          "location": "src/components/Dialog.tsx:1",
+          "severity": "aviso",
+          "component": "Dialog",
+          "summary": "Ninguna pantalla usa Dialog, y su contrato es `general` (para cualquier pantalla). Solo aparece en sus historias.",
+          "fix": "Usarlo para confirmar antes de borrar la conversación (ver R10), o revisar si sobra.",
+          "friction": "falta documentación"
+        },
+        {
+          "id": "U2",
+          "category": "uso",
+          "location": "src/components/Switch.tsx:1",
+          "severity": "aviso",
+          "component": "Switch",
+          "summary": "Ninguna pantalla usa Switch, y su contrato es `general`. Solo aparece en sus historias.",
+          "fix": "Usarlo en la primera pantalla de ajustes, como los recordatorios. Puede no ser un problema: la única pantalla es la del asistente.",
+          "friction": "falta documentación"
+        },
+        {
+          "id": "U3",
+          "category": "uso",
+          "location": "src/components/Textarea.tsx:1",
+          "severity": "aviso",
+          "component": "Textarea",
+          "summary": "Ninguna pantalla usa Textarea, y su contrato es `general`. Solo aparece en sus historias.",
+          "fix": "Usarlo en la primera pantalla con textos largos, como una nota de la consulta.",
+          "friction": "falta documentación"
+        },
+        {
+          "id": "U4",
+          "category": "uso",
+          "location": "src/components/Toast.tsx:1",
+          "severity": "aviso",
+          "component": "Toast",
+          "summary": "Ninguna pantalla usa Toast, y su contrato es `general`. Solo aparece en sus historias.",
+          "fix": "Usarlo para avisar de que la conversación se ha borrado (ver R10).",
+          "friction": "falta documentación"
+        },
+        {
+          "id": "U7",
+          "category": "uso",
+          "location": "src/components/Card.tsx:1",
+          "severity": "aviso",
+          "component": "Card",
+          "summary": "Ninguna pantalla usa Card desde que el estado vacío del asistente es un EmptyState, y su contrato es `general`. Solo la usa `src/pages/Tailwind.tsx`, la página de muestra.",
+          "fix": "Nada que arreglar en Card: la usarán las pantallas con listas de citas o medicamentos. Puede no ser un problema mientras solo haya una pantalla.",
+          "friction": "falta documentación"
+        },
+        {
+          "id": "U5",
+          "category": "uso",
+          "location": "src/components/Card.tsx:67",
+          "severity": "info",
+          "component": "Card",
+          "summary": "Ninguna pantalla usa CardHeader. Sí la usa 3 veces `src/pages/Tailwind.tsx`, la página de muestra de la app.",
+          "fix": "Nada, de momento: es una pieza de Card.",
+          "friction": null
+        },
+        {
+          "id": "U6",
+          "category": "uso",
+          "location": "src/components/Card.tsx:104",
+          "severity": "info",
+          "component": "Card",
+          "summary": "Ninguna pantalla usa CardFooter. Sí la usa 2 veces `src/pages/Tailwind.tsx`, la página de muestra de la app.",
+          "fix": "Nada, de momento: es una pieza de Card.",
+          "friction": null
+        },
+        {
+          "id": "H9",
+          "category": "html",
+          "location": "src/App.tsx:58",
+          "severity": "aviso",
+          "component": null,
+          "summary": "Los enlaces del menú de la app siguen hechos a mano, con forma de píldora y colores. Ya usan tokens (R8 está arreglado), pero no hay un componente. No cuenta en el porcentaje, porque App no es una pantalla.",
+          "fix": "Pedir a Prisma un componente de navegación o de enlace: el contrato de Button dice que todavía no hay enlace.",
+          "friction": "falta un componente"
+        },
+        {
+          "id": "R9",
+          "category": "reglas",
+          "location": "src/screens/antes.tsx:89",
+          "severity": "aviso",
+          "component": "PageHeader",
+          "summary": "«Borrar conversación», en el hueco `action` de PageHeader, usa `variant=\"error\"`, como pide el contrato de Button para lo que borra algo. Pero el contrato de PageHeader dice que `action` es para «una acción secundaria (Button ghost)». Los dos contratos se contradicen, y la pantalla solo puede cumplir uno.",
+          "fix": "Cambiar el `guidelines.do` de PageHeader para que diga «Button ghost, o error si borra algo» (un cambio de contrato: lo aprueba una persona).",
+          "friction": "falta documentación"
+        },
+        {
+          "id": "R10",
+          "category": "reglas",
+          "location": "src/screens/antes.tsx:94",
+          "severity": "info",
+          "component": "Dialog",
+          "summary": "«Borrar conversación» borra todos los mensajes al momento, sin confirmar ni poder deshacer. Ninguna regla lo prohíbe, pero el contrato de Dialog dice que sirve «para confirmar antes de borrar algo».",
+          "fix": "Sugerencia: confirmar con un Dialog («¿Borrar la conversación?») o avisar con un Toast. Así se usarían también Dialog y Toast (U1 y U4).",
+          "friction": null
         }
       ]
     }
