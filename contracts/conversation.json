@@ -47,7 +47,7 @@
       "type": "boolean",
       "default": "false",
       "required": false,
-      "description": "ConversationMessage: el mensaje todavía se está escribiendo. Enseña children con el texto suave y sin hora, como «El asistente está escribiendo…».",
+      "description": "ConversationMessage: el mensaje todavía se está escribiendo. Enseña children con el texto suave y sin hora, como «El asistente está escribiendo…». Solo con author=\"assistant\": en la burbuja de la persona, el texto suave no se leería sobre el color de la marca, y TypeScript da error.",
       "inherited": false
     },
     {
@@ -118,7 +118,7 @@
       {
         "name": "loading",
         "prop": "isLoading",
-        "description": "ConversationMessage: el mensaje se está escribiendo."
+        "description": "ConversationMessage: el mensaje del asistente se está escribiendo."
       },
       {
         "name": "disabled",

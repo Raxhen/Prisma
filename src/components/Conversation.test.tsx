@@ -79,6 +79,12 @@ describe('ConversationMessage', () => {
     expect(screen.queryByText('10:42')).toBeNull()
   })
 
+  it('isLoading solo existe con author="assistant": con "user", TypeScript da error', () => {
+    // @ts-expect-error: el texto suave no se leería sobre la burbuja de la persona.
+    const mal = <ConversationMessage author="user" isLoading />
+    expect(mal.props.author).toBe('user')
+  })
+
   it('sin isLoading, no está ocupado', () => {
     enLista(<ConversationMessage author="assistant">Hola</ConversationMessage>)
     expect(screen.getByText('Hola').parentElement).not.toHaveAttribute('aria-busy')

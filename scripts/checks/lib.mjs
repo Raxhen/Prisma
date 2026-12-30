@@ -347,7 +347,12 @@ export function codeProps(file) {
       if (!ts.isPropertySignature(m) || !m.name) continue
       const name = m.name.getText(sf).replace(/^['"]|['"]$/g, '')
       if (m.type?.kind === ts.SyntaxKind.NeverKeyword) continue
-      if (!props.has(name)) props.set(name, { name, type: typeText(m.type), line: lineOf(sf, m) })
+      const type = typeText(m.type)
+      const known = props.get(name)
+      if (!known) props.set(name, { name, type, line: lineOf(sf, m) })
+      // Props que cambian según otra (como author en ConversationMessage): cada forma da una
+      // parte del tipo, y se juntan todas.
+      else if (!known.type.split(' | ').includes(type)) known.type = `${known.type} | ${type}`
     }
   }
   walk(sf, (node) => {

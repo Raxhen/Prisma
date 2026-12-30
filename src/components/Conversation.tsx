@@ -40,17 +40,31 @@ export function Conversation({ children, className = '', ...rest }: Conversation
   )
 }
 
-export interface ConversationMessageProps
-  extends HTMLAttributes<HTMLLIElement> {
-  /** Quién escribe: «user» es la persona que usa la app y «assistant», el asistente. */
-  author: 'user' | 'assistant'
+interface ConversationMessageBase extends HTMLAttributes<HTMLLIElement> {
   /** La hora del mensaje, ya escrita, como «10:42». */
   timestamp?: string
-  /** El mensaje todavía se está escribiendo: enseña children con el texto suave y sin hora. */
-  isLoading?: boolean
   /** El texto del mensaje, o el aviso «El asistente está escribiendo…» con isLoading. */
   children?: ReactNode
 }
+
+/**
+ * Las props de ConversationMessage. isLoading solo existe con author="assistant": en la
+ * burbuja de la persona, el texto suave no se leería sobre el color de la marca.
+ */
+export type ConversationMessageProps = ConversationMessageBase &
+  (
+    | {
+        /** Quién escribe: «user» es la persona que usa la app. */
+        author: 'user'
+        isLoading?: never
+      }
+    | {
+        /** Quién escribe: «assistant» es el asistente. */
+        author: 'assistant'
+        /** El mensaje todavía se está escribiendo: enseña children con el texto suave y sin hora. */
+        isLoading?: boolean
+      }
+  )
 
 const bubbles = {
   user: 'rounded-br-conversation-message-radius-corner bg-conversation-message-background-primary text-conversation-message-text-primary-inverse',
