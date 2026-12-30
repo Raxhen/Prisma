@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-12-18T17:35:59Z",
+  "syncedAt": "2026-12-30T12:04:18Z",
   "figmaFile": "Prisma",
-  "commit": "e570365dd140b0538dd1a7c09ace0155692db9c5",
+  "commit": "83ffb8b8293067ac5134547c56fff71a8d58075a",
   "limitations": [
     "Semantic solo tiene el modo Light: el plan de Figma del archivo solo permite un modo por colección, así que los valores de Dark no se han pasado."
   ],
@@ -22,7 +22,7 @@
       "modes": [
         "Value"
       ],
-      "variables": 269
+      "variables": 334
     }
   },
   "variables": [
@@ -5370,6 +5370,729 @@
       ],
       "codeSyntax": "var(--component-switch-border-width-focus)",
       "id": "VariableID:6:880"
+    },
+    {
+      "token": "component.page-header.border.neutral.default.rest",
+      "collection": "Component",
+      "name": "page-header/border/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": "var(--component-page-header-border-neutral-default-rest)",
+      "id": "VariableID:22:2"
+    },
+    {
+      "token": "component.page-header.border-width.default",
+      "collection": "Component",
+      "name": "page-header/border-width/default",
+      "type": "FLOAT",
+      "scopes": [
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": "var(--component-page-header-border-width-default)",
+      "id": "VariableID:22:3"
+    },
+    {
+      "token": "component.page-header.spacing.gap",
+      "collection": "Component",
+      "name": "page-header/spacing/gap",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-page-header-spacing-gap)",
+      "id": "VariableID:22:4"
+    },
+    {
+      "token": "component.page-header.spacing.padding-x",
+      "collection": "Component",
+      "name": "page-header/spacing/padding-x",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-page-header-spacing-padding-x)",
+      "id": "VariableID:22:5"
+    },
+    {
+      "token": "component.page-header.spacing.padding-y",
+      "collection": "Component",
+      "name": "page-header/spacing/padding-y",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-page-header-spacing-padding-y)",
+      "id": "VariableID:22:6"
+    },
+    {
+      "token": "component.page-header.heading.font-size.default",
+      "collection": "Component",
+      "name": "page-header/heading/font-size/default",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": "var(--component-page-header-heading-font-size-default)",
+      "id": "VariableID:22:7"
+    },
+    {
+      "token": "component.page-header.heading.font-weight.default",
+      "collection": "Component",
+      "name": "page-header/heading/font-weight/default",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": "var(--component-page-header-heading-font-weight-default)",
+      "id": "VariableID:22:8"
+    },
+    {
+      "token": "component.page-header.heading.line-height.default",
+      "collection": "Component",
+      "name": "page-header/heading/line-height/default",
+      "type": "FLOAT",
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": "var(--component-page-header-heading-line-height-default)",
+      "id": "VariableID:22:9"
+    },
+    {
+      "token": "component.page-header.heading.text.neutral.default.rest",
+      "collection": "Component",
+      "name": "page-header/heading/text/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "codeSyntax": "var(--component-page-header-heading-text-neutral-default-rest)",
+      "id": "VariableID:22:10"
+    },
+    {
+      "token": "component.page-header.description.font-size.default",
+      "collection": "Component",
+      "name": "page-header/description/font-size/default",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": "var(--component-page-header-description-font-size-default)",
+      "id": "VariableID:22:11"
+    },
+    {
+      "token": "component.page-header.description.font-weight.default",
+      "collection": "Component",
+      "name": "page-header/description/font-weight/default",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": "var(--component-page-header-description-font-weight-default)",
+      "id": "VariableID:22:12"
+    },
+    {
+      "token": "component.page-header.description.line-height.default",
+      "collection": "Component",
+      "name": "page-header/description/line-height/default",
+      "type": "FLOAT",
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": "var(--component-page-header-description-line-height-default)",
+      "id": "VariableID:22:13"
+    },
+    {
+      "token": "component.page-header.description.text.neutral.default.rest",
+      "collection": "Component",
+      "name": "page-header/description/text/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "codeSyntax": "var(--component-page-header-description-text-neutral-default-rest)",
+      "id": "VariableID:22:14"
+    },
+    {
+      "token": "component.page-header.icon-box.background.primary.default.rest",
+      "collection": "Component",
+      "name": "page-header/icon-box/background/primary/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "codeSyntax": "var(--component-page-header-icon-box-background-primary-default-rest)",
+      "id": "VariableID:22:15"
+    },
+    {
+      "token": "component.page-header.icon-box.icon.primary.default.rest",
+      "collection": "Component",
+      "name": "page-header/icon-box/icon/primary/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": "var(--component-page-header-icon-box-icon-primary-default-rest)",
+      "id": "VariableID:22:16"
+    },
+    {
+      "token": "component.page-header.icon-box.icon-size.container",
+      "collection": "Component",
+      "name": "page-header/icon-box/icon-size/container",
+      "type": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": "var(--component-page-header-icon-box-icon-size-container)",
+      "id": "VariableID:22:17"
+    },
+    {
+      "token": "component.page-header.icon-box.icon-size.default",
+      "collection": "Component",
+      "name": "page-header/icon-box/icon-size/default",
+      "type": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": "var(--component-page-header-icon-box-icon-size-default)",
+      "id": "VariableID:22:18"
+    },
+    {
+      "token": "component.page-header.icon-box.radius.default",
+      "collection": "Component",
+      "name": "page-header/icon-box/radius/default",
+      "type": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": "var(--component-page-header-icon-box-radius-default)",
+      "id": "VariableID:22:19"
+    },
+    {
+      "token": "component.empty-state.spacing.padding",
+      "collection": "Component",
+      "name": "empty-state/spacing/padding",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-empty-state-spacing-padding)",
+      "id": "VariableID:22:20"
+    },
+    {
+      "token": "component.empty-state.spacing.gap",
+      "collection": "Component",
+      "name": "empty-state/spacing/gap",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-empty-state-spacing-gap)",
+      "id": "VariableID:22:21"
+    },
+    {
+      "token": "component.empty-state.heading.font-size.default",
+      "collection": "Component",
+      "name": "empty-state/heading/font-size/default",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": "var(--component-empty-state-heading-font-size-default)",
+      "id": "VariableID:22:22"
+    },
+    {
+      "token": "component.empty-state.heading.font-weight.default",
+      "collection": "Component",
+      "name": "empty-state/heading/font-weight/default",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": "var(--component-empty-state-heading-font-weight-default)",
+      "id": "VariableID:22:23"
+    },
+    {
+      "token": "component.empty-state.heading.line-height.default",
+      "collection": "Component",
+      "name": "empty-state/heading/line-height/default",
+      "type": "FLOAT",
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": "var(--component-empty-state-heading-line-height-default)",
+      "id": "VariableID:22:24"
+    },
+    {
+      "token": "component.empty-state.heading.text.neutral.default.rest",
+      "collection": "Component",
+      "name": "empty-state/heading/text/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "codeSyntax": "var(--component-empty-state-heading-text-neutral-default-rest)",
+      "id": "VariableID:22:25"
+    },
+    {
+      "token": "component.empty-state.heading.spacing.margin-top",
+      "collection": "Component",
+      "name": "empty-state/heading/spacing/margin-top",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-empty-state-heading-spacing-margin-top)",
+      "id": "VariableID:22:26"
+    },
+    {
+      "token": "component.empty-state.description.font-size.default",
+      "collection": "Component",
+      "name": "empty-state/description/font-size/default",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": "var(--component-empty-state-description-font-size-default)",
+      "id": "VariableID:22:27"
+    },
+    {
+      "token": "component.empty-state.description.font-weight.default",
+      "collection": "Component",
+      "name": "empty-state/description/font-weight/default",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": "var(--component-empty-state-description-font-weight-default)",
+      "id": "VariableID:22:28"
+    },
+    {
+      "token": "component.empty-state.description.line-height.default",
+      "collection": "Component",
+      "name": "empty-state/description/line-height/default",
+      "type": "FLOAT",
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": "var(--component-empty-state-description-line-height-default)",
+      "id": "VariableID:22:29"
+    },
+    {
+      "token": "component.empty-state.description.text.neutral.default.rest",
+      "collection": "Component",
+      "name": "empty-state/description/text/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "codeSyntax": "var(--component-empty-state-description-text-neutral-default-rest)",
+      "id": "VariableID:22:30"
+    },
+    {
+      "token": "component.empty-state.footer.spacing.gap",
+      "collection": "Component",
+      "name": "empty-state/footer/spacing/gap",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-empty-state-footer-spacing-gap)",
+      "id": "VariableID:22:31"
+    },
+    {
+      "token": "component.empty-state.footer.spacing.margin-top",
+      "collection": "Component",
+      "name": "empty-state/footer/spacing/margin-top",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-empty-state-footer-spacing-margin-top)",
+      "id": "VariableID:22:32"
+    },
+    {
+      "token": "component.empty-state.icon-box.background.primary.default.rest",
+      "collection": "Component",
+      "name": "empty-state/icon-box/background/primary/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "codeSyntax": "var(--component-empty-state-icon-box-background-primary-default-rest)",
+      "id": "VariableID:22:33"
+    },
+    {
+      "token": "component.empty-state.icon-box.icon.primary.default.rest",
+      "collection": "Component",
+      "name": "empty-state/icon-box/icon/primary/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": "var(--component-empty-state-icon-box-icon-primary-default-rest)",
+      "id": "VariableID:22:34"
+    },
+    {
+      "token": "component.empty-state.icon-box.icon-size.container",
+      "collection": "Component",
+      "name": "empty-state/icon-box/icon-size/container",
+      "type": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": "var(--component-empty-state-icon-box-icon-size-container)",
+      "id": "VariableID:22:35"
+    },
+    {
+      "token": "component.empty-state.icon-box.icon-size.default",
+      "collection": "Component",
+      "name": "empty-state/icon-box/icon-size/default",
+      "type": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": "var(--component-empty-state-icon-box-icon-size-default)",
+      "id": "VariableID:22:36"
+    },
+    {
+      "token": "component.empty-state.icon-box.radius.default",
+      "collection": "Component",
+      "name": "empty-state/icon-box/radius/default",
+      "type": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": "var(--component-empty-state-icon-box-radius-default)",
+      "id": "VariableID:22:37"
+    },
+    {
+      "token": "component.conversation.background.neutral.subtle.rest",
+      "collection": "Component",
+      "name": "conversation/background/neutral/subtle/rest",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "codeSyntax": "var(--component-conversation-background-neutral-subtle-rest)",
+      "id": "VariableID:22:38"
+    },
+    {
+      "token": "component.conversation.spacing.padding",
+      "collection": "Component",
+      "name": "conversation/spacing/padding",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-conversation-spacing-padding)",
+      "id": "VariableID:22:39"
+    },
+    {
+      "token": "component.conversation.spacing.gap",
+      "collection": "Component",
+      "name": "conversation/spacing/gap",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-conversation-spacing-gap)",
+      "id": "VariableID:22:40"
+    },
+    {
+      "token": "component.conversation.focus.primary.default.rest",
+      "collection": "Component",
+      "name": "conversation/focus/primary/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": "var(--component-conversation-focus-primary-default-rest)",
+      "id": "VariableID:22:41"
+    },
+    {
+      "token": "component.conversation.focus.neutral.default.rest",
+      "collection": "Component",
+      "name": "conversation/focus/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": "var(--component-conversation-focus-neutral-default-rest)",
+      "id": "VariableID:22:42"
+    },
+    {
+      "token": "component.conversation.border-width.focus",
+      "collection": "Component",
+      "name": "conversation/border-width/focus",
+      "type": "FLOAT",
+      "scopes": [
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": "var(--component-conversation-border-width-focus)",
+      "id": "VariableID:22:43"
+    },
+    {
+      "token": "component.conversation.message.background.primary.default.rest",
+      "collection": "Component",
+      "name": "conversation/message/background/primary/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "codeSyntax": "var(--component-conversation-message-background-primary-default-rest)",
+      "id": "VariableID:22:44"
+    },
+    {
+      "token": "component.conversation.message.background.neutral.default.rest",
+      "collection": "Component",
+      "name": "conversation/message/background/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "codeSyntax": "var(--component-conversation-message-background-neutral-default-rest)",
+      "id": "VariableID:22:45"
+    },
+    {
+      "token": "component.conversation.message.text.primary.inverse.rest",
+      "collection": "Component",
+      "name": "conversation/message/text/primary/inverse/rest",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "codeSyntax": "var(--component-conversation-message-text-primary-inverse-rest)",
+      "id": "VariableID:22:46"
+    },
+    {
+      "token": "component.conversation.message.text.neutral.default.rest",
+      "collection": "Component",
+      "name": "conversation/message/text/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "codeSyntax": "var(--component-conversation-message-text-neutral-default-rest)",
+      "id": "VariableID:22:47"
+    },
+    {
+      "token": "component.conversation.message.text.neutral.subtle.rest",
+      "collection": "Component",
+      "name": "conversation/message/text/neutral/subtle/rest",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "codeSyntax": "var(--component-conversation-message-text-neutral-subtle-rest)",
+      "id": "VariableID:22:48"
+    },
+    {
+      "token": "component.conversation.message.border.neutral.default.rest",
+      "collection": "Component",
+      "name": "conversation/message/border/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": "var(--component-conversation-message-border-neutral-default-rest)",
+      "id": "VariableID:22:49"
+    },
+    {
+      "token": "component.conversation.message.border-width.default",
+      "collection": "Component",
+      "name": "conversation/message/border-width/default",
+      "type": "FLOAT",
+      "scopes": [
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": "var(--component-conversation-message-border-width-default)",
+      "id": "VariableID:22:50"
+    },
+    {
+      "token": "component.conversation.message.radius.default",
+      "collection": "Component",
+      "name": "conversation/message/radius/default",
+      "type": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": "var(--component-conversation-message-radius-default)",
+      "id": "VariableID:22:51"
+    },
+    {
+      "token": "component.conversation.message.radius.corner",
+      "collection": "Component",
+      "name": "conversation/message/radius/corner",
+      "type": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": "var(--component-conversation-message-radius-corner)",
+      "id": "VariableID:22:52"
+    },
+    {
+      "token": "component.conversation.message.spacing.padding-x",
+      "collection": "Component",
+      "name": "conversation/message/spacing/padding-x",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-conversation-message-spacing-padding-x)",
+      "id": "VariableID:22:53"
+    },
+    {
+      "token": "component.conversation.message.spacing.padding-y",
+      "collection": "Component",
+      "name": "conversation/message/spacing/padding-y",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-conversation-message-spacing-padding-y)",
+      "id": "VariableID:22:54"
+    },
+    {
+      "token": "component.conversation.content.font-size.default",
+      "collection": "Component",
+      "name": "conversation/content/font-size/default",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": "var(--component-conversation-content-font-size-default)",
+      "id": "VariableID:22:55"
+    },
+    {
+      "token": "component.conversation.content.font-weight.default",
+      "collection": "Component",
+      "name": "conversation/content/font-weight/default",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": "var(--component-conversation-content-font-weight-default)",
+      "id": "VariableID:22:56"
+    },
+    {
+      "token": "component.conversation.content.line-height.default",
+      "collection": "Component",
+      "name": "conversation/content/line-height/default",
+      "type": "FLOAT",
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": "var(--component-conversation-content-line-height-default)",
+      "id": "VariableID:22:57"
+    },
+    {
+      "token": "component.conversation.timestamp.font-size.default",
+      "collection": "Component",
+      "name": "conversation/timestamp/font-size/default",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": "var(--component-conversation-timestamp-font-size-default)",
+      "id": "VariableID:22:58"
+    },
+    {
+      "token": "component.conversation.timestamp.font-weight.default",
+      "collection": "Component",
+      "name": "conversation/timestamp/font-weight/default",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": "var(--component-conversation-timestamp-font-weight-default)",
+      "id": "VariableID:22:59"
+    },
+    {
+      "token": "component.conversation.timestamp.line-height.default",
+      "collection": "Component",
+      "name": "conversation/timestamp/line-height/default",
+      "type": "FLOAT",
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": "var(--component-conversation-timestamp-line-height-default)",
+      "id": "VariableID:22:60"
+    },
+    {
+      "token": "component.conversation.timestamp.spacing.margin-top",
+      "collection": "Component",
+      "name": "conversation/timestamp/spacing/margin-top",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-conversation-timestamp-spacing-margin-top)",
+      "id": "VariableID:22:61"
+    },
+    {
+      "token": "component.conversation.composer.background.neutral.default.rest",
+      "collection": "Component",
+      "name": "conversation/composer/background/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "codeSyntax": "var(--component-conversation-composer-background-neutral-default-rest)",
+      "id": "VariableID:22:62"
+    },
+    {
+      "token": "component.conversation.composer.border.neutral.default.rest",
+      "collection": "Component",
+      "name": "conversation/composer/border/neutral/default/rest",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": "var(--component-conversation-composer-border-neutral-default-rest)",
+      "id": "VariableID:22:63"
+    },
+    {
+      "token": "component.conversation.composer.border-width.default",
+      "collection": "Component",
+      "name": "conversation/composer/border-width/default",
+      "type": "FLOAT",
+      "scopes": [
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": "var(--component-conversation-composer-border-width-default)",
+      "id": "VariableID:22:64"
+    },
+    {
+      "token": "component.conversation.composer.spacing.padding",
+      "collection": "Component",
+      "name": "conversation/composer/spacing/padding",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-conversation-composer-spacing-padding)",
+      "id": "VariableID:22:65"
+    },
+    {
+      "token": "component.conversation.composer.spacing.gap",
+      "collection": "Component",
+      "name": "conversation/composer/spacing/gap",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": "var(--component-conversation-composer-spacing-gap)",
+      "id": "VariableID:22:66"
     }
   ],
   "textStyles": [

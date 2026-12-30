@@ -9,6 +9,9 @@
 //    Teclado) no falla y el complemento de accesibilidad (axe) no marca fallos.
 //    Cada componente y cada pantalla tienen que tener su historia Teclado: una pantalla
 //    sin historia en Storybook hace fallar el check.
+// 3. Tamaño (ADR-001, P3): en cada historia, cada botón, campo, enlace e interruptor mide
+//    al menos 44 × 44 px. Cuenta también su etiqueta, si al pulsarla se activa (como la
+//    de un Switch). El complemento de accesibilidad solo pide 24 px (WCAG 2.2 AA).
 //
 // Uso: node scripts/checks/accesibilidad.mjs
 //      node scripts/checks/accesibilidad.mjs --reutilizar-storybook   usa el storybook-static que ya hay.
@@ -81,6 +84,28 @@ function listen() {
   })
 }
 
+const MIN_TARGET = 44
+
+// Se ejecuta en la página: los botones, campos, enlaces e interruptores que se ven y
+// miden menos de MIN_TARGET px de ancho o de alto, contando su etiqueta.
+function smallTargets(min) {
+  const selector = 'button, a[href], input:not([type="hidden"]), textarea, select, [role="button"], [role="switch"], [role="link"]'
+  const storybook = '#storybook-docs, .sb-wrapper, .sb-errordisplay, .sb-nopreview, .sb-preparing-story, .sb-preparing-docs'
+  const big = (r) => r.width >= min && r.height >= min
+  const out = []
+  for (const el of document.querySelectorAll(selector)) {
+    if (el.closest(storybook)) continue
+    const candidates = [el, ...(el.labels ?? [])].filter((x) => x.checkVisibility?.({ visibilityProperty: true }) ?? true)
+    if (candidates.length === 0) continue
+    const rects = candidates.map((x) => x.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0)
+    if (rects.length === 0 || rects.some(big)) continue
+    const r = rects.reduce((a, b) => (b.width * b.height > a.width * a.height ? b : a))
+    const name = (el.getAttribute('aria-label') || el.labels?.[0]?.textContent || el.textContent || el.getAttribute('placeholder') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40)
+    out.push(`«${name}» (${el.tagName.toLowerCase()}) mide ${Math.round(r.width)} × ${Math.round(r.height)} px`)
+  }
+  return out
+}
+
 async function runStory(page, base, story, mode) {
   await page.goto(`${base}/iframe.html?id=${story.id}&viewMode=story&globals=mode:${mode}`)
   try {
@@ -94,9 +119,13 @@ async function runStory(page, base, story, mode) {
   for (const e of events.filter((e) => e.name !== 'storyFinished')) problems.push(`La prueba falla: ${e.message}`)
   for (const v of finished?.a11y ?? []) problems.push(`Accesibilidad: ${v.id} (${v.help}) en ${v.targets.join(', ')}`)
   if (finished && finished.status !== 'success' && problems.length === 0) problems.push(`La historia ha terminado con el estado «${finished.status}».`)
-  // Para docs y métricas: qué reglas de axe fallan y si falla la prueba (play) de la historia.
-  const violations = (finished?.a11y ?? []).map((v) => v.id)
-  const playFailed = events.some((e) => e.name !== 'storyFinished') || (finished && finished.status !== 'success' && violations.length === 0)
+  // El tamaño no cambia con el modo: se mide solo en el claro.
+  const small = finished && mode === 'light' ? await page.evaluate(smallTargets, MIN_TARGET) : []
+  for (const t of small) problems.push(`Tamaño: ${t}, y tiene que medir al menos ${MIN_TARGET} × ${MIN_TARGET} px (ADR-001, P3).`)
+  // Para docs y métricas: qué reglas de axe fallan (un tamaño pequeño cuenta como target-size)
+  // y si falla la prueba (play) de la historia.
+  const violations = [...(finished?.a11y ?? []).map((v) => v.id), ...(small.length ? ['target-size'] : [])]
+  const playFailed = events.some((e) => e.name !== 'storyFinished') || (finished && finished.status !== 'success' && (finished?.a11y ?? []).length === 0)
   return { ok: problems.length === 0 && finished?.status === 'success', problems, violations, playFailed: Boolean(playFailed) }
 }
 

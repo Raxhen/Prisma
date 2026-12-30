@@ -1,5 +1,5 @@
 {
-  "$description": "Clases de Tailwind que no salen de un token y que se pueden usar igualmente, porque no ponen ningún valor visual: solo colocan las cosas (flex, ancho, posición) o cambian un comportamiento (cursor, transición, que no se pueda seleccionar). Las usan los componentes de src/components/ y, en las pantallas, el className de un componente de Prisma. Lo lee scripts/checks/raw-values.mjs, y docs/componentes.md (generado) enseña la lista. Una clase nueva se añade aquí en la misma PR que la usa, con su motivo, y la revisa una persona.",
+  "$description": "Clases de Tailwind que no salen de un token y que se pueden usar igualmente, porque no ponen ningún valor visual: solo colocan las cosas (flex, ancho, posición) o cambian un comportamiento (cursor, transición, que no se pueda seleccionar). Las usan los componentes de src/components/ y cualquier elemento de las pantallas de src/screens/. Lo lee scripts/checks/raw-values.mjs, y docs/componentes.md (generado) enseña la lista. Una clase nueva se añade aquí en la misma PR que la usa, con su motivo, y la revisa una persona.",
   "patterns": [
     {
       "pattern": "^(flex|inline-flex|grid|inline-grid|block|inline-block|inline|hidden|contents)$",
@@ -24,6 +24,18 @@
     {
       "pattern": "^(w|min-w|max-w)-(3xs|2xs|xs|sm|md|lg|xl|2xl|3xl|4xl|5xl|6xl|7xl|prose)$",
       "why": "Anchos de la escala de contenedores de Tailwind, como el ancho del diálogo (w-lg) o el máximo del aviso (max-w-sm). Prisma no tiene tokens de ancho."
+    },
+    {
+      "pattern": "^(w|h|min-w|max-w|basis)-\\d+/\\d+$",
+      "why": "Una fracción del contenedor, como max-w-4/5 para que una burbuja no ocupe todo el ancho. No es un valor fijo."
+    },
+    {
+      "pattern": "^(m|mx|my|ms|me|mt|mb|ml|mr)-auto$",
+      "why": "Un margen automático, para centrar un elemento o empujarlo a un lado."
+    },
+    {
+      "pattern": "^border-(x|y|t|b|l|r|s|e)-0$",
+      "why": "Quita el borde de un lado, para que una línea de separación solo se vea en uno, como la de debajo de PageHeader. El grosor y el color salen de los tokens."
     },
     {
       "pattern": "^(relative|absolute|fixed|sticky|static)$",
@@ -122,6 +134,10 @@
     {
       "class": "min-w-0",
       "why": "Deja que un elemento flex se encoja y su texto se parta."
+    },
+    {
+      "class": "whitespace-pre-wrap",
+      "why": "Respeta los saltos de línea de un texto que escribe la persona, como un mensaje."
     }
   ]
 }

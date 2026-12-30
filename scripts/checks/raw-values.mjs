@@ -6,9 +6,14 @@
 // - En src/components/, además: cada clase sale de un token de componente
 //   (src/styles/theme.css, que genera npm run tokens) o es de colocación
 //   (scripts/checks/colocacion.json). Ni tokens semánticos ni valores entre corchetes.
-// - En src/screens/: los componentes de Prisma no llevan estilos pisados, como
-//   <Button className="bg-red-500"> o style={…}. Su className solo coloca: clases de
-//   colocación o de espaciado de los tokens.
+// - En src/screens/ (ADR-001, P1 y P2): las pantallas solo colocan. Cada elemento, sea un
+//   componente de Prisma o un <div>, solo lleva clases de colocación o de espaciado de los
+//   tokens o de la escala de Tailwind que el ADR-001 permite en ellas (P1 y P2: p-*, m-*,
+//   gap-*, w-*, h-*…), y ninguno lleva style={…}. Un componente de Prisma con otras clases tiene el
+//   estilo pisado, como <Button className="bg-red-500">; un elemento de HTML con color,
+//   borde, radio, sombra o texto es una pieza hecha en la pantalla, que tiene que ser un
+//   componente.
+// - En todos (ADR-001, P4): ninguna clase dark:. El modo oscuro lo ponen los tokens.
 //
 // Uso: node scripts/checks/raw-values.mjs
 
@@ -18,6 +23,14 @@ import {
 } from './lib.mjs'
 
 const PX_IN_BRACKETS = /\[[^\]]*\d(?:\.\d+)?px[^\]]*\]/
+const DARK = /(^|:)dark:/
+// ADR-001, P1 y P2: en las pantallas, los espacios y los tamaños pueden usar la escala de
+// Tailwind, que sale de un único token (--spacing). En los componentes, no: usan sus tokens.
+const SCREEN_SCALE = /^-?(p|px|py|pt|pb|pl|pr|ps|pe|m|mx|my|mt|mb|ml|mr|ms|me|gap|gap-x|gap-y|space-x|space-y|w|h|size|min-w|min-h|max-h|basis|inset|inset-x|inset-y|top|bottom|left|right|start|end)-(\d+(\.5)?|px)$/
+
+function darkClass(file, cls, line, name) {
+  return DARK.test(cls) ? fallo(file, line, `«${cls}» elige el estilo según el modo. El modo oscuro lo ponen los tokens (ADR-001, P4).`, name) : null
+}
 
 export async function run() {
   const errors = []
@@ -31,7 +44,9 @@ export async function run() {
     for (const h of hexStrings(file)) errors.push(fallo(file, h.line, `Color hex escrito a mano: ${h.text}. Usa un token.`, name))
     for (const { cls, line } of classesOf(file)) {
       const u = utilityOf(cls)
-      if (PX_IN_BRACKETS.test(cls)) errors.push(fallo(file, line, `«${cls}» tiene un valor en px entre corchetes. Usa un token.`, name))
+      const dark = darkClass(file, cls, line, name)
+      if (dark) errors.push(dark)
+      else if (PX_IN_BRACKETS.test(cls)) errors.push(fallo(file, line, `«${cls}» tiene un valor en px entre corchetes. Usa un token.`, name))
       else if (isPaletteColor(u)) errors.push(fallo(file, line, `«${cls}» es un color de la paleta de Tailwind. Usa un token.`, name))
       else if (isComponent) {
         // 2. Solo en src/components/: cada clase sale de un token de componente o es de colocación.
@@ -44,19 +59,27 @@ export async function run() {
     }
   }
 
-  // 3. src/screens/: componentes de Prisma con estilos pisados.
+  // 3. src/screens/: cada elemento solo coloca.
   const spacing = (u) => tokens.get(u)?.kind === 'spacing'
   for (const { file } of screenFiles()) {
     const ds = importedComponents(file)
+    for (const h of hexStrings(file)) errors.push(fallo(file, h.line, `Color hex escrito a mano: ${h.text}. Una pantalla solo coloca componentes.`))
     for (const el of jsxElements(file)) {
-      if (!ds.has(el.name) || !el.attrs.has('style')) continue
-      errors.push(fallo(file, el.attrs.get('style').line, `<${el.name} style={…}> pisa el estilo del componente. Si falta una variante, se pide a Prisma.`))
+      if (!el.attrs.has('style')) continue
+      const line = el.attrs.get('style').line
+      if (ds.has(el.name)) errors.push(fallo(file, line, `<${el.name} style={…}> pisa el estilo del componente. Si falta una variante, se pide a Prisma.`))
+      else errors.push(fallo(file, line, `<${el.name} style={…}>: una pantalla no da estilos. Si hace falta una pieza, se crea como componente.`))
     }
     for (const { cls, line, element } of classesOf(file)) {
-      if (!ds.has(element)) continue
+      const dark = darkClass(file, cls, line)
+      if (dark) {
+        errors.push(dark)
+        continue
+      }
       const u = utilityOf(cls)
-      if (colocacion.has(u) || spacing(u)) continue
-      errors.push(fallo(file, line, `<${element} className="… ${cls} …"> pisa el estilo del componente: solo se puede colocar (clases de colocación o de espaciado). Si falta una variante, se pide a Prisma.`))
+      if (colocacion.has(u) || spacing(u) || SCREEN_SCALE.test(u)) continue
+      if (ds.has(element)) errors.push(fallo(file, line, `<${element} className="… ${cls} …"> pisa el estilo del componente: solo se puede colocar (clases de colocación o de espaciado). Si falta una variante, se pide a Prisma.`))
+      else errors.push(fallo(file, line, `<${element} className="… ${cls} …">: una pantalla solo coloca (clases de colocación o de espaciado). Lo que tiene color, borde, radio, sombra o texto propio es un componente: si falta, se crea primero (ADR-001, P2).`))
     }
   }
 

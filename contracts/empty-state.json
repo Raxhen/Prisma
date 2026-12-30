@@ -1,0 +1,181 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "EmptyState",
+  "file": "src/components/EmptyState.tsx",
+  "import": "import { EmptyState } from '@/components'",
+  "purpose": "Lo que se enseña en lugar de una lista o de un contenido que todavía no tiene nada: un icono, un título que dice qué pasa, una frase que dice qué se puede hacer y, si hace falta, los botones para empezar.",
+  "neverUseFor": [
+    "Para un error o un aviso: Prisma todavía no tiene un componente de aviso, y Toast es para avisos que se van solos.",
+    "Mientras algo se está cargando: el contenido todavía no está vacío.",
+    "Como portada o bienvenida de una pantalla que sí tiene contenido."
+  ],
+  "props": [
+    {
+      "name": "heading",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Título que dice qué pasa, como «Todavía no hay mensajes». Obligatorio.",
+      "inherited": false
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": 2,
+      "required": false,
+      "description": "Nivel del título (h2, h3…), para que los encabezados de la pantalla vayan en orden. No cambia el tamaño de la letra.",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Frase debajo del título que dice qué se puede hacer.",
+      "inherited": false
+    },
+    {
+      "name": "iconStart",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Icono encima del título, en una caja de color. Es decorativo: queda oculto al lector de pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Hueco debajo del texto para los botones con los que se empieza, uno debajo de otro.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "''",
+      "required": false,
+      "description": "Clases extra, solo de colocación.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "div",
+      "optional": false,
+      "description": "El bloque, centrado, con su relleno."
+    },
+    {
+      "part": "icon-box",
+      "element": "span",
+      "optional": true,
+      "description": "Caja de color con el icono, oculta al lector (aria-hidden)."
+    },
+    {
+      "part": "heading",
+      "element": "h2",
+      "optional": false,
+      "description": "Título (heading). Es un h2 si no se pone headingLevel."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "Frase debajo del título."
+    },
+    {
+      "part": "footer",
+      "element": "div",
+      "optional": true,
+      "description": "Los botones para empezar, uno debajo de otro."
+    }
+  ],
+  "tokens": [
+    "component.empty-state.description.font-size.default",
+    "component.empty-state.description.font-weight.default",
+    "component.empty-state.description.line-height.default",
+    "component.empty-state.description.text.neutral.default.rest",
+    "component.empty-state.footer.spacing.gap",
+    "component.empty-state.footer.spacing.margin-top",
+    "component.empty-state.heading.font-size.default",
+    "component.empty-state.heading.font-weight.default",
+    "component.empty-state.heading.line-height.default",
+    "component.empty-state.heading.spacing.margin-top",
+    "component.empty-state.heading.text.neutral.default.rest",
+    "component.empty-state.icon-box.background.primary.default.rest",
+    "component.empty-state.icon-box.icon-size.container",
+    "component.empty-state.icon-box.icon-size.default",
+    "component.empty-state.icon-box.icon.primary.default.rest",
+    "component.empty-state.icon-box.radius.default",
+    "component.empty-state.spacing.gap",
+    "component.empty-state.spacing.padding"
+  ],
+  "a11y": {
+    "role": "none",
+    "keyboard": [],
+    "notes": [
+      "No es interactivo: Tab no se para en él, y va directo a los botones del footer.",
+      "Lector de pantalla (regla 4): heading es un encabezado. Elige headingLevel para que vayan en orden: 2 si va justo debajo del h1 de la PageHeader.",
+      "Lector de pantalla (regla 4): el icono es decorativo y queda oculto (aria-hidden).",
+      "Contraste (regla 1): título con el texto fuerte y descripción con el texto suave, sobre el fondo en el que se ponga."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "figmaExceptions": [
+    {
+      "prop": "headingLevel",
+      "figma": [],
+      "reason": "Cambia el nivel del encabezado para el lector de pantalla, no cómo se ve, igual que en CardHeader."
+    }
+  ],
+  "guidelines": {
+    "do": [
+      "Dile a la persona qué pasa y qué puede hacer: el título dice qué falta y la descripción, cómo empezar.",
+      "Pon en el footer uno o varios Button secondary con lo que se puede hacer para empezar, como las sugerencias del asistente."
+    ],
+    "dont": [
+      "No lo metas en una Card para darle fondo: el estado vacío ya es una pieza, y la Card no sirve para crear otras piezas.",
+      "No uses un tono alarmante: un contenido vacío no es un error.",
+      "No pongas más de un botón primary en el footer."
+    ],
+    "combinesWith": [
+      {
+        "component": "Button",
+        "how": "Los botones para empezar van en footer."
+      },
+      {
+        "component": "Conversation",
+        "how": "Dentro de Conversation mientras no hay mensajes."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El heading dice qué pasa o hace una pregunta cercana, sin culpar: «¿En qué te ayudo hoy?», «Todavía no tienes citas».",
+      "La description dice qué se puede hacer, en una frase."
+    ],
+    "examples": [
+      {
+        "correct": "Todavía no tienes citas · Cuando pidas una, la verás aquí.",
+        "incorrect": "Sin datos",
+        "why": "«Sin datos» no dice qué falta ni qué hacer."
+      }
+    ]
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "La colocación, con className.",
+      "Los botones del footer."
+    ],
+    "mustEscalateToDS": [
+      "Otro tamaño de icono o de título, otro color o una ilustración en vez del icono."
+    ]
+  }
+}

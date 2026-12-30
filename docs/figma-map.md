@@ -80,6 +80,28 @@ Contrato: `contracts/card.json`.
 
 **Capas:** `container`, `header`, `headerIcon`, `heading`, `description`, `action`, `content`, `footer`.
 
+## Conversation
+
+Contrato: `contracts/conversation.json`.
+
+| Prop | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |
+|---|---|---|---|---|---|---|
+| `aria-label` | — | — | — | — | `excluded` | Es un atributo de accesibilidad: lo lee el lector de pantalla y no se ve. |
+| `children` | `children` | `BOOLEAN` | — | — | `slot` | Es el contenido de la capa `content`: un hueco donde va otra cosa, que se pone a mano. |
+| `author` (ConversationMessage) | `author` | `VARIANT` | `user`, `assistant` | `user` | `fixed-values` | Tiene unos valores fijos, los mismos que en el código. |
+| `timestamp` (ConversationMessage) | `timestamp.`<br>`timestamp` | `BOOLEAN`<br>`TEXT` | —<br>— | —<br>— | `text-optional` | Es un texto opcional: la booleana con punto lo enseña u oculta. |
+| `isLoading` (ConversationMessage) | `isLoading` | `VARIANT` | `false`, `true` | `false` | `boolean-look` | Es true/false y cambia cómo se ve el componente entero, sin enseñar u ocultar una sola capa. |
+| `label` (ConversationComposer) | `label` | `TEXT` | — | — | `text` | Es un texto obligatorio: siempre se ve. |
+| `placeholder` (ConversationComposer) | — | — | — | — | `excluded` | Es un atributo de HTML que el componente pasa a su elemento. |
+| `value` (ConversationComposer) | — | — | — | — | `excluded` | Es un atributo de HTML que el componente pasa a su elemento. |
+| `onChange` (ConversationComposer) | — | — | — | — | `excluded` | Es un evento: dice qué pasa, no cómo se ve. |
+| `onSubmit` (ConversationComposer) | — | — | — | — | `excluded` | Es un evento: dice qué pasa, no cómo se ve. |
+| `disabled` (ConversationComposer) | `disabled` | `VARIANT` | `false`, `true` | `false` | `boolean-look` | Es true/false y cambia cómo se ve el componente entero, sin enseñar u ocultar una sola capa. |
+| `className` | — | — | — | — | `excluded` | Solo coloca el componente en la pantalla. |
+| — (solo Figma) | `state` | `VARIANT` | `default`, `focus` | `default` | `state` | Dibuja los estados que pone el navegador (`focus-visible`). Solo lleva default y los que tiene el componente. |
+
+**Capas:** `container`, `list`, `message`, `bubble`, `authorLabel`, `content`, `timestamp`, `composer`, `field`, `submit`.
+
 ## Dialog
 
 Contrato: `contracts/dialog.json`.
@@ -95,6 +117,21 @@ Contrato: `contracts/dialog.json`.
 | `className` | — | — | — | — | `excluded` | Solo coloca el componente en la pantalla. |
 
 **Capas:** `backdrop`, `container`, `header`, `heading`, `description`, `close`, `content`, `footer`.
+
+## EmptyState
+
+Contrato: `contracts/empty-state.json`.
+
+| Prop | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |
+|---|---|---|---|---|---|---|
+| `heading` | `heading` | `TEXT` | — | — | `text` | Es un texto obligatorio: siempre se ve. |
+| `headingLevel` | — | — | — | — | `exception` | Cambia el nivel del encabezado para el lector de pantalla, no cómo se ve, igual que en CardHeader. |
+| `description` | `description.`<br>`description` | `BOOLEAN`<br>`TEXT` | —<br>— | —<br>— | `text-optional` | Es un texto opcional: la booleana con punto lo enseña u oculta. |
+| `iconStart` | `iconStart`<br>`iconStart.` | `INSTANCE_SWAP`<br>`BOOLEAN` | —<br>— | —<br>— | `icon` | Es un icono opcional: se elige entre los componentes de la página Icons, y la booleana con punto lo enseña u oculta. |
+| `footer` | `footer` | `BOOLEAN` | — | — | `slot` | Es un hueco donde va otra cosa, que se pone a mano. |
+| `className` | — | — | — | — | `excluded` | Solo coloca el componente en la pantalla. |
+
+**Capas:** `container`, `iconBox`, `heading`, `description`, `footer`.
 
 ## Input
 
@@ -120,6 +157,20 @@ Contrato: `contracts/input.json`.
 | — (solo Figma) | `state` | `VARIANT` | `default`, `focus` | `default` | `state` | Dibuja los estados que pone el navegador (`focus-within`). Solo lleva default y los que tiene el componente. |
 
 **Capas:** `root`, `label`, `required`, `box`, `iconStart`, `field`, `error`, `hint`.
+
+## PageHeader
+
+Contrato: `contracts/page-header.json`.
+
+| Prop | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |
+|---|---|---|---|---|---|---|
+| `heading` | `heading` | `TEXT` | — | — | `text` | Es un texto obligatorio: siempre se ve. |
+| `description` | `description.`<br>`description` | `BOOLEAN`<br>`TEXT` | —<br>— | —<br>— | `text-optional` | Es un texto opcional: la booleana con punto lo enseña u oculta. |
+| `iconStart` | `iconStart`<br>`iconStart.` | `INSTANCE_SWAP`<br>`BOOLEAN` | —<br>— | —<br>— | `icon` | Es un icono opcional: se elige entre los componentes de la página Icons, y la booleana con punto lo enseña u oculta. |
+| `action` | `action` | `BOOLEAN` | — | — | `slot` | Es un hueco donde va otra cosa, que se pone a mano. |
+| `className` | — | — | — | — | `excluded` | Solo coloca el componente en la pantalla. |
+
+**Capas:** `container`, `iconBox`, `heading`, `description`, `action`.
 
 ## Switch
 

@@ -1,0 +1,303 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Conversation",
+  "file": "src/components/Conversation.tsx",
+  "import": "import { Conversation, ConversationMessage, ConversationComposer } from '@/components'",
+  "purpose": "Una conversación por mensajes, como la del asistente: el historial con los mensajes en burbujas (Conversation y ConversationMessage), el aviso de que la otra parte está escribiendo, y la barra para escribir y enviar un mensaje (ConversationComposer).",
+  "neverUseFor": [
+    "Para avisos del sistema, como «Cita guardada»: usa Toast.",
+    "Para un formulario: usa Input o Textarea y Button en la pantalla.",
+    "Para enseñar la información médica de una persona, como un resultado de análisis: va en su propia pantalla o en una Card, no en una burbuja que se pierde al bajar."
+  ],
+  "props": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Conversation: nombre del historial para el lector de pantalla, como «Historial de mensajes». Obligatorio.",
+      "inherited": true
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Conversation: los ConversationMessage, en orden, o un EmptyState mientras no hay mensajes. ConversationMessage: el texto del mensaje.",
+      "inherited": false
+    },
+    {
+      "name": "author",
+      "type": "'user' | 'assistant'",
+      "default": null,
+      "required": true,
+      "description": "ConversationMessage: quién escribe el mensaje. «user» es la persona que usa la app (a la derecha, con el color de la marca) y «assistant», el asistente (a la izquierda, con borde). Obligatorio.",
+      "inherited": false
+    },
+    {
+      "name": "timestamp",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "ConversationMessage: la hora del mensaje, ya escrita, como «10:42».",
+      "inherited": false
+    },
+    {
+      "name": "isLoading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "ConversationMessage: el mensaje todavía se está escribiendo. Enseña children con el texto suave y sin hora, como «El asistente está escribiendo…». Solo con author=\"assistant\": en la burbuja de la persona, el texto suave no se leería sobre el color de la marca, y TypeScript da error.",
+      "inherited": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "ConversationComposer: etiqueta visible del campo para escribir, como «Mensaje». Obligatoria: siempre se ve.",
+      "inherited": false
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "'Escribe aquí…'",
+      "required": false,
+      "description": "ConversationComposer: texto de ejemplo del campo vacío.",
+      "inherited": true
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "ConversationComposer: lo que hay escrito en el campo. Obligatorio.",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "(event: ChangeEvent<HTMLInputElement>) => void",
+      "default": null,
+      "required": true,
+      "description": "ConversationComposer: lo que pasa al escribir. El texto nuevo está en event.target.value. Obligatorio.",
+      "inherited": false
+    },
+    {
+      "name": "onSubmit",
+      "type": "(text: string) => void",
+      "default": null,
+      "required": true,
+      "description": "ConversationComposer: lo que pasa al enviar, con Enter o con el botón Enviar, con el texto sin espacios al principio ni al final. Solo se llama si hay algo escrito. Obligatorio.",
+      "inherited": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "ConversationComposer: no deja enviar, por ejemplo mientras el asistente responde. El campo se puede seguir rellenando.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "''",
+      "required": false,
+      "description": "Clases extra, solo de colocación.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "focus-visible",
+        "description": "Conversation: al llegar con el teclado, el historial enseña el anillo doble."
+      }
+    ],
+    "authored": [
+      {
+        "name": "loading",
+        "prop": "isLoading",
+        "description": "ConversationMessage: el mensaje del asistente se está escribiendo."
+      },
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "ConversationComposer: el botón Enviar está desactivado."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "div",
+      "optional": false,
+      "description": "Conversation: el historial (role=\"log\"), con fondo suave, que se desplaza y se alcanza con Tab para leerlo."
+    },
+    {
+      "part": "list",
+      "element": "ol",
+      "optional": true,
+      "description": "Conversation: la lista de mensajes, uno debajo de otro. Sin mensajes no hay lista: lo de dentro, como un EmptyState, va centrado."
+    },
+    {
+      "part": "message",
+      "element": "li",
+      "optional": false,
+      "description": "ConversationMessage: la fila de un mensaje, alineada a la derecha (user) o a la izquierda (assistant)."
+    },
+    {
+      "part": "bubble",
+      "element": "div",
+      "optional": false,
+      "description": "ConversationMessage: la burbuja, con su color, su borde y la esquina de abajo más recta del lado de quien escribe."
+    },
+    {
+      "part": "author-label",
+      "element": "span",
+      "optional": false,
+      "description": "ConversationMessage: «Tú dijiste:» o «El asistente dijo:», solo para el lector de pantalla (sr-only)."
+    },
+    {
+      "part": "content",
+      "element": "p",
+      "optional": false,
+      "description": "ConversationMessage: el texto del mensaje, que respeta los saltos de línea."
+    },
+    {
+      "part": "timestamp",
+      "element": "p",
+      "optional": true,
+      "description": "ConversationMessage: la hora."
+    },
+    {
+      "part": "composer",
+      "element": "form",
+      "optional": false,
+      "description": "ConversationComposer: la barra de abajo, con una línea encima, que lleva el campo y el botón."
+    },
+    {
+      "part": "field",
+      "element": "Input",
+      "optional": false,
+      "description": "ConversationComposer: el campo para escribir, con su etiqueta visible."
+    },
+    {
+      "part": "submit",
+      "element": "Button",
+      "optional": false,
+      "description": "ConversationComposer: el botón Enviar (primary, type=\"submit\")."
+    }
+  ],
+  "tokens": [
+    "component.conversation.background.neutral.subtle.rest",
+    "component.conversation.border-width.focus",
+    "component.conversation.composer.background.neutral.default.rest",
+    "component.conversation.composer.border-width.default",
+    "component.conversation.composer.border.neutral.default.rest",
+    "component.conversation.composer.spacing.gap",
+    "component.conversation.composer.spacing.padding",
+    "component.conversation.content.font-size.default",
+    "component.conversation.content.font-weight.default",
+    "component.conversation.content.line-height.default",
+    "component.conversation.focus.neutral.default.rest",
+    "component.conversation.focus.primary.default.rest",
+    "component.conversation.message.background.neutral.default.rest",
+    "component.conversation.message.background.primary.default.rest",
+    "component.conversation.message.border-width.default",
+    "component.conversation.message.border.neutral.default.rest",
+    "component.conversation.message.radius.corner",
+    "component.conversation.message.radius.default",
+    "component.conversation.message.spacing.padding-x",
+    "component.conversation.message.spacing.padding-y",
+    "component.conversation.message.text.neutral.default.rest",
+    "component.conversation.message.text.neutral.subtle.rest",
+    "component.conversation.message.text.primary.inverse.rest",
+    "component.conversation.spacing.gap",
+    "component.conversation.spacing.padding",
+    "component.conversation.timestamp.font-size.default",
+    "component.conversation.timestamp.font-weight.default",
+    "component.conversation.timestamp.line-height.default",
+    "component.conversation.timestamp.spacing.margin-top"
+  ],
+  "a11y": {
+    "role": "log",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Llega al historial, para leerlo y desplazarlo con las flechas; después, al campo del mensaje y al botón Enviar si hay algo escrito."
+      },
+      {
+        "keys": "Enter",
+        "action": "En el campo del mensaje, envía el mensaje."
+      }
+    ],
+    "notes": [
+      "Lector de pantalla: el historial tiene role=\"log\" y aria-live=\"polite\", así que cada mensaje nuevo se lee en voz alta sin interrumpir. Necesita su aria-label.",
+      "Lector de pantalla: cada mensaje empieza por «Tú dijiste:» o «El asistente dijo:», oculto a la vista, porque el lado y el color no se oyen.",
+      "Lector de pantalla: mientras isLoading es true, la burbuja lleva aria-busy y su texto se lee una vez.",
+      "Teclado y foco (regla 2): el historial se alcanza con Tab (tabIndex=0) y enseña el anillo doble (focus-ring-*), para desplazarlo sin ratón.",
+      "Nombre accesible (regla 3): el campo usa la etiqueta visible label, y el botón dice «Enviar».",
+      "Contraste (regla 1): el texto de las burbujas de user va sobre el color de la marca, como Button primary; el de assistant, sobre el fondo de la pantalla.",
+      "Tamaño: el campo y el botón miden al menos 44 px, porque son un Input y un Button."
+    ]
+  },
+  "usage": {
+    "scope": "specific",
+    "where": [
+      "La conversación con el asistente de FullHealth.",
+      "Más adelante, los mensajes con un profesional sanitario."
+    ]
+  },
+  "guidelines": {
+    "do": [
+      "Pon un ConversationMessage por mensaje, en orden, con su author.",
+      "Mientras el asistente responde, añade un ConversationMessage author=\"assistant\" con isLoading, y pon disabled en ConversationComposer.",
+      "Mientras no hay mensajes, pon un EmptyState dentro de Conversation, con sugerencias en su footer."
+    ],
+    "dont": [
+      "No elijas author por cómo se ve: dice quién escribe.",
+      "No copies la burbuja en la pantalla para un mensaje de otro tipo: si falta, se pide a Prisma.",
+      "No uses una burbuja para información médica que haya que encontrar después."
+    ],
+    "combinesWith": [
+      {
+        "component": "EmptyState",
+        "how": "Dentro de Conversation, mientras no hay mensajes."
+      },
+      {
+        "component": "PageHeader",
+        "how": "Encima de la conversación, con el nombre del asistente."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El aviso de isLoading dice quién escribe, con puntos suspensivos: «El asistente está escribiendo…».",
+      "El asistente habla de tú, con frases cortas, y no da diagnósticos.",
+      "La hora va escrita como la dice la persona, «10:42», sin segundos."
+    ],
+    "examples": [
+      {
+        "correct": "El asistente está escribiendo…",
+        "incorrect": "Cargando…",
+        "why": "Dice quién está escribiendo y qué va a pasar."
+      }
+    ]
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "La colocación, con className.",
+      "El texto de la etiqueta y del ejemplo del campo."
+    ],
+    "mustEscalateToDS": [
+      "Otro autor, como un profesional sanitario.",
+      "Adjuntos, reacciones o mensajes que no son texto.",
+      "Otros colores o formas de burbuja."
+    ]
+  },
+  "composedOf": [
+    "Input",
+    "Button"
+  ]
+}
