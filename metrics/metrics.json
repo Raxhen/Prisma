@@ -456,7 +456,7 @@
     },
     {
       "date": "2026-12-30",
-      "commit": "259b5d5fe6f66110ccac1485bc10b3619aeee156",
+      "commit": "23104ac313ad379163017b4f4ce7e43266926ca0",
       "checks": {
         "raw-values": {
           "ok": true,
@@ -481,13 +481,13 @@
       },
       "states": {
         "draft": 6,
-        "beta": 1,
-        "stable": 4,
+        "beta": 2,
+        "stable": 3,
         "deprecated": 0
       },
       "components": {
         "Badge": {
-          "state": "stable",
+          "state": "beta",
           "criteria": {
             "contrato": {
               "ok": true,
@@ -512,8 +512,10 @@
             }
           },
           "figma": {
-            "ok": true,
-            "missing": [],
+            "ok": false,
+            "missing": [
+              "Figma tiene la versión del commit 3610853, pero su código, su contrato o su historia cambiaron después, en 23104ac. Pasa la skill components-to-figma."
+            ],
             "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=22-90"
           }
         },
@@ -549,8 +551,10 @@
             }
           },
           "figma": {
-            "ok": true,
-            "missing": [],
+            "ok": false,
+            "missing": [
+              "Figma tiene la versión del commit 3610853, pero su código, su contrato o su historia cambiaron después, en 23104ac. Pasa la skill components-to-figma."
+            ],
             "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=4-2"
           }
         },
@@ -587,8 +591,10 @@
             }
           },
           "figma": {
-            "ok": true,
-            "missing": [],
+            "ok": false,
+            "missing": [
+              "Figma tiene la versión del commit 3b096b7, pero su código, su contrato o su historia cambiaron después, en 23104ac. Pasa la skill components-to-figma."
+            ],
             "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=26-2563"
           }
         },
@@ -620,7 +626,7 @@
           "figma": {
             "ok": false,
             "missing": [
-              "Figma tiene la versión del commit 83ffb8b, pero su código, su contrato o su historia cambiaron después, en 5ee30ba. Pasa la skill components-to-figma."
+              "Figma tiene la versión del commit 83ffb8b, pero su código, su contrato o su historia cambiaron después, en 23104ac. Pasa la skill components-to-figma."
             ],
             "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6912"
           }
@@ -724,8 +730,10 @@
             }
           },
           "figma": {
-            "ok": true,
-            "missing": [],
+            "ok": false,
+            "missing": [
+              "Figma tiene la versión del commit 3610853, pero su código, su contrato o su historia cambiaron después, en 23104ac. Pasa la skill components-to-figma."
+            ],
             "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=23-256"
           }
         },
@@ -865,9 +873,9 @@
         }
       },
       "scores": {
-        "componentes": 89,
+        "componentes": 83,
         "accesibilidad": 100,
-        "figma": 92,
+        "figma": 58,
         "evals": 25,
         "ia": 63
       },
@@ -1113,19 +1121,34 @@
         },
         "components": {
           "Badge": {
-            "state": "alineado",
+            "state": "desfasado",
             "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=22-90",
-            "differences": []
+            "differences": [
+              {
+                "property": null,
+                "message": "Figma tiene la versión del commit 3610853, pero su código, su contrato o su historia cambiaron después, en 23104ac. Pasa la skill components-to-figma."
+              }
+            ]
           },
           "Button": {
-            "state": "alineado",
+            "state": "desfasado",
             "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=4-2",
-            "differences": []
+            "differences": [
+              {
+                "property": null,
+                "message": "Figma tiene la versión del commit 3610853, pero su código, su contrato o su historia cambiaron después, en 23104ac. Pasa la skill components-to-figma."
+              }
+            ]
           },
           "Card": {
-            "state": "alineado",
+            "state": "desfasado",
             "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=26-2563",
-            "differences": []
+            "differences": [
+              {
+                "property": null,
+                "message": "Figma tiene la versión del commit 3b096b7, pero su código, su contrato o su historia cambiaron después, en 23104ac. Pasa la skill components-to-figma."
+              }
+            ]
           },
           "Conversation": {
             "state": "desfasado",
@@ -1133,7 +1156,7 @@
             "differences": [
               {
                 "property": null,
-                "message": "Figma tiene la versión del commit 83ffb8b, pero su código, su contrato o su historia cambiaron después, en 5ee30ba. Pasa la skill components-to-figma."
+                "message": "Figma tiene la versión del commit 83ffb8b, pero su código, su contrato o su historia cambiaron después, en 23104ac. Pasa la skill components-to-figma."
               }
             ]
           },
@@ -1148,9 +1171,14 @@
             "differences": []
           },
           "Input": {
-            "state": "alineado",
+            "state": "desfasado",
             "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=23-256",
-            "differences": []
+            "differences": [
+              {
+                "property": null,
+                "message": "Figma tiene la versión del commit 3610853, pero su código, su contrato o su historia cambiaron después, en 23104ac. Pasa la skill components-to-figma."
+              }
+            ]
           },
           "PageHeader": {
             "state": "alineado",
