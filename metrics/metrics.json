@@ -456,7 +456,7 @@
     },
     {
       "date": "2026-12-30",
-      "commit": "3a629475ff3d4eac05f7fc2860c54c96f1a4598c",
+      "commit": "49ba50a40ba5cef4b99b35c80c007e2efa3e770d",
       "checks": {
         "raw-values": {
           "ok": true,
@@ -481,8 +481,8 @@
       },
       "states": {
         "draft": 6,
-        "beta": 0,
-        "stable": 5,
+        "beta": 1,
+        "stable": 4,
         "deprecated": 0
       },
       "components": {
@@ -728,7 +728,7 @@
           }
         },
         "PageHeader": {
-          "state": "stable",
+          "state": "beta",
           "criteria": {
             "contrato": {
               "ok": true,
@@ -753,8 +753,10 @@
             }
           },
           "figma": {
-            "ok": true,
-            "missing": [],
+            "ok": false,
+            "missing": [
+              "Figma tiene la versión del commit 83ffb8b, pero su código, su contrato o su historia cambiaron después, en 49ba50a. Pasa la skill components-to-figma."
+            ],
             "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6846"
           }
         },
@@ -863,9 +865,9 @@
         }
       },
       "scores": {
-        "componentes": 91,
+        "componentes": 89,
         "accesibilidad": 100,
-        "figma": 100,
+        "figma": 92,
         "evals": 25,
         "ia": 63
       },
@@ -1146,9 +1148,14 @@
             "differences": []
           },
           "PageHeader": {
-            "state": "alineado",
+            "state": "desfasado",
             "url": "https://www.figma.com/design/jonT684wpq4cGq9GRAIx9g/Prisma?node-id=27-6846",
-            "differences": []
+            "differences": [
+              {
+                "property": null,
+                "message": "Figma tiene la versión del commit 83ffb8b, pero su código, su contrato o su historia cambiaron después, en 49ba50a. Pasa la skill components-to-figma."
+              }
+            ]
           },
           "Switch": {
             "state": "alineado",
