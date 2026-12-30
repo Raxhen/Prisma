@@ -1,0 +1,169 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "PageHeader",
+  "file": "src/components/PageHeader.tsx",
+  "import": "import { PageHeader } from '@/components'",
+  "purpose": "Cabecera de una pantalla: el título de la pantalla en un h1, con un icono, una frase que explica para qué sirve y un hueco a la derecha para una acción o una etiqueta. La separa del resto una línea debajo.",
+  "neverUseFor": [
+    "Para el título de una tarjeta: usa CardHeader, dentro de Card.",
+    "Para el título de un diálogo: usa el heading de Dialog.",
+    "Para las secciones de dentro de una pantalla: usa encabezados h2 con su estilo de texto, o CardHeader con headingLevel={2}.",
+    "Más de una vez en la misma pantalla: cada pantalla tiene un solo h1."
+  ],
+  "props": [
+    {
+      "name": "heading",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Título de la pantalla, que se pinta en un h1. Obligatorio.",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Frase corta debajo del título, que explica para qué sirve la pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "iconStart",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Icono delante del título, en una caja de color. Es decorativo: queda oculto al lector de pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Hueco a la derecha del título para una sola pieza, como un Badge o un Button ghost. Si no cabe, baja a otra línea.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "''",
+      "required": false,
+      "description": "Clases extra, solo de colocación.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "header",
+      "optional": false,
+      "description": "La cabecera: reparte el icono, el texto y la acción, con su relleno y la línea de abajo."
+    },
+    {
+      "part": "icon-box",
+      "element": "span",
+      "optional": true,
+      "description": "Caja de color con el icono, oculta al lector (aria-hidden)."
+    },
+    {
+      "part": "heading",
+      "element": "h1",
+      "optional": false,
+      "description": "Título de la pantalla (heading). Siempre es un h1."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "Frase debajo del título."
+    },
+    {
+      "part": "action",
+      "element": "div",
+      "optional": true,
+      "description": "Hueco a la derecha, por ejemplo para un Badge o un botón."
+    }
+  ],
+  "tokens": [
+    "component.page-header.border-width.default",
+    "component.page-header.border.neutral.default.rest",
+    "component.page-header.description.font-size.default",
+    "component.page-header.description.font-weight.default",
+    "component.page-header.description.line-height.default",
+    "component.page-header.description.text.neutral.default.rest",
+    "component.page-header.heading.font-size.default",
+    "component.page-header.heading.font-weight.default",
+    "component.page-header.heading.line-height.default",
+    "component.page-header.heading.text.neutral.default.rest",
+    "component.page-header.icon-box.background.primary.default.rest",
+    "component.page-header.icon-box.icon-size.container",
+    "component.page-header.icon-box.icon-size.default",
+    "component.page-header.icon-box.icon.primary.default.rest",
+    "component.page-header.icon-box.radius.default",
+    "component.page-header.spacing.gap",
+    "component.page-header.spacing.padding-x",
+    "component.page-header.spacing.padding-y"
+  ],
+  "a11y": {
+    "role": "banner",
+    "keyboard": [],
+    "notes": [
+      "No es interactiva: Tab no se para en la cabecera, y va directo a lo que haya en action.",
+      "Lector de pantalla (regla 4): heading es el h1 de la pantalla. Por eso solo puede haber una PageHeader en cada pantalla, y los encabezados de debajo empiezan por h2.",
+      "Lector de pantalla (regla 4): el icono es decorativo y queda oculto (aria-hidden).",
+      "Se pinta como un <header>. Dentro de <main> no es una región banner para el lector de pantalla, sino solo un grupo.",
+      "Contraste (regla 1): el título usa el texto fuerte y la descripción el texto suave, los dos sobre el fondo de la pantalla; la línea de abajo es decorativa."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "guidelines": {
+    "do": [
+      "Ponla la primera en cada pantalla, con el nombre de la pantalla como heading.",
+      "Usa action para una sola pieza: una etiqueta de estado (Badge) o una acción secundaria (Button ghost)."
+    ],
+    "dont": [
+      "No la copies en la pantalla para cambiar el tamaño del título o la línea: si falta algo, se pide a Prisma.",
+      "No pongas la acción principal de la pantalla en action: va en el contenido o en el pie.",
+      "No pongas dos PageHeader en una pantalla."
+    ],
+    "combinesWith": [
+      {
+        "component": "Badge",
+        "how": "Un Badge en action para el estado de la pantalla, como «En pruebas»."
+      },
+      {
+        "component": "Button",
+        "how": "Un Button ghost size=\"sm\" en action para una acción secundaria, como «Borrar conversación»."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El heading es el nombre de la pantalla, corto y sin punto: «Asistente», «Mis citas».",
+      "La description dice en una frase para qué sirve la pantalla, sin repetir el heading."
+    ],
+    "examples": [
+      {
+        "correct": "Asistente · Habla sobre cómo te sientes",
+        "incorrect": "Pantalla del asistente · Esta es la pantalla del asistente",
+        "why": "El título no dice «pantalla», y la frase añade algo que el título no dice."
+      }
+    ]
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "La colocación de la cabecera, con className.",
+      "Lo que va en action."
+    ],
+    "mustEscalateToDS": [
+      "Otro tamaño de título, otro color o quitar la línea de abajo.",
+      "Más huecos en la cabecera."
+    ]
+  }
+}

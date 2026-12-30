@@ -483,3 +483,83 @@ Ninguna clase se llama igual que una de las que ya trae Tailwind, y las escalas 
 | `component.switch.spacing.gap` | `--component-switch-spacing-gap` | `gap-switch-gap` |
 | `component.switch.spacing.padding-y` | `--component-switch-spacing-padding-y` | `py-switch-padding-y` |
 | `component.switch.border-width.focus` | `--component-switch-border-width-focus` | `border-width-switch-focus` |
+
+### Page-header
+
+| Token | Variable CSS | Clase de Tailwind |
+|---|---|---|
+| `component.page-header.border.neutral.default.rest` | `--component-page-header-border-neutral-default-rest` | `border-page-header-border-neutral` |
+| `component.page-header.border-width.default` | `--component-page-header-border-width-default` | `border-width-page-header` |
+| `component.page-header.spacing.gap` | `--component-page-header-spacing-gap` | `gap-page-header-gap` |
+| `component.page-header.spacing.padding-x` | `--component-page-header-spacing-padding-x` | `px-page-header-padding-x` |
+| `component.page-header.spacing.padding-y` | `--component-page-header-spacing-padding-y` | `py-page-header-padding-y` |
+| `component.page-header.heading.font-size.default` | `--component-page-header-heading-font-size-default` | `text-page-header-heading` |
+| `component.page-header.heading.font-weight.default` | `--component-page-header-heading-font-weight-default` | `text-page-header-heading` |
+| `component.page-header.heading.line-height.default` | `--component-page-header-heading-line-height-default` | `text-page-header-heading` |
+| `component.page-header.heading.text.neutral.default.rest` | `--component-page-header-heading-text-neutral-default-rest` | `text-page-header-heading-text-neutral` |
+| `component.page-header.description.font-size.default` | `--component-page-header-description-font-size-default` | `text-page-header-description` |
+| `component.page-header.description.font-weight.default` | `--component-page-header-description-font-weight-default` | `text-page-header-description` |
+| `component.page-header.description.line-height.default` | `--component-page-header-description-line-height-default` | `text-page-header-description` |
+| `component.page-header.description.text.neutral.default.rest` | `--component-page-header-description-text-neutral-default-rest` | `text-page-header-description-text-neutral` |
+| `component.page-header.icon-box.background.primary.default.rest` | `--component-page-header-icon-box-background-primary-default-rest` | `bg-page-header-icon-box-background-primary` |
+| `component.page-header.icon-box.icon.primary.default.rest` | `--component-page-header-icon-box-icon-primary-default-rest` | `text-page-header-icon-box-icon-primary` |
+| `component.page-header.icon-box.icon-size.container` | `--component-page-header-icon-box-icon-size-container` | `size-page-header-icon-box-icon-size-container` |
+| `component.page-header.icon-box.icon-size.default` | `--component-page-header-icon-box-icon-size-default` | `size-page-header-icon-box-icon-size` |
+| `component.page-header.icon-box.radius.default` | `--component-page-header-icon-box-radius-default` | `rounded-page-header-icon-box-radius` |
+
+### Empty-state
+
+| Token | Variable CSS | Clase de Tailwind |
+|---|---|---|
+| `component.empty-state.spacing.padding` | `--component-empty-state-spacing-padding` | `p-empty-state-padding` |
+| `component.empty-state.spacing.gap` | `--component-empty-state-spacing-gap` | `gap-empty-state-gap` |
+| `component.empty-state.heading.font-size.default` | `--component-empty-state-heading-font-size-default` | `text-empty-state-heading` |
+| `component.empty-state.heading.font-weight.default` | `--component-empty-state-heading-font-weight-default` | `text-empty-state-heading` |
+| `component.empty-state.heading.line-height.default` | `--component-empty-state-heading-line-height-default` | `text-empty-state-heading` |
+| `component.empty-state.heading.text.neutral.default.rest` | `--component-empty-state-heading-text-neutral-default-rest` | `text-empty-state-heading-text-neutral` |
+| `component.empty-state.heading.spacing.margin-top` | `--component-empty-state-heading-spacing-margin-top` | `mt-empty-state-heading-margin-top` |
+| `component.empty-state.description.font-size.default` | `--component-empty-state-description-font-size-default` | `text-empty-state-description` |
+| `component.empty-state.description.font-weight.default` | `--component-empty-state-description-font-weight-default` | `text-empty-state-description` |
+| `component.empty-state.description.line-height.default` | `--component-empty-state-description-line-height-default` | `text-empty-state-description` |
+| `component.empty-state.description.text.neutral.default.rest` | `--component-empty-state-description-text-neutral-default-rest` | `text-empty-state-description-text-neutral` |
+| `component.empty-state.footer.spacing.gap` | `--component-empty-state-footer-spacing-gap` | `gap-empty-state-footer-gap` |
+| `component.empty-state.footer.spacing.margin-top` | `--component-empty-state-footer-spacing-margin-top` | `mt-empty-state-footer-margin-top` |
+| `component.empty-state.icon-box.background.primary.default.rest` | `--component-empty-state-icon-box-background-primary-default-rest` | `bg-empty-state-icon-box-background-primary` |
+| `component.empty-state.icon-box.icon.primary.default.rest` | `--component-empty-state-icon-box-icon-primary-default-rest` | `text-empty-state-icon-box-icon-primary` |
+| `component.empty-state.icon-box.icon-size.container` | `--component-empty-state-icon-box-icon-size-container` | `size-empty-state-icon-box-icon-size-container` |
+| `component.empty-state.icon-box.icon-size.default` | `--component-empty-state-icon-box-icon-size-default` | `size-empty-state-icon-box-icon-size` |
+| `component.empty-state.icon-box.radius.default` | `--component-empty-state-icon-box-radius-default` | `rounded-empty-state-icon-box-radius` |
+
+### Conversation
+
+| Token | Variable CSS | Clase de Tailwind |
+|---|---|---|
+| `component.conversation.background.neutral.subtle.rest` | `--component-conversation-background-neutral-subtle-rest` | `bg-conversation-background-neutral-subtle` |
+| `component.conversation.spacing.padding` | `--component-conversation-spacing-padding` | `p-conversation-padding` |
+| `component.conversation.spacing.gap` | `--component-conversation-spacing-gap` | `gap-conversation-gap` |
+| `component.conversation.focus.primary.default.rest` | `--component-conversation-focus-primary-default-rest` | `focus-ring-conversation-primary`, `outline-conversation-focus-primary` |
+| `component.conversation.focus.neutral.default.rest` | `--component-conversation-focus-neutral-default-rest` | `outline-conversation-focus-neutral` |
+| `component.conversation.border-width.focus` | `--component-conversation-border-width-focus` | `border-width-conversation-focus` |
+| `component.conversation.message.background.primary.default.rest` | `--component-conversation-message-background-primary-default-rest` | `bg-conversation-message-background-primary` |
+| `component.conversation.message.background.neutral.default.rest` | `--component-conversation-message-background-neutral-default-rest` | `bg-conversation-message-background-neutral` |
+| `component.conversation.message.text.primary.inverse.rest` | `--component-conversation-message-text-primary-inverse-rest` | `text-conversation-message-text-primary-inverse` |
+| `component.conversation.message.text.neutral.default.rest` | `--component-conversation-message-text-neutral-default-rest` | `text-conversation-message-text-neutral` |
+| `component.conversation.message.text.neutral.subtle.rest` | `--component-conversation-message-text-neutral-subtle-rest` | `text-conversation-message-text-neutral-subtle` |
+| `component.conversation.message.border.neutral.default.rest` | `--component-conversation-message-border-neutral-default-rest` | `border-conversation-message-border-neutral` |
+| `component.conversation.message.border-width.default` | `--component-conversation-message-border-width-default` | `border-width-conversation-message` |
+| `component.conversation.message.radius.default` | `--component-conversation-message-radius-default` | `rounded-conversation-message-radius` |
+| `component.conversation.message.radius.corner` | `--component-conversation-message-radius-corner` | `rounded-conversation-message-radius-corner` |
+| `component.conversation.message.spacing.padding-x` | `--component-conversation-message-spacing-padding-x` | `px-conversation-message-padding-x` |
+| `component.conversation.message.spacing.padding-y` | `--component-conversation-message-spacing-padding-y` | `py-conversation-message-padding-y` |
+| `component.conversation.content.font-size.default` | `--component-conversation-content-font-size-default` | `text-conversation-content` |
+| `component.conversation.content.font-weight.default` | `--component-conversation-content-font-weight-default` | `text-conversation-content` |
+| `component.conversation.content.line-height.default` | `--component-conversation-content-line-height-default` | `text-conversation-content` |
+| `component.conversation.timestamp.font-size.default` | `--component-conversation-timestamp-font-size-default` | `text-conversation-timestamp` |
+| `component.conversation.timestamp.font-weight.default` | `--component-conversation-timestamp-font-weight-default` | `text-conversation-timestamp` |
+| `component.conversation.timestamp.line-height.default` | `--component-conversation-timestamp-line-height-default` | `text-conversation-timestamp` |
+| `component.conversation.timestamp.spacing.margin-top` | `--component-conversation-timestamp-spacing-margin-top` | `mt-conversation-timestamp-margin-top` |
+| `component.conversation.composer.background.neutral.default.rest` | `--component-conversation-composer-background-neutral-default-rest` | `bg-conversation-composer-background-neutral` |
+| `component.conversation.composer.border.neutral.default.rest` | `--component-conversation-composer-border-neutral-default-rest` | `border-conversation-composer-border-neutral` |
+| `component.conversation.composer.border-width.default` | `--component-conversation-composer-border-width-default` | `border-width-conversation-composer` |
+| `component.conversation.composer.spacing.padding` | `--component-conversation-composer-spacing-padding` | `p-conversation-composer-padding` |
+| `component.conversation.composer.spacing.gap` | `--component-conversation-composer-spacing-gap` | `gap-conversation-composer-gap` |

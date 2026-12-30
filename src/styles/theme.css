@@ -409,6 +409,73 @@
   --radius-switch-thumb-radius: var(--component-switch-thumb-radius-default);
   --spacing-switch-gap: var(--component-switch-spacing-gap);
   --spacing-switch-padding-y: var(--component-switch-spacing-padding-y);
+
+  /* Componente: page-header */
+  --color-page-header-border-neutral: var(--component-page-header-border-neutral-default-rest);
+  --color-page-header-heading-text-neutral: var(--component-page-header-heading-text-neutral-default-rest);
+  --color-page-header-description-text-neutral: var(--component-page-header-description-text-neutral-default-rest);
+  --color-page-header-icon-box-background-primary: var(--component-page-header-icon-box-background-primary-default-rest);
+  --color-page-header-icon-box-icon-primary: var(--component-page-header-icon-box-icon-primary-default-rest);
+  --text-page-header-heading: var(--component-page-header-heading-font-size-default);
+  --text-page-header-heading--line-height: var(--component-page-header-heading-line-height-default);
+  --text-page-header-heading--font-weight: var(--component-page-header-heading-font-weight-default);
+  --text-page-header-description: var(--component-page-header-description-font-size-default);
+  --text-page-header-description--line-height: var(--component-page-header-description-line-height-default);
+  --text-page-header-description--font-weight: var(--component-page-header-description-font-weight-default);
+  --spacing-page-header-gap: var(--component-page-header-spacing-gap);
+  --spacing-page-header-padding-x: var(--component-page-header-spacing-padding-x);
+  --spacing-page-header-padding-y: var(--component-page-header-spacing-padding-y);
+  --spacing-page-header-icon-box-icon-size-container: var(--component-page-header-icon-box-icon-size-container);
+  --spacing-page-header-icon-box-icon-size: var(--component-page-header-icon-box-icon-size-default);
+  --radius-page-header-icon-box-radius: var(--component-page-header-icon-box-radius-default);
+
+  /* Componente: empty-state */
+  --color-empty-state-heading-text-neutral: var(--component-empty-state-heading-text-neutral-default-rest);
+  --color-empty-state-description-text-neutral: var(--component-empty-state-description-text-neutral-default-rest);
+  --color-empty-state-icon-box-background-primary: var(--component-empty-state-icon-box-background-primary-default-rest);
+  --color-empty-state-icon-box-icon-primary: var(--component-empty-state-icon-box-icon-primary-default-rest);
+  --text-empty-state-heading: var(--component-empty-state-heading-font-size-default);
+  --text-empty-state-heading--line-height: var(--component-empty-state-heading-line-height-default);
+  --text-empty-state-heading--font-weight: var(--component-empty-state-heading-font-weight-default);
+  --text-empty-state-description: var(--component-empty-state-description-font-size-default);
+  --text-empty-state-description--line-height: var(--component-empty-state-description-line-height-default);
+  --text-empty-state-description--font-weight: var(--component-empty-state-description-font-weight-default);
+  --spacing-empty-state-padding: var(--component-empty-state-spacing-padding);
+  --spacing-empty-state-gap: var(--component-empty-state-spacing-gap);
+  --spacing-empty-state-heading-margin-top: var(--component-empty-state-heading-spacing-margin-top);
+  --spacing-empty-state-footer-gap: var(--component-empty-state-footer-spacing-gap);
+  --spacing-empty-state-footer-margin-top: var(--component-empty-state-footer-spacing-margin-top);
+  --spacing-empty-state-icon-box-icon-size-container: var(--component-empty-state-icon-box-icon-size-container);
+  --spacing-empty-state-icon-box-icon-size: var(--component-empty-state-icon-box-icon-size-default);
+  --radius-empty-state-icon-box-radius: var(--component-empty-state-icon-box-radius-default);
+
+  /* Componente: conversation */
+  --color-conversation-background-neutral-subtle: var(--component-conversation-background-neutral-subtle-rest);
+  --color-conversation-focus-primary: var(--component-conversation-focus-primary-default-rest);
+  --color-conversation-focus-neutral: var(--component-conversation-focus-neutral-default-rest);
+  --color-conversation-message-background-primary: var(--component-conversation-message-background-primary-default-rest);
+  --color-conversation-message-background-neutral: var(--component-conversation-message-background-neutral-default-rest);
+  --color-conversation-message-text-primary-inverse: var(--component-conversation-message-text-primary-inverse-rest);
+  --color-conversation-message-text-neutral: var(--component-conversation-message-text-neutral-default-rest);
+  --color-conversation-message-text-neutral-subtle: var(--component-conversation-message-text-neutral-subtle-rest);
+  --color-conversation-message-border-neutral: var(--component-conversation-message-border-neutral-default-rest);
+  --color-conversation-composer-background-neutral: var(--component-conversation-composer-background-neutral-default-rest);
+  --color-conversation-composer-border-neutral: var(--component-conversation-composer-border-neutral-default-rest);
+  --text-conversation-content: var(--component-conversation-content-font-size-default);
+  --text-conversation-content--line-height: var(--component-conversation-content-line-height-default);
+  --text-conversation-content--font-weight: var(--component-conversation-content-font-weight-default);
+  --text-conversation-timestamp: var(--component-conversation-timestamp-font-size-default);
+  --text-conversation-timestamp--line-height: var(--component-conversation-timestamp-line-height-default);
+  --text-conversation-timestamp--font-weight: var(--component-conversation-timestamp-font-weight-default);
+  --spacing-conversation-padding: var(--component-conversation-spacing-padding);
+  --spacing-conversation-gap: var(--component-conversation-spacing-gap);
+  --radius-conversation-message-radius: var(--component-conversation-message-radius-default);
+  --radius-conversation-message-radius-corner: var(--component-conversation-message-radius-corner);
+  --spacing-conversation-message-padding-x: var(--component-conversation-message-spacing-padding-x);
+  --spacing-conversation-message-padding-y: var(--component-conversation-message-spacing-padding-y);
+  --spacing-conversation-timestamp-margin-top: var(--component-conversation-timestamp-spacing-margin-top);
+  --spacing-conversation-composer-padding: var(--component-conversation-composer-spacing-padding);
+  --spacing-conversation-composer-gap: var(--component-conversation-composer-spacing-gap);
 }
 
 /* Anillos de foco doble y grosores de borde: Tailwind no tiene variables de tema para ellos, así que son utilidades propias. */
@@ -452,6 +519,12 @@
   outline: var(--component-switch-border-width-focus) solid var(--component-switch-focus-primary-default-rest);
   outline-offset: var(--component-switch-border-width-focus);
   box-shadow: 0 0 0 var(--component-switch-border-width-focus) var(--component-switch-focus-neutral-default-rest);
+}
+
+@utility focus-ring-conversation-primary {
+  outline: var(--component-conversation-border-width-focus) solid var(--component-conversation-focus-primary-default-rest);
+  outline-offset: var(--component-conversation-border-width-focus);
+  box-shadow: 0 0 0 var(--component-conversation-border-width-focus) var(--component-conversation-focus-neutral-default-rest);
 }
 
 @utility border-width-default {
@@ -578,4 +651,40 @@
 @utility outline-width-switch-focus {
   outline-style: solid;
   outline-width: var(--component-switch-border-width-focus);
+}
+
+@utility border-width-page-header {
+  border-width: var(--component-page-header-border-width-default);
+}
+
+@utility outline-width-page-header {
+  outline-style: solid;
+  outline-width: var(--component-page-header-border-width-default);
+}
+
+@utility border-width-conversation-focus {
+  border-width: var(--component-conversation-border-width-focus);
+}
+
+@utility outline-width-conversation-focus {
+  outline-style: solid;
+  outline-width: var(--component-conversation-border-width-focus);
+}
+
+@utility border-width-conversation-message {
+  border-width: var(--component-conversation-message-border-width-default);
+}
+
+@utility outline-width-conversation-message {
+  outline-style: solid;
+  outline-width: var(--component-conversation-message-border-width-default);
+}
+
+@utility border-width-conversation-composer {
+  border-width: var(--component-conversation-composer-border-width-default);
+}
+
+@utility outline-width-conversation-composer {
+  outline-style: solid;
+  outline-width: var(--component-conversation-composer-border-width-default);
 }
