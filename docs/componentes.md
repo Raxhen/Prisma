@@ -8,3 +8,4 @@ Una fila por componente de `src/components/`. Cuando añadas o cambies un compon
 | Button | ✅ |
 | Card | ✅ |
 | Input | ✅ |
+| Switch | ✅ |
